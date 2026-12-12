@@ -1,3 +1,5 @@
+import {saveModel} from './model-cache.js?v=38c80ff5df63'
+
 // The recording never leaves this device. Load the existing small English model on demand.
 const modelURL = new URL('./model.bin?v=a57de8d6164d2dec', location.href)
 let loading, session, clearing
@@ -63,20 +65,9 @@ export async function clearModelCache() {
 function loadModel(signal) {
   return new Promise((resolve, reject) => {
     const model = new window.Vosk.Model(modelURL.href, -2)
-    let timer = setTimeout(fail, 120000)
-    const service = navigator.serviceWorker
-    function progress({data}) {
-      if (data?.type !== 'model-progress') return
-      clearTimeout(timer)
-      timer = setTimeout(fail, 120000)
-    }
-    service?.addEventListener('message', progress)
-    function stopWatching() {
-      clearTimeout(timer)
-      service?.removeEventListener('message', progress)
-    }
+    const timer = setTimeout(fail, 120000)
     function fail() {
-      stopWatching()
+      clearTimeout(timer)
       // The wrapper's terminate message assumes the model has finished loading.
       // Cancel the actual worker too so a pending download cannot repopulate IDB.
       if (model.ready) model.terminate()
@@ -88,7 +79,7 @@ function loadModel(signal) {
     model.addEventListener('error', fail, {once: true})
     model.on('load', message => {
       if (!message.result) return fail()
-      stopWatching()
+      clearTimeout(timer)
       model.removeEventListener('error', fail)
       resolve(model)
     })
@@ -99,7 +90,7 @@ async function load(signal) {
   if (!window.Vosk) {
     await new Promise((resolve, reject) => {
       const script = document.createElement('script')
-      script.src = './vosk.js?v=82a862501364'
+      script.src = './vosk.js?v=38c80ff5df63'
       script.onload = resolve
       script.onerror = reject
       document.head.append(script)
@@ -110,6 +101,11 @@ async function load(signal) {
   const text = await response.text()
   const words = text.split(/\r?\n/).filter(line => line.startsWith('word\t')).map(line => line.split('\t')[1].toLowerCase())
   if (signal.aborted) return null
+  const controller = navigator.serviceWorker?.controller
+  if (controller && new URL(controller.scriptURL).searchParams.get('v') === '38c80ff5df63') {
+    await saveModel()
+    if (signal.aborted) return null
+  }
   try {
     const model = await loadModel(signal)
     return {model, words, signal}

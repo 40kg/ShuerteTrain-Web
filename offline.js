@@ -1,17 +1,18 @@
-import {root, get, set, toast} from './common.js?v=82a862501364'
-import {clearModelCache} from './voice.js?v=82a862501364'
+import {root, get, set, toast} from './common.js?v=38c80ff5df63'
+import {saveModel} from './model-cache.js?v=38c80ff5df63'
+import {clearModelCache} from './voice.js?v=38c80ff5df63'
 
-const version = '82a862501364'
+const version = '38c80ff5df63'
 const service = navigator.serviceWorker
 let registration
 let state = get('offlineRelease', '') === version ? 'saved' : 'idle'
 let hint = '', progress = null
-const labels = {idle:'离线下载', preparing:'正在准备', checking:'正在检查', clearing:'正在清理', downloading:'正在下载', saved:'已离线保存', error:'点击重试'}
-const busy = () => ['preparing','checking','clearing','downloading'].includes(state)
+const labels = {idle:'离线下载', preparing:'正在准备', checking:'正在检查', clearing:'正在清理', model:'跟读模型', downloading:'正在下载', saved:'已离线保存', error:'点击重试'}
+const busy = () => ['preparing','checking','clearing','model','downloading'].includes(state)
 
 // Start installing at page load. Only download the full library after confirmation.
 export function registerOffline() {
-  registration = service.register('./sw.js?v=82a862501364', {updateViaCache:'none'}).catch(() => null)
+  registration = service.register('./sw.js?v=38c80ff5df63', {updateViaCache:'none'}).catch(() => null)
 }
 
 const find = id => document.getElementById(id)
@@ -132,16 +133,30 @@ async function requestDownload(manual = false) {
     try { worker.postMessage(command, [channel.port2]) }
     catch { fail('离线功能暂时不可用，请重试') }
   }
-  function complete(data) {
+  async function complete(data) {
     if (data.error) {
       if (full) set('offlineRelease', 'incomplete')
       return fail('保存中断，请检查网络和剩余空间后重试')
     }
     if (!data.done) {
       watchProgress()
+      if (data.resume) return connect({type:'check', full, resume:data.resume}, complete)
       return show(checking ? 'checking' : 'downloading', hint, data.progress)
     }
     if (data.version !== version || data.count == null) return fail('网页版本已变化，请重新打开页面')
+    if (data.needsModel && !data.failed) {
+      const update = percent => {
+        if (finished) return
+        watchProgress()
+        show('model', '正在分段保存跟读模型，请保持页面打开', percent)
+      }
+      update(0)
+      try {
+        await saveModel(update)
+        data.repaired++
+      } catch { data.failed++ }
+      if (finished) return
+    }
     if (data.failed) {
       if (full) set('offlineRelease', 'incomplete')
       return fail('有 ' + data.failed + ' 个文件未能保存，请检查网络和剩余空间后重试')
