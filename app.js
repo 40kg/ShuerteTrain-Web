@@ -1,11 +1,10 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=faf8eae616ce'
-import {training} from './training.js?v=faf8eae616ce'
-import {lessons} from './lessons.js?v=faf8eae616ce'
-import {english} from './english.js?v=faf8eae616ce'
-import {reading} from './reading.js?v=faf8eae616ce'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=b846329eaf4d'
+import {training} from './training.js?v=b846329eaf4d'
+import {lessons} from './lessons.js?v=b846329eaf4d'
+import {english} from './english.js?v=b846329eaf4d'
+import {reading} from './reading.js?v=b846329eaf4d'
 
-const version = 'faf8eae616ce'
-const bundled = location.pathname.includes('/_apk/')
+const version = 'b846329eaf4d'
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
   ['舒尔特方格', [
@@ -34,7 +33,6 @@ const paths = {
   trophy:'<path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v6m-5 0h10"/>',
   arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
   download:'<path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>',
-  reload:'<path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/>'
 }
 const icon = name => '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">' + paths[name] + '</svg>'
 const logo = '<h1 class="brand" aria-label="夏夏爱学习">' + [...'夏夏爱学习'].map(t => '<span>' + t + '</span>').join('') + '</h1>'
@@ -142,15 +140,14 @@ function showHome() {
       <b>${label}</b><span>${description}</span><i>${icon('arrow')}</i></button>`).join('')}</section>
     <footer>
       ${category === 0 ? `<button data-mode="records">${icon('trophy')}最高记录</button>` : ''}
-      ${bundled ? `<a href="./local-book/retry">${icon('reload')}离线版 · 重新连接</a>`
-        : 'serviceWorker' in navigator ? `<button id="offline">${icon('download')}<span>${offlineStatus}</span></button>` : ''}
+      ${'serviceWorker' in navigator ? `<button id="offline">${icon('download')}<span>${offlineStatus}</span></button>` : ''}
     </footer>
   </div>`
   find('.brand').onclick = bounce
   find('#audio').onclick = () => {
     set('sound',!sound())
-    if (sound()) play('./raw/sound_button.wav')
     showHome()
+    if (sound()) play('./raw/sound_button.wav')
   }
   find('#relock').onclick = showLock
   if (find('#offline')) find('#offline').onclick = offline
@@ -213,8 +210,8 @@ function offline() {
 }
 
 showLock()
-if (!bundled && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=faf8eae616ce', {updateViaCache:'none'}).catch(() => {})
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js?v=b846329eaf4d', {updateViaCache:'none'}).catch(() => {})
   // Check only on startup. Never replace a game or interrupt a recording.
   fetch('./version.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(live => {
     if (!unlocked && !checking && !digits && live.version && live.version !== version &&
