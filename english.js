@@ -1,5 +1,6 @@
-import {root, home, onLeave, onBack, get, set, sound, play, stop, esc, toast} from './common.js?v=42cd4acafdac'
-import {prepareModel, recognize} from './voice.js?v=42cd4acafdac'
+import {root, home, onLeave, onBack, get, set, sound, play, stop, esc, toast} from './common.js?v=7d2cd3e1f178'
+import {prepareModel, recognize} from './voice.js?v=7d2cd3e1f178'
+import {viewDelta} from './orientation.js?v=7d2cd3e1f178'
 
 const booksPath = './assets/english/books/'
 const loops = {POEM: '整本循环', LINE: '单句循环', ALL: '全部循环', SELECTED: '选中循环'}
@@ -187,10 +188,11 @@ function bookshelf(lines) {
     let start
     const sheet = one('.en-sheet')
     sheet.ontouchstart = e => { start = e.touches.length === 1 && e.touches[0] }
+    sheet.ontouchcancel = () => { start = null }
     sheet.ontouchend = e => {
       if (!start) return
-      const dx = e.changedTouches[0].clientX - start.clientX
-      const dy = e.changedTouches[0].clientY - start.clientY
+      const end = e.changedTouches[0]
+      const [dx, dy] = viewDelta(end.clientX - start.clientX, end.clientY - start.clientY)
       if (Math.abs(dx) > Math.max(45, 1.4 * Math.abs(dy))) {
         if (e.cancelable) e.preventDefault()
         turn(dx > 0 ? -1 : 1)
@@ -605,7 +607,8 @@ function quest(lines) {
       const letters = split ? group.split('·') : [...group]
       return `<span>${letters.map(part => `<b style="--n:${part.length}"></b>`).join('')}</span>`
     })
-    return `<div class="en-slots" style="--size:${Math.min(7, 61 / word.text.length)}vw">${groups.join('')}</div>`
+    const size = Math.min(7, 61 / word.text.length)
+    return `<div class="en-slots" style="--size:calc(${size} * var(--unit-width, 1vw))">${groups.join('')}</div>`
   }
 
   function arrange(task, split) {

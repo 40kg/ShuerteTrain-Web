@@ -1,5 +1,5 @@
-import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=42cd4acafdac'
-import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=42cd4acafdac'
+import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=7d2cd3e1f178'
+import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=7d2cd3e1f178'
 
 function ruby(part) {
   const notes = part.hint.split(/\s+/)
@@ -492,7 +492,7 @@ export async function lessons(mode) {
           changeLoop(modes[(modes.indexOf(loop) + 1) % modes.length])
           if (loop === 'SELECTED') {
             halt()
-            if (matchMedia('(max-width: 700px)').matches) showMenu(true)
+            if (root.clientWidth <= 700) showMenu(true)
           }
           renderNav()
         } else {

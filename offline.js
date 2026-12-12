@@ -1,6 +1,6 @@
-import {get, set, toast} from './common.js?v=42cd4acafdac'
+import {get, set, toast} from './common.js?v=7d2cd3e1f178'
 
-const version = '42cd4acafdac'
+const version = '7d2cd3e1f178'
 const service = navigator.serviceWorker
 let registration
 let state = get('offlineRelease', '') === version ? 'saved' : 'idle'
@@ -10,7 +10,7 @@ const busy = () => state === 'preparing' || state === 'downloading'
 
 // Start installing at page load. Only download the full library after confirmation.
 export function registerOffline() {
-  registration = service.register('./sw.js?v=42cd4acafdac', {updateViaCache:'none'}).catch(() => null)
+  registration = service.register('./sw.js?v=7d2cd3e1f178', {updateViaCache:'none'}).catch(() => null)
 }
 
 export function bindOffline() {

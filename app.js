@@ -1,11 +1,12 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=42cd4acafdac'
-import {training} from './training.js?v=42cd4acafdac'
-import {lessons} from './lessons.js?v=42cd4acafdac'
-import {english} from './english.js?v=42cd4acafdac'
-import {reading} from './reading.js?v=42cd4acafdac'
-import {registerOffline, bindOffline} from './offline.js?v=42cd4acafdac'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=7d2cd3e1f178'
+import {training} from './training.js?v=7d2cd3e1f178'
+import {lessons} from './lessons.js?v=7d2cd3e1f178'
+import {english} from './english.js?v=7d2cd3e1f178'
+import {reading} from './reading.js?v=7d2cd3e1f178'
+import {bindOrientation} from './orientation.js?v=7d2cd3e1f178'
+import {registerOffline, bindOffline} from './offline.js?v=7d2cd3e1f178'
 
-const version = '42cd4acafdac'
+const version = '7d2cd3e1f178'
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
   ['舒尔特方格', [
@@ -33,9 +34,11 @@ const paths = {
   mute:'<path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/>',
   trophy:'<path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v6m-5 0h10"/>',
   arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  rotate:'<rect x="4.5" y="7" width="15" height="10" rx="2"/><path d="M3 7a10 10 0 0 1 11-5l2 1m-1-2 1 2-2 1M21 17a10 10 0 0 1-11 5l-2-1m1 2-1-2 2-1"/>',
   download:'<path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>',
 }
 const icon = name => '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">' + paths[name] + '</svg>'
+const orientationButton = '<button id="orientation">' + icon('rotate') + '<span></span></button>'
 const logo = '<h1 class="brand" aria-label="夏夏爱学习">' + [...'夏夏爱学习'].map(t => '<span>' + t + '</span>').join('') + '</h1>'
 const scenery = '<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>'
 const find = selector => root.querySelector(selector)
@@ -48,7 +51,7 @@ function showLock() {
   digits = ''
   active = 'locked'
   resetScreen()
-  root.innerHTML = `${scenery}<div class="gate">
+  root.innerHTML = `${scenery}${orientationButton}<div class="gate">
     <div class="mascot">${logo}<img src="./bunny.svg" alt=""></div>
     <section class="pad">
       <h2>${icon('lock')}请输入访问密码</h2>
@@ -63,6 +66,7 @@ function showLock() {
     const key = event.target.closest('[data-key]')?.dataset.key
     if (key) enterDigit(key)
   }
+  bindOrientation()
   find('.brand').onclick = bounce
   window.schulteReady = true
 }
@@ -131,8 +135,8 @@ function showHome() {
   resetScreen(showHome)
   const items = groups[category][1]
   root.innerHTML = `${scenery}<div class="hub">
-    <header><button id="relock">${icon('lock')}锁定</button>${logo}
-      <button id="audio">${icon(sound() ? 'sound':'mute')}音效${sound() ? '开':'关'}</button></header>
+    <header><button id="relock" aria-label="锁定">${icon('lock')}<span>锁定</span></button>${logo}
+      <div class="view-actions">${orientationButton}<button id="audio" aria-label="音效${sound() ? '开':'关'}">${icon(sound() ? 'sound':'mute')}<span>音效${sound() ? '开':'关'}</span></button></div></header>
     <nav aria-label="选择学习内容">${groups.map(([name],i) =>
       `<button data-category="${i}" aria-pressed="${category === i}">${name}</button>`).join('')}</nav>
     <section class="tiles ${category ? 'four':''}">${items.map(([id,label,description,image]) =>
@@ -144,6 +148,7 @@ function showHome() {
         <p id="offline-hint" role="status"></p>` : ''}
     </footer>
   </div>`
+  bindOrientation()
   find('.brand').onclick = bounce
   find('#audio').onclick = () => {
     set('sound',!sound())
