@@ -1,10 +1,11 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=b846329eaf4d'
-import {training} from './training.js?v=b846329eaf4d'
-import {lessons} from './lessons.js?v=b846329eaf4d'
-import {english} from './english.js?v=b846329eaf4d'
-import {reading} from './reading.js?v=b846329eaf4d'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=42cd4acafdac'
+import {training} from './training.js?v=42cd4acafdac'
+import {lessons} from './lessons.js?v=42cd4acafdac'
+import {english} from './english.js?v=42cd4acafdac'
+import {reading} from './reading.js?v=42cd4acafdac'
+import {registerOffline, bindOffline} from './offline.js?v=42cd4acafdac'
 
-const version = 'b846329eaf4d'
+const version = '42cd4acafdac'
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
   ['舒尔特方格', [
@@ -40,7 +41,6 @@ const scenery = '<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
 const find = selector => root.querySelector(selector)
 let active = 'locked', category = 0, digits = '', checking = false
 let unlocked = false
-let offlineStatus = get('offlineRelease', '') === version ? '已离线保存' : '离线下载'
 const pinHash = 'e39eef82f61b21e2e7f762fcc4307358f165757f2e77ec855d6992f7e0191932'
 
 function showLock() {
@@ -140,7 +140,8 @@ function showHome() {
       <b>${label}</b><span>${description}</span><i>${icon('arrow')}</i></button>`).join('')}</section>
     <footer>
       ${category === 0 ? `<button data-mode="records">${icon('trophy')}最高记录</button>` : ''}
-      ${'serviceWorker' in navigator ? `<button id="offline">${icon('download')}<span>${offlineStatus}</span></button>` : ''}
+      ${'serviceWorker' in navigator ? `<button id="offline" aria-describedby="offline-hint">${icon('download')}<span></span></button>
+        <p id="offline-hint" role="status"></p>` : ''}
     </footer>
   </div>`
   find('.brand').onclick = bounce
@@ -150,7 +151,7 @@ function showHome() {
     if (sound()) play('./raw/sound_button.wav')
   }
   find('#relock').onclick = showLock
-  if (find('#offline')) find('#offline').onclick = offline
+  if (find('#offline')) bindOffline()
   root.querySelectorAll('[data-category]').forEach(button => {
     button.onclick = () => { category = Number(button.dataset.category); showHome() }
   })
@@ -187,31 +188,10 @@ window.addEventListener('keydown', event => {
   } else if (event.key === 'Escape') window.schulteBack()
 })
 window.addEventListener('pageshow', event => { if (event.persisted) showLock() })
-function offline() {
-  if (!navigator.serviceWorker.controller) return toast('正在准备离线功能，稍后再试')
-  if (offlineStatus.startsWith('正在下载')) return toast(offlineStatus)
-  if (offlineStatus === '已离线保存' && !confirm('重新检查离线资源并补齐缺失文件？')) return
-  if (offlineStatus === '离线下载' && !confirm('下载全部课本、朗读、绘本和跟读模型，约 137 MB。建议连接 Wi-Fi，并保持网页打开。')) return
-  const port = new MessageChannel()
-  function label(text) {
-    offlineStatus = text
-    if (find('#offline span')) find('#offline span').textContent = text
-  }
-  label('正在下载 0%')
-  port.port1.onmessage = ({data}) => {
-    if (data.error || data.done) {
-      port.port1.close()
-      if (data.done) set('offlineRelease',data.version)
-      label(data.done ? '已离线保存' : '离线下载')
-      toast(data.done ? '离线内容已就绪' : '下载中断，请检查网络和剩余空间后重试')
-    } else label('正在下载 ' + data.progress + '%')
-  }
-  navigator.serviceWorker.controller.postMessage('offline', [port.port2])
-}
 
 showLock()
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=b846329eaf4d', {updateViaCache:'none'}).catch(() => {})
+  registerOffline()
   // Check only on startup. Never replace a game or interrupt a recording.
   fetch('./version.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(live => {
     if (!unlocked && !checking && !digits && live.version && live.version !== version &&
