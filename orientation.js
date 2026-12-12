@@ -1,4 +1,4 @@
-import {get, set} from './common.js?v=38c80ff5df63'
+import {get, set} from './common.js?v=906c980c0b4b'
 
 const frame = document.querySelector('#frame')
 const stage = document.querySelector('#stage')
@@ -49,6 +49,16 @@ function updateButton(button) {
   button.setAttribute('aria-label', label)
   button.title = label
   button.querySelector('span').textContent = landscape ? '竖屏' : '横屏'
+}
+
+export function refreshOrientation() {
+  const next = get('landscape', true) !== false
+  if (!enabled || next === landscape) return
+  landscape = next
+  if (!landscape) releaseLandscape()
+  fit()
+  const button = document.querySelector('#orientation')
+  if (button) updateButton(button)
 }
 
 export function bindOrientation() {

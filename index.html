@@ -9,11 +9,11 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="manifest" href="./app.webmanifest">
   <link rel="preload" href="./assets/fonts/zcool_kuaile_title.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./app.css?v=38c80ff5df63">
-  <link rel="stylesheet" href="./training.css?v=38c80ff5df63">
-  <link rel="stylesheet" href="./lessons.css?v=38c80ff5df63">
-  <link rel="stylesheet" href="./english.css?v=38c80ff5df63">
-  <link rel="stylesheet" href="./reading.css?v=38c80ff5df63">
+  <link rel="stylesheet" href="./app.css?v=906c980c0b4b">
+  <link rel="stylesheet" href="./training.css?v=906c980c0b4b">
+  <link rel="stylesheet" href="./lessons.css?v=906c980c0b4b">
+  <link rel="stylesheet" href="./english.css?v=906c980c0b4b">
+  <link rel="stylesheet" href="./reading.css?v=906c980c0b4b">
 </head>
 <body>
   <div id="frame">
@@ -30,18 +30,47 @@
             <h2 id="resource-title">资源管理</h2>
             <button id="close-settings" aria-label="关闭">×</button>
           </header>
-          <p>保留学习记录、设置和导入的书。</p>
-          <button id="check-resources">
-            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8.5 11.5l2.5 2.5 4.5-5"/></svg>
-            <strong>检查并修复资源</strong>
-            <span id="check-scope">核对已缓存的内容，只修复损坏或缺失的文件。</span>
-          </button>
-          <button id="clear-resources">
-            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>
-            <strong>清空资源缓存</strong>
-            <span>清除网页、课本、音频和跟读模型，联网重新加载。</span>
-          </button>
-          <div id="resource-status" role="status"></div>
+          <div id="settings-tabs" hidden>
+            <button id="resources-tab" aria-controls="resources-page" aria-pressed="true">离线资源</button>
+            <button id="progress-tab" aria-controls="progress-page" aria-pressed="false">学习存档</button>
+          </div>
+          <div id="resources-page">
+            <p>保留学习记录、设置和导入的书。</p>
+            <button id="check-resources">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8.5 11.5l2.5 2.5 4.5-5"/></svg>
+              <strong>检查并修复资源</strong>
+              <span id="check-scope">核对已缓存的内容，只修复损坏或缺失的文件。</span>
+            </button>
+            <button id="clear-resources">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>
+              <strong>清空资源缓存</strong>
+              <span>清除网页、课本、音频和跟读模型，联网重新加载。</span>
+            </button>
+            <div id="resource-status" role="status"></div>
+          </div>
+          <div id="progress-page" hidden>
+            <div id="storage-info">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></svg>
+              <strong id="storage-label"></strong>
+              <span id="progress-time"></span>
+              <span id="export-time"></span>
+            </div>
+            <div id="history-row" hidden>
+              <select id="history-list" aria-label="历史备份时间"></select>
+              <button id="restore-progress">恢复历史存档</button>
+            </div>
+            <p>存档包含成绩、进度和设置。书籍原文件请另行保存。</p>
+            <div id="file-actions">
+              <button id="export-progress" class="primary">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>导出存档
+              </button>
+              <button id="import-progress">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>导入存档
+              </button>
+              <input id="progress-file" type="file" accept=".json,application/json" hidden>
+            </div>
+            <div id="progress-status" role="status"></div>
+          </div>
         </section>
       </div>
       <div id="notice" hidden role="status"></div>
@@ -81,6 +110,6 @@
       try { await window.rebuildSite() } catch (error) { alert(error.message) }
     }
   </script>
-  <script type="module" src="./app.js?v=38c80ff5df63"></script>
+  <script type="module" src="./app.js?v=906c980c0b4b"></script>
 </body>
 </html>

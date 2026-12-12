@@ -1,5 +1,5 @@
-import {root, home, onLeave, get, set, toast, esc} from './common.js?v=38c80ff5df63';
-import {Unzip, UnzipInflate} from './fflate.js?v=38c80ff5df63';
+import {root, home, onLeave, get, set, toast, esc} from './common.js?v=906c980c0b4b';
+import {Unzip, UnzipInflate} from './fflate.js?v=906c980c0b4b';
 
 const maxBook = 450 * 1024 * 1024;
 const txtName = 'animal_escape.txt';
@@ -331,7 +331,14 @@ export async function reading() {
         if (!nextTrack && saved > 0 && saved < voice.duration) voice.currentTime = saved;
         update(true);
       };
-      voice.ontimeupdate = () => update();
+      let lastSaved = 0;
+      voice.ontimeupdate = () => {
+        update();
+        if (current() && !voice.paused && Math.abs(voice.currentTime - lastSaved) >= 15) {
+          lastSaved = voice.currentTime;
+          save();
+        }
+      };
       voice.onplay = () => {
         if (!current()) return;
         button.textContent = '暂停朗读';

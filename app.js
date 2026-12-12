@@ -1,12 +1,13 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=38c80ff5df63'
-import {training} from './training.js?v=38c80ff5df63'
-import {lessons} from './lessons.js?v=38c80ff5df63'
-import {english} from './english.js?v=38c80ff5df63'
-import {reading} from './reading.js?v=38c80ff5df63'
-import {bindOrientation} from './orientation.js?v=38c80ff5df63'
-import {registerOffline, bindOffline, closeSettings} from './offline.js?v=38c80ff5df63'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=906c980c0b4b'
+import {training} from './training.js?v=906c980c0b4b'
+import {lessons} from './lessons.js?v=906c980c0b4b'
+import {english} from './english.js?v=906c980c0b4b'
+import {reading} from './reading.js?v=906c980c0b4b'
+import {bindOrientation} from './orientation.js?v=906c980c0b4b'
+import {startProgress} from './progress.js?v=906c980c0b4b'
+import {registerOffline, bindOffline, closeSettings} from './offline.js?v=906c980c0b4b'
 
-const version = '38c80ff5df63'
+const version = '906c980c0b4b'
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
   ['舒尔特方格', [
@@ -108,7 +109,7 @@ async function enterDigit(key) {
     find('.pins').animate?.([{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}], {duration:160,iterations:2})
     return
   }
-  await importProgress()
+  await startProgress(importProgress, showHome)
   checking = false
   unlocked = true
   showHome()
@@ -150,13 +151,13 @@ function showHome() {
       <b>${label}</b><span>${description}</span><i>${icon('arrow')}</i></button>`).join('')}</section>
     <footer>
       ${category === 0 ? `<button data-mode="records">${icon('trophy')}最高记录</button>` : ''}
-      ${'serviceWorker' in navigator ? `<button id="offline" aria-describedby="offline-hint">${icon('download')}<span></span></button>
-        <button id="settings">${icon('settings')}设置</button>
-        <p id="offline-hint" role="status"></p>` : ''}
+      ${'serviceWorker' in navigator ? `<button id="offline" aria-describedby="offline-hint">${icon('download')}<span></span></button>` : ''}
+      <button id="settings">${icon('settings')}设置</button>
+      <p id="offline-hint" role="status"></p>
     </footer>
   </div>`
   bindOrientation()
-  if ('serviceWorker' in navigator) bindOffline()
+  bindOffline()
   find('.brand').onclick = bounce
   find('#audio').onclick = () => {
     set('sound',!sound())

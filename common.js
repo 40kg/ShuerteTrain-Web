@@ -25,14 +25,47 @@ export function get(key, fallback) {
   } catch { /* Local storage may be disabled. */ }
   return fallback
 }
+// A single hook covers scores, lesson selections, reading position and preferences.
+let onChange
+export function watchStorage(callback) { onChange = callback }
+export function storedKeys() {
+  const keys = new Set(memory.keys())
+  try {
+    for (const name of Object.keys(localStorage)) {
+      if (name.startsWith(prefix)) keys.add(name.slice(prefix.length))
+    }
+  } catch { /* Web storage may be disabled. */ }
+  return keys
+}
+
 export function set(key, value) {
   try {
     localStorage.setItem(prefix + key, JSON.stringify(value))
     memory.delete(key)
   } catch {
     memory.set(key, value)
-    toast('设备存储不可用，进度仅在本次打开期间保留')
+    toast('网页存储不可用，请导出存档以保留进度')
   }
+  onChange?.(key, value)
+}
+
+// Validate imports first. Roll back the entire batch on a quota or storage error.
+export function importSettings(data) {
+  const before = new Map()
+  try {
+    for (const [key, value] of Object.entries(data)) {
+      const name = prefix + key
+      before.set(name, localStorage.getItem(name))
+      localStorage.setItem(name, JSON.stringify(value))
+    }
+  } catch (error) {
+    for (const [name, value] of [...before].reverse()) {
+      if (value === null) localStorage.removeItem(name)
+      else localStorage.setItem(name, value)
+    }
+    throw error
+  }
+  for (const key of Object.keys(data)) memory.delete(key)
 }
 export const sound = () => get('sound', true)
 export const onLeave = callback => cleanup.add(callback)

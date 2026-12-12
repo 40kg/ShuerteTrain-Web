@@ -1,8 +1,9 @@
-import {root, get, set, toast} from './common.js?v=38c80ff5df63'
-import {saveModel} from './model-cache.js?v=38c80ff5df63'
-import {clearModelCache} from './voice.js?v=38c80ff5df63'
+import {root, get, set, toast} from './common.js?v=906c980c0b4b'
+import {showProgress} from './progress.js?v=906c980c0b4b'
+import {saveModel} from './model-cache.js?v=906c980c0b4b'
+import {clearModelCache} from './voice.js?v=906c980c0b4b'
 
-const version = '38c80ff5df63'
+const version = '906c980c0b4b'
 const service = navigator.serviceWorker
 let registration
 let state = get('offlineRelease', '') === version ? 'saved' : 'idle'
@@ -12,12 +13,12 @@ const busy = () => ['preparing','checking','clearing','model','downloading'].inc
 
 // Start installing at page load. Only download the full library after confirmation.
 export function registerOffline() {
-  registration = service.register('./sw.js?v=38c80ff5df63', {updateViaCache:'none'}).catch(() => null)
+  registration = service.register('./sw.js?v=906c980c0b4b', {updateViaCache:'none'}).catch(() => null)
 }
 
 const find = id => document.getElementById(id)
 const panel = find('resource-panel')
-let opener, report = '', checking = false, clearError = ''
+let report = '', checking = false, clearError = ''
 
 // A previously complete library can lose files even without a version change.
 service?.addEventListener('message', ({data}) => {
@@ -28,11 +29,25 @@ service?.addEventListener('message', ({data}) => {
   show('error', report)
 })
 
+function selectPage(progress) {
+  find('resources-page').hidden = progress
+  find('progress-page').hidden = !progress
+  find('resources-tab').setAttribute('aria-pressed', String(!progress))
+  find('progress-tab').setAttribute('aria-pressed', String(progress))
+  if (progress) showProgress()
+  panel.querySelector('section').scrollTop = 0
+}
+find('resources-tab').onclick = () => selectPage(false)
+find('progress-tab').onclick = () => {
+  if (!find('settings-tabs').hidden) selectPage(true)
+}
+
 export function bindOffline() {
   const button = find('settings') || find('repair')
   button.onclick = () => {
-    opener = button
     find('resource-title').textContent = button.id === 'settings' ? '设置' : '资源修复'
+    find('settings-tabs').hidden = button.id !== 'settings' || !service
+    selectPage(!service)
     panel.hidden = false
     root.inert = true
     render()
@@ -47,7 +62,10 @@ export function closeSettings() {
   if (state === 'clearing') return true
   panel.hidden = true
   root.inert = false
-  opener?.focus()
+  find('settings-tabs').hidden = true
+  find('progress-page').hidden = true
+  const button = find('settings') || find('repair')
+  button?.focus()
   return true
 }
 find('close-settings').onclick = closeSettings
@@ -68,7 +86,7 @@ find('clear-resources').onclick = async () => {
 function render() {
   if (!panel.hidden) {
     find('check-resources').disabled = find('clear-resources').disabled = busy()
-    find('close-settings').disabled = state === 'clearing'
+    find('close-settings').disabled = find('progress-tab').disabled = state === 'clearing'
     find('check-scope').textContent = get('offlineRelease', '')
       ? '核对全部离线文件，只补齐缺失或损坏的内容。'
       : '核对基础文件和已缓存的课程，只修复异常内容。'
