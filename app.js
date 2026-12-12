@@ -1,13 +1,12 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=906c980c0b4b'
-import {training} from './training.js?v=906c980c0b4b'
-import {lessons} from './lessons.js?v=906c980c0b4b'
-import {english} from './english.js?v=906c980c0b4b'
-import {reading} from './reading.js?v=906c980c0b4b'
-import {bindOrientation} from './orientation.js?v=906c980c0b4b'
-import {startProgress} from './progress.js?v=906c980c0b4b'
-import {registerOffline, bindOffline, closeSettings} from './offline.js?v=906c980c0b4b'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=36828af966b5'
+import {training} from './training.js?v=36828af966b5'
+import {lessons} from './lessons.js?v=36828af966b5'
+import {english} from './english.js?v=36828af966b5'
+import {reading} from './reading.js?v=36828af966b5'
+import {bindOrientation} from './orientation.js?v=36828af966b5'
+import {startProgress} from './progress.js?v=36828af966b5'
+import {startServices, bindOffline, closeSettings} from './offline.js?v=36828af966b5'
 
-const version = '906c980c0b4b'
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
   ['舒尔特方格', [
@@ -39,6 +38,7 @@ const paths = {
   repair:'<path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8.5 11.5l2.5 2.5 4.5-5"/>',
   rotate:'<rect x="4.5" y="7" width="15" height="10" rx="2"/><path d="M3 7a10 10 0 0 1 11-5l2 1m-1-2 1 2-2 1M21 17a10 10 0 0 1-11 5l-2-1m1 2-1-2 2-1"/>',
   download:'<path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>',
+  update:'<path d="M20 11a8 8 0 1 0-2.4 6.7M20 5v6h-6M12 16V8m-3 3 3-3 3 3"/>',
 }
 const icon = name => '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">' + paths[name] + '</svg>'
 const orientationButton = '<button id="orientation">' + icon('rotate') + '<span></span></button>'
@@ -153,6 +153,10 @@ function showHome() {
       ${category === 0 ? `<button data-mode="records">${icon('trophy')}最高记录</button>` : ''}
       ${'serviceWorker' in navigator ? `<button id="offline" aria-describedby="offline-hint">${icon('download')}<span></span></button>` : ''}
       <button id="settings">${icon('settings')}设置</button>
+      <div id="site-update" hidden>
+        ${icon('update')}<span role="status"></span>
+        <button id="apply-update" class="primary">立即更新</button>
+      </div>
       <p id="offline-hint" role="status"></p>
     </footer>
   </div>`
@@ -208,11 +212,4 @@ window.addEventListener('keydown', event => {
 window.addEventListener('pageshow', event => { if (event.persisted) showLock() })
 
 showLock()
-if ('serviceWorker' in navigator) {
-  registerOffline()
-  // Check only on startup. Never replace a game or interrupt a recording.
-  fetch('./version.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(live => {
-    if (!unlocked && !checking && !digits && document.querySelector('#resource-panel').hidden && live.version && live.version !== version &&
-        !location.search.includes('v=' + live.version)) location.replace('./?v=' + encodeURIComponent(live.version))
-  }).catch(() => {})
-}
+startServices()

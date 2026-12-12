@@ -1,9 +1,10 @@
-import {root, get, set, toast} from './common.js?v=906c980c0b4b'
-import {showProgress} from './progress.js?v=906c980c0b4b'
-import {saveModel} from './model-cache.js?v=906c980c0b4b'
-import {clearModelCache} from './voice.js?v=906c980c0b4b'
+import {root, get, set, toast} from './common.js?v=36828af966b5'
+import {showProgress} from './progress.js?v=36828af966b5'
+import {saveModel} from './model-cache.js?v=36828af966b5'
+import {clearModelCache} from './voice.js?v=36828af966b5'
+import {watchUpdates, renderUpdate, updating} from './updates.js?v=36828af966b5'
 
-const version = '906c980c0b4b'
+const version = '36828af966b5'
 const service = navigator.serviceWorker
 let registration
 let state = get('offlineRelease', '') === version ? 'saved' : 'idle'
@@ -12,8 +13,13 @@ const labels = {idle:'离线下载', preparing:'正在准备', checking:'正在�
 const busy = () => ['preparing','checking','clearing','model','downloading'].includes(state)
 
 // Start installing at page load. Only download the full library after confirmation.
-export function registerOffline() {
-  registration = service.register('./sw.js?v=906c980c0b4b', {updateViaCache:'none'}).catch(() => null)
+function registerOffline() {
+  registration = service.register('./sw.js?v=36828af966b5', {updateViaCache:'none'}).catch(() => null)
+}
+
+export function startServices() {
+  if (service) registerOffline()
+  watchUpdates(render)
 }
 
 const find = id => document.getElementById(id)
@@ -64,6 +70,7 @@ export function closeSettings() {
   root.inert = false
   find('settings-tabs').hidden = true
   find('progress-page').hidden = true
+  render()
   const button = find('settings') || find('repair')
   button?.focus()
   return true
@@ -72,7 +79,7 @@ find('close-settings').onclick = closeSettings
 panel.onclick = event => { if (event.target === panel) closeSettings() }
 find('check-resources').onclick = () => requestDownload(true)
 find('clear-resources').onclick = async () => {
-  if (busy() || !confirm('清空本设备上的资源缓存并重新加载？离线使用需要重新下载。学习记录、设置和导入的书会保留。')) return
+  if (busy() || updating() || !confirm('清空本设备上的资源缓存并重新加载？离线使用需要重新下载。学习记录、设置和导入的书会保留。')) return
   const previous = state
   clearError = ''
   show('clearing', '正在检查连接并清理缓存…')
@@ -84,8 +91,9 @@ find('clear-resources').onclick = async () => {
 }
 
 function render() {
+  renderUpdate(busy() || !panel.hidden)
   if (!panel.hidden) {
-    find('check-resources').disabled = find('clear-resources').disabled = busy()
+    find('check-resources').disabled = find('clear-resources').disabled = busy() || updating()
     find('close-settings').disabled = find('progress-tab').disabled = state === 'clearing'
     find('check-scope').textContent = get('offlineRelease', '')
       ? '核对全部离线文件，只补齐缺失或损坏的内容。'
@@ -97,7 +105,8 @@ function render() {
   const button = find('offline')
   if (!button) return
   button.dataset.state = state
-  button.disabled = busy()
+  button.disabled = busy() || updating()
+  button.toggleAttribute('data-paused', updating())
   button.style.setProperty('--progress', (progress || 0) + '%')
   button.querySelector('span').textContent = labels[state] + (progress == null ? '' : ' ' + progress + '%')
   const note = find('offline-hint')
@@ -112,7 +121,7 @@ function show(next, message = '', percent = null) {
 }
 
 async function requestDownload(manual = false) {
-  if (busy()) return
+  if (busy() || updating()) return
   const prompt = state === 'saved' ? '重新检查全部离线资源并修复损坏或缺失的文件？'
     : '下载全部课本、朗读、绘本和跟读模型，约 137 MB。建议连接 Wi-Fi，并保持网页打开。'
   const retry = state === 'error'
