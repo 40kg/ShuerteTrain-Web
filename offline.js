@@ -1,7 +1,7 @@
-import {root, get, set, toast} from './common.js?v=393dde209f6c'
-import {clearModelCache} from './voice.js?v=393dde209f6c'
+import {root, get, set, toast} from './common.js?v=82a862501364'
+import {clearModelCache} from './voice.js?v=82a862501364'
 
-const version = '393dde209f6c'
+const version = '82a862501364'
 const service = navigator.serviceWorker
 let registration
 let state = get('offlineRelease', '') === version ? 'saved' : 'idle'
@@ -11,7 +11,7 @@ const busy = () => ['preparing','checking','clearing','downloading'].includes(st
 
 // Start installing at page load. Only download the full library after confirmation.
 export function registerOffline() {
-  registration = service.register('./sw.js?v=393dde209f6c', {updateViaCache:'none'}).catch(() => null)
+  registration = service.register('./sw.js?v=82a862501364', {updateViaCache:'none'}).catch(() => null)
 }
 
 const find = id => document.getElementById(id)

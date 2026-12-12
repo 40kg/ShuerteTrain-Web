@@ -63,9 +63,20 @@ export async function clearModelCache() {
 function loadModel(signal) {
   return new Promise((resolve, reject) => {
     const model = new window.Vosk.Model(modelURL.href, -2)
-    const timer = setTimeout(fail, 120000)
-    function fail() {
+    let timer = setTimeout(fail, 120000)
+    const service = navigator.serviceWorker
+    function progress({data}) {
+      if (data?.type !== 'model-progress') return
       clearTimeout(timer)
+      timer = setTimeout(fail, 120000)
+    }
+    service?.addEventListener('message', progress)
+    function stopWatching() {
+      clearTimeout(timer)
+      service?.removeEventListener('message', progress)
+    }
+    function fail() {
+      stopWatching()
       // The wrapper's terminate message assumes the model has finished loading.
       // Cancel the actual worker too so a pending download cannot repopulate IDB.
       if (model.ready) model.terminate()
@@ -77,7 +88,7 @@ function loadModel(signal) {
     model.addEventListener('error', fail, {once: true})
     model.on('load', message => {
       if (!message.result) return fail()
-      clearTimeout(timer)
+      stopWatching()
       model.removeEventListener('error', fail)
       resolve(model)
     })
@@ -88,7 +99,7 @@ async function load(signal) {
   if (!window.Vosk) {
     await new Promise((resolve, reject) => {
       const script = document.createElement('script')
-      script.src = './vosk.js?v=393dde209f6c'
+      script.src = './vosk.js?v=82a862501364'
       script.onload = resolve
       script.onerror = reject
       document.head.append(script)

@@ -1,12 +1,12 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=393dde209f6c'
-import {training} from './training.js?v=393dde209f6c'
-import {lessons} from './lessons.js?v=393dde209f6c'
-import {english} from './english.js?v=393dde209f6c'
-import {reading} from './reading.js?v=393dde209f6c'
-import {bindOrientation} from './orientation.js?v=393dde209f6c'
-import {registerOffline, bindOffline, closeSettings} from './offline.js?v=393dde209f6c'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=82a862501364'
+import {training} from './training.js?v=82a862501364'
+import {lessons} from './lessons.js?v=82a862501364'
+import {english} from './english.js?v=82a862501364'
+import {reading} from './reading.js?v=82a862501364'
+import {bindOrientation} from './orientation.js?v=82a862501364'
+import {registerOffline, bindOffline, closeSettings} from './offline.js?v=82a862501364'
 
-const version = '393dde209f6c'
+const version = '82a862501364'
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
   ['舒尔特方格', [
