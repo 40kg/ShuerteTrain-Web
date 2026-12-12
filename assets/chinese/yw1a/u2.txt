@@ -1,0 +1,46 @@
+# 第二单元 · 汉语拼音（第 20–31 页）：字母和音节的拼读练习不收录（另有「拼音」页），
+# 只收录每课的词语、要认的字和儿歌《小白兔》，以及语文园地二的「识字加油站」（拼音本封面，要认的 8 个字）、
+# 「用拼音 · 比一比，读一读」里的词语（家长要求加入）。「读准声调」只有音节，不收录。
+# 汉语拼音 1《ɑ o e》、2《i u ü》没有词语和要认的字；日积月累《画》在「诗词」里；「和大人一起读」不收录。
+# 行格式与英语课文相同，只是「| 」后面是拼音（不是中文）：title / section / line / words / word，「 / 」分行；
+# 拼音也按「 / 」分行，每个汉字一个音节，由 scripts/voiceover/annotate_chinese_textbook_pinyin.py 生成，改了文字要重新运行。
+# 录音 NN.m4a 按 title、line、word 出现的顺序一一对应，00 是单元标题。
+title 拼音课里的字词 | pīn yīn kè lǐ de zì cí
+words 3 b p m f · 读词语 | dú cí yǔ
+word 爸爸 | bà ba
+word 妈妈 | mā ma
+words 3 b p m f · 认一认 | rèn yi rèn
+word 爸 | bà
+word 妈 | mā
+words 4 d t n l · 读词语 | dú cí yǔ
+word 大地 | dà dì
+word 马路 | mǎ lù
+word 泥土 | ní tǔ
+words 4 d t n l · 认一认 | rèn yi rèn
+word 大 | dà
+word 马 | mǎ
+word 路 | lù
+word 土 | tǔ
+section 4 d t n l · 读一读 | dú yi dú
+line 小白兔 | xiǎo bái tù
+line 小白兔，穿皮袄， / 耳朵长，尾巴小。 | xiǎo bái tù chuān pí ǎo / ěr duo cháng wěi ba xiǎo
+line 三瓣嘴，胡子翘， / 一动一动总在笑。 | sān bàn zuǐ hú zi qiào / yí dòng yí dòng zǒng zài xiào
+words 语文园地二 · 识字加油站 | yǔ wén yuán dì èr shí zì jiā yóu zhàn
+word 拼音本 | pīn yīn běn
+word 学校 | xué xiào
+word 班级 | bān jí
+word 姓名 | xìng míng
+words 语文园地二 · 认一认 | yǔ wén yuán dì èr rèn yi rèn
+word 本 | běn
+word 学 | xué
+word 校 | xiào
+word 班 | bān
+word 级 | jí
+word 姓 | xìng
+word 名 | míng
+word 王 | wáng
+words 语文园地二 · 用拼音 · 比一比，读一读 | yǔ wén yuán dì èr yòng pīn yīn bǐ yi bǐ dú yi dú
+word 蜡笔 | là bǐ
+word 大米 | dà mǐ
+word 扶梯 | fú tī
+word 地图 | dì tú

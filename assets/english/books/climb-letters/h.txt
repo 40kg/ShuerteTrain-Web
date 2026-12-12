@@ -1,0 +1,41 @@
+# Hungry Hat：由 scripts/english/build_picture_book.py 从 h.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title Hungry Hat | 饥饿的帽子先生
+words 0.13-0.64 0.64-0.87
+
+page p01
+line The Hungry Hat is hungry. | 饥饿的帽子先生真的很饿。
+words 0.12-0.30 0.30-0.92 1.04-1.27 1.86-2.00 2.00-2.67
+line "Hi, ham! I'm hungry." | “嗨，火腿！我饿了。”
+words 0.14-0.50 0.54-0.98 1.87-2.41 2.41-3.18
+
+page p02
+line "Hi, hot dog! I'm hungry." | “嗨，热狗！我饿了。”
+words 0.14-0.59 0.59-0.76 0.92-1.15 2.50-2.99 2.99-3.77
+
+page p03
+line "Hi, hamburger! I'm hungry." | “嗨，汉堡包！我饿了。”
+words 0.14-0.51 0.51-1.38 2.54-3.07 3.07-3.84
+
+page p04
+line "Hi, hen! I'm hungry." | “嗨，母鸡！我饿了。”
+words 0.14-0.44 0.46-0.90 1.89-2.44 2.44-3.25
+
+page p05
+line "Hi, horse! I'm hungry." | “嗨，马！我饿了。”
+words 0.13-0.51 0.51-1.08 2.29-2.89 2.89-3.65
+
+page p06
+line "Hi, hippo! I'm hungry." | “嗨，河马！我饿了。”
+words 0.13-0.44 0.47-1.07 2.03-2.52 2.52-3.31
+
+page p07
+line "Hi, house! I'm hungry." | “嗨，房子！我饿了。”
+words 0.13-0.46 0.47-1.10 1.96-2.46 2.46-3.18
+
+page p08
+line "I'm hungry too." | “我也饿了。”
+words 0.12-0.55 0.55-1.16 1.24-2.12

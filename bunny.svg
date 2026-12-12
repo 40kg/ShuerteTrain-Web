@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 398">
+ <defs>
+  <linearGradient id="fur" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".8" stop-color="#fffaf0"/><stop offset="1" stop-color="#f8ecda"/></linearGradient>
+  <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ffb3aa"/><stop offset="1" stop-color="#ffdfc9"/></linearGradient>
+  <linearGradient id="book" x2=".3" y2="1"><stop stop-color="#79c9b7"/><stop offset="1" stop-color="#3eaa97"/></linearGradient>
+  <g id="star" fill="#ffd368" stroke="#edab4a" stroke-width="3" stroke-linejoin="round">
+   <path d="M0 -22 Q5 -4 20 0 Q5 4 0 22 Q-5 4 -20 0 Q-5 -4 0 -22Z"/>
+  </g>
+ </defs>
+ <ellipse cx="248" cy="363" rx="195" ry="19" fill="#538f6c" opacity=".2"/>
+ <use href="#star" transform="translate(117 109) rotate(13)"/><use href="#star" transform="translate(60 177) scale(.56)"/>
+ <use href="#star" transform="translate(395 103) scale(.65)"/>
+ <g stroke-linejoin="round" stroke-linecap="round">
+  <!-- A stack of storybooks and a little reading companion -->
+  <g stroke="#6a5541" stroke-width="4">
+   <rect x="360" y="320" width="123" height="34" rx="9" fill="#ffc867"/>
+   <path d="M470 326H370q-8 11 0 21h100q-5 -11 0 -21" fill="#fff5db" stroke-width="2.7"/>
+   <rect x="372" y="291" width="98" height="30" rx="8" fill="#ef927d"/>
+   <path d="M461 297h-78q-5 8 0 17h78q-5 -8 0 -17" fill="#fff5db" stroke-width="2.7"/>
+   <path d="M411 221q-19 -12 -4 -17q10 -1 11 14q6 -23 14 -13q5 6 -10 15" fill="#ffcc52"/>
+   <path d="M382 266q-3 -46 34 -48q35 -2 39 39q13 10 14 20q-2 5 -16 2Q446 294 411 292Q376 290 382 266" fill="#ffdb67"/>
+   <path d="M448 258q-24 -9 -22 6q3 13 23 4" fill="#ffc050" stroke-width="3"/>
+   <path d="M387 245l-15 6l15 5" fill="#ff9959" stroke-width="3"/>
+   <circle cx="401" cy="242" r="4" fill="#624b3b" stroke="none"/><ellipse cx="404" cy="256" rx="8" ry="5" fill="#ff9c73" stroke="none"/>
+  </g>
+  <g stroke="#604f41" stroke-width="5">
+   <path d="M173 125C131 69 135 22 162 17C190 12 216 60 222 100M262 94C269 42 294 5 320 13C351 22 339 83 302 126" fill="url(#fur)"/>
+   <path d="M182 108Q142 37 167 39Q183 38 206 106M276 103Q304 19 316 36Q328 53 292 113" fill="url(#pink)" stroke="none"/>
+   <path d="M131 189C134 123 174 89 232 89C309 88 340 128 345 179C368 219 337 270 237 270C147 271 104 235 131 189Z" fill="url(#fur)"/>
+   <path d="M215 107q5 4 12 -3q5 10 14 2" stroke="#ecdcc6" fill="none" stroke-width="4"/>
+   <path d="M186 152q-6 -5 -14 1M281 151q8 -6 15 1" stroke-width="4" fill="none"/>
+   <g fill="#58483f" stroke="none">
+    <ellipse cx="183" cy="183" rx="8.2" ry="11.3"/><ellipse cx="285" cy="183" rx="8.2" ry="11.3"/>
+    <g fill="white"><circle cx="181" cy="179" r="2.8"/><circle cx="283" cy="179" r="2.8"/></g>
+    <g fill="#ffb7a7"><ellipse cx="159" cy="205" rx="18" ry="11"/><ellipse cx="309" cy="205" rx="18" ry="11"/></g>
+   </g>
+   <path d="M226 194q8 -5 16 0q-7 11 -16 0" stroke-width="3" fill="#975f4c"/>
+   <path d="M221 203q6 9 13 0q7 9 13 0" stroke-width="4" fill="none"/>
+   <path d="M158 246Q137 260 142 301L329 316Q340 269 310 245" fill="#f8bc54"/>
+   <path d="M155 239Q184 257 235 257Q296 255 317 237Q338 235 326 261Q272 301 154 264Q136 251 155 239Z" fill="#ff9969"/>
+   <path d="M141 281Q93 261 93 298Q95 325 142 328M324 288Q370 257 377 295Q381 330 331 332" fill="url(#fur)"/>
+   <path d="M160 307C123 278 92 326 112 353Q125 375 167 360M310 304Q357 277 361 330Q368 375 306 362" fill="url(#fur)"/>
+   <g fill="#fed1be" stroke="none"><ellipse cx="133" cy="333" rx="12" ry="16" transform="rotate(-21 133 333)"/><ellipse cx="333" cy="335" rx="12" ry="16" transform="rotate(21 333 335)"/></g>
+   <!-- Curved pages, cover, bookmark and paws -->
+   <path d="M131 246L135 229Q190 224 235 258Q277 225 338 230L342 249L239 291Z" fill="#fffdf2" stroke-width="4"/>
+   <path d="M150 238Q192 239 229 263M245 262Q281 239 321 238" stroke="#dfba87" stroke-width="3" fill="none"/>
+   <path d="M235 268Q185 236 120 240L145 341Q197 343 226 366Q236 374 246 366Q278 345 324 341L351 240Q283 236 235 268Z" fill="url(#book)"/>
+   <path d="M235 269V365M236 273Q291 245 343 247M128 247Q176 245 227 273" stroke="#318773" stroke-width="3.5" fill="none"/>
+   <path d="M171 245l6 44l10 -11l12 8l-9 -36" fill="#ffbb55" stroke-width="3"/>
+   <path d="M284 278l6 11l13 1l-9 10l2 13l-12 -6l-11 6l2 -13l-10 -9l13 -2Z" fill="#fff2bc" stroke="none"/>
+   <path d="M109 278Q106 263 133 266Q158 271 152 290Q150 310 125 306Q100 303 109 278M361 278Q363 260 339 266Q316 270 319 291Q324 309 344 306Q367 304 361 278" fill="url(#fur)" stroke-width="4.8"/>
+  </g>
+  <g fill="none" stroke="#7dbf86" stroke-width="6">
+   <path d="M80 349Q72 307 47 298M75 341Q75 321 89 310M62 345Q57 333 41 333"/>
+  </g>
+  <g fill="#87c88c"><ellipse cx="49" cy="300" rx="20" ry="10" transform="rotate(40 49 300)"/><ellipse cx="85" cy="315" rx="9" ry="16" transform="rotate(28 85 315)"/><ellipse cx="47" cy="335" rx="14" ry="7" transform="rotate(15 47 335)"/></g>
+  <path d="M374 187C356 178 354 159 366 159Q375 159 376 167Q384 155 392 163Q400 173 374 187" fill="#ff998e" stroke="#ef877d" stroke-width="2"/>
+  <path d="M92 209l-14 -4M93 222l-13 6" stroke="#efa85d" stroke-width="6"/>
+ </g>
+</svg>

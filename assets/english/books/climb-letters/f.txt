@@ -1,0 +1,43 @@
+# The Frog's Love Story：由 scripts/english/build_picture_book.py 从 f.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title The Frog's Love Story | 青蛙的爱情故事
+words 0.13-0.35 0.35-0.80 1.02-1.26 1.26-1.82
+
+page p01
+line A frog falls in love with a fox. | 青蛙爱上了狐狸。
+words 0.13-0.31 0.31-0.39 0.39-0.73 1.48-1.74 1.74-2.37 2.86-3.00 3.01-3.25 3.40-3.56
+
+page p02
+line "Fresh fruits for you, dear fox!" | “亲爱的狐狸，新鲜的水果送给你！”
+words 0.12-0.70 0.70-1.04 1.11-1.57 1.57-2.03 2.22-2.55 2.79-3.37
+
+page p03
+line "A fish for you, dear fox!" | “亲爱的狐狸，这条鱼送给你！”
+words 0.13-0.20 0.20-0.73 0.87-1.01 1.01-1.38 1.79-2.12 2.23-2.80
+
+page p04
+line "Flowers for you, dear fox!" | “亲爱的狐狸，这些花送给你！”
+words 0.11-0.82 0.82-0.96 0.99-1.47 2.00-2.33 2.47-3.02
+
+page p05
+line One day, the fox's house is on fire. | 一天，狐狸的房子着火了。
+words 0.12-0.40 0.40-0.79 1.39-1.46 1.67-2.25 2.25-2.75 3.16-3.28 3.43-3.68 3.73-4.28
+line "Help! Help!" | “救命啊！救命啊！”
+words 0.12-0.48 1.30-1.69
+line The fox is frightened. | 狐狸害怕极了。
+words 0.12-0.19 0.38-0.86 1.19-1.38 1.58-2.20
+
+page p06
+line The frog saves the fox. | 青蛙救出了狐狸。
+words 0.13-0.22 0.37-0.65 1.06-1.56 1.62-1.86 2.02-2.47
+
+page p07
+line "You are my hero." | “你是我的英雄。”
+words 0.12-0.39 0.44-1.02 1.18-1.56 1.56-1.97
+
+page p08
+line The fox falls in love with the frog. | 狐狸爱上了青蛙。
+words 0.12-0.18 0.36-0.55 0.68-0.79 1.53-1.72 1.72-2.31 2.60-2.69 2.81-2.90 3.12-3.37

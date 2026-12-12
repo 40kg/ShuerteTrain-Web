@@ -1,0 +1,93 @@
+# 一年级下册 Unit 1 课文（上海教育出版社《英语》一年级下册，与一年级上册同一套书），格式说明见 ../g1a/u1.txt。
+# 标题录音是原版录音里单独读的单元标题。录音里的页码和板块提示语只显示、不播放。
+# 文字以课本为准：对照课本内页文字（课课贴）和配套课件逐句核对；课本资料里查不到的句子按原版录音整理。
+
+title What food do you like? | 你喜欢什么食物？
+
+section Ready? Go!  A  Listen. Then point and say. | 听一听，再指一指、说一说
+line What food do you like? / I like noodles. | 你喜欢什么食物？/ 我喜欢面条。
+time 0.12-1.78 2.87-4.76
+line I like baozi. | 我喜欢包子。
+line I like rice! | 我喜欢米饭！
+line I like carrots and tomatoes too. | 我也喜欢胡萝卜和西红柿。
+line I like bread and eggs. | 我喜欢面包和鸡蛋。
+line I like milk too. | 我也喜欢牛奶。
+
+section B  Listen and chant. | 听一听，念歌谣
+line Eggs, eggs. One, two, three. / One for you and two for me. / Two for you? No. Two for me! / Eggs, eggs. One, two, three. / Eggs, eggs. One, two, three. / One for you and one for me. / One for Mother! Yes, I see! / Eggs, eggs. One, two, three. | 鸡蛋，鸡蛋。一、二、三。/ 一个给你，两个给我。/ 两个给你？不。两个给我！/ 鸡蛋，鸡蛋。一、二、三。/ 鸡蛋，鸡蛋。一、二、三。/ 一个给你，一个给我。/ 一个给妈妈！好，我明白了！/ 鸡蛋，鸡蛋。一、二、三。
+time 1.52-5.53 6.43-10.18 11.38-16.43 17.23-21.13 23.28-27.23 28.08-31.98 32.98-36.83 37.73-41.63
+
+section C  Listen, point and repeat. | 听一听，指一指，跟着说
+line 1. I eat baozi and drink milk. | 1. 我吃包子，喝牛奶。
+line 2. I eat carrots, fish and rice. | 2. 我吃胡萝卜、鱼和米饭。
+line 3. I eat noodles. | 3. 我吃面条。
+
+section Story  A  Look and tick.  B  Listen and check. | 故事：看一看、勾一勾，再听一听、核对
+line What does Leon like to eat in the story? | 故事里，利昂喜欢吃什么？
+line Leon in the garden | 利昂在花园里
+line Look at the garden, Laura. | 看这个花园，劳拉！
+line It's lovely. But where's Leon? | 真漂亮。可是利昂在哪儿呢？
+line I don't know. | 我不知道。
+line Look! It's Blue Clue! | 看！是蓝色线索！
+line Leon is hungry! | 利昂饿了！
+line What food does Leon like? | 利昂喜欢吃什么呢？
+line I don't know. But I have an idea. | 我不知道。不过我有个主意。
+line Tomatoes! / Do you like tomatoes, Andy? / Yes, I do! | 西红柿！/ 你喜欢西红柿吗，安迪？/ 是的，我喜欢！
+time 0.12-1.12 1.82-3.97 4.77-6.72
+line Do you like tomatoes, Leon? | 你喜欢西红柿吗，利昂？
+line Apples! Do you like apples, Laura? | 苹果！你喜欢苹果吗，劳拉？
+line Yes, I do! | 是的，我喜欢！
+line Do you like apples, Leon? | 你喜欢苹果吗，利昂？
+line Carrots! Do you like carrots, Andy? | 胡萝卜！你喜欢胡萝卜吗，安迪？
+line No, I don't! | 不，我不喜欢！
+line But do you like carrots, Leon? | 那你喜欢胡萝卜吗，利昂？
+line Look! Bugs! | 看！虫子！
+line Eww! Let's go! | 咦！我们走吧！
+line Bugs? Yum! | 虫子？好吃！
+line Here's Leon! Leon likes bugs! | 利昂在这儿！利昂喜欢吃虫子！
+line What food do you like? | 想一想：你喜欢什么食物？
+
+section Communicate  Think, stick and talk. | 想一想，贴一贴，说一说
+line Do you like fish? / Yes, I do! | 你喜欢鱼吗？/ 是的，我喜欢！
+time 0.17-1.77 2.37-4.52
+line Do you like ...? / Yes, I do. / No, I don't. | 你喜欢……吗？/ 是的，我喜欢。/ 不，我不喜欢。
+time 0.12-2.37 3.40-5.60 6.50-8.20
+line Think! What do you like to eat for dinner? | 想一想：晚饭你喜欢吃什么？
+
+section Extend | 拓展
+line The spider and the honey tree | 蜘蛛和蜂蜜树
+line A story from Liberia | 一个来自利比里亚的故事
+line One day, Anna is looking for food. | 一天，安娜在找吃的。
+line She meets a spider. | 她遇到了一只蜘蛛。
+line Can I come with you? / OK. | 我可以和你一起去吗？/ 好的。
+time 0.17-1.87 2.67-3.66
+line Look! Bananas! / No bananas for me! | 看！香蕉！/ 我不要香蕉！
+time 0.12-2.07 2.97-5.02
+line Look! Plums! | 看！李子！
+line No plums for me! | 我不要李子！
+line I love honey! / Me too! | 我爱吃蜂蜜！/ 我也是！
+time 0.12-1.32 1.97-3.18
+line Later ... | 后来……
+line Oh, no! I can't get out! / Ha ha! Let me help you. | 哦，不！我出不来了！/ 哈哈！我来帮你。
+time 0.12-3.22 4.02-6.22
+line Think! What does the spider like to eat? | 想一想：蜘蛛喜欢吃什么？
+
+section Sounds | 字母和发音
+line Aa  [æ] / Look, Alice! An ant on the apple. / Oh! An ant on the apple. / Look, Alice! An ant on the apple. / Oh! An ant on the apple. | 字母 Aa，发音 [æ] / 看，爱丽丝！苹果上有一只蚂蚁。/ 哦！苹果上有一只蚂蚁。/ 看，爱丽丝！苹果上有一只蚂蚁。/ 哦！苹果上有一只蚂蚁。
+time 0.25-1.70 7.25-11.55 12.05-15.10 19.25-23.45 24.10-27.25
+line Bb  [b] / I see a bee. I see a bird. / I see a bee and a bird. / I see a bee. I see a bird. / I see a bee and a bird. | 字母 Bb，发音 [b] / 我看见一只蜜蜂。我看见一只小鸟。/ 我看见一只蜜蜂和一只小鸟。/ 我看见一只蜜蜂。我看见一只小鸟。/ 我看见一只蜜蜂和一只小鸟。
+time 0.25-1.65 7.15-11.30 12.00-15.10 21.60-25.95 26.40-31.90
+line Cc  [k] / Little cat! Little cat! Here's a can for you. / Little cat! Little cat! Here's a can for you. | 字母 Cc，发音 [k] / 小猫！小猫！给你一个罐头。/ 小猫！小猫！给你一个罐头。
+time 0.25-0.90 7.93-11.83 17.63-23.18
+line Dd  [d] / I have a doll. I have a toy dog. / Look at my doll. Look at my toy dog. / I have a doll. I have a toy dog. / Look at my doll. Look at my toy dog. | 字母 Dd，发音 [d] / 我有一个洋娃娃。我有一只玩具狗。/ 看我的洋娃娃。看我的玩具狗。/ 我有一个洋娃娃。我有一只玩具狗。/ 看我的洋娃娃。看我的玩具狗。
+time 0.23-1.48 6.93-11.38 11.73-16.23 21.38-26.38 26.73-31.73
+
+words Words | 单词
+word noodles | 面条
+word baozi | 包子
+word rice | 米饭
+word carrot | 胡萝卜
+word tomato | 西红柿
+word bread | 面包
+word egg | 鸡蛋
+word milk | 牛奶

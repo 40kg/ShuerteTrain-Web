@@ -1,0 +1,83 @@
+# 一年级上册 Unit 6 课文（沪教版《英语（口语交际）》），格式说明见 u1.txt。
+# 录音里没有读单元标题，标题录音是合成的。
+# 文字由原版录音识别后人工整理，人名等拼写请以课本为准。
+
+title What colours can you see? | 你能看到哪些颜色？
+
+section Ready? Go!  A  Listen. Then point and say. | 听一听，再指一指、说一说
+line Look at the kite! | 看这只风筝！
+line What colour is it? | 它是什么颜色的？
+line It's red, white, yellow, green, blue and black. | 它是红色、白色、黄色、绿色、蓝色和黑色的。
+
+section B  Listen and chant. | 听一听，念歌谣
+line What colour is the kite? / What colours can you see? / Red, red, red. / It's my favourite colour. / What colour is the kite? / What colours can you see? / Yellow, yellow, yellow. / It's my favourite colour. / What colour is the kite? / What colours can you see? / Green, green, green. / It's my favourite colour. | 风筝是什么颜色的？/ 你能看到哪些颜色？/ 红色，红色，红色。/ 这是我最喜欢的颜色。/ 风筝是什么颜色的？/ 你能看到哪些颜色？/ 黄色，黄色，黄色。/ 这是我最喜欢的颜色。/ 风筝是什么颜色的？/ 你能看到哪些颜色？/ 绿色，绿色，绿色。/ 这是我最喜欢的颜色。
+time 3.26-6.96 10.76-12.91 15.51-18.41 19.66-22.01 23.91-27.26 28.66-31.46 33.46-36.56 37.61-39.86 41.81-44.61 47.76-50.61 52.51-55.66 56.71-59.06
+
+section C  Listen, point and repeat. | 听一听，指一指，跟着说
+line 1. This is a cat. It's black. | 1. 这是一只猫。它是黑色的。
+line 2. This is a pencil. It's yellow. | 2. 这是一支铅笔。它是黄色的。
+line 3. This is a bird. It's green. | 3. 这是一只鸟。它是绿色的。
+line 4. This is a fish. It's red. | 4. 这是一条鱼。它是红色的。
+line 5. This is an eraser. It's white. | 5. 这是一块橡皮。它是白色的。
+line 6. This is a ruler. It's blue. | 6. 这是一把尺子。它是蓝色的。
+
+section Story | 故事
+line In the park | 在公园里
+line Children, let's play a game! | 孩子们，我们来玩个游戏吧！
+line Great! | 太好了！
+line Find something green. | 找一找绿色的东西。
+line A green tree! | 一棵绿色的树！
+line A green frog! | 一只绿色的青蛙！
+line Good job! | 做得好！
+line Find something white. | 找一找白色的东西。
+line A white bird! | 一只白色的鸟！
+line A white duck! | 一只白色的鸭子！
+line Well done! | 真棒！
+line Find something yellow! | 找一找黄色的东西！
+line Two yellow flowers! | 两朵黄色的花！
+line They're nice! | 它们真好看！
+line One for you and one for me. | 你一朵，我一朵。
+line No! Stop! | 不！别摘！
+line A bee! | 一只蜜蜂！
+line Oh no! | 哦，不！
+line It hurts! | 好疼！
+line Let's go to the hospital. | 我们去医院吧。
+line What can the children see in the park? | 想一想：孩子们在公园里能看到什么？
+
+section Communicate  Colour and talk. | 涂一涂，说一说
+line What colour is it? | 它是什么颜色的？
+line It's blue, green, yellow and black. | 它是蓝色、绿色、黄色和黑色的。
+line Think! What colour are you wearing today? | 想一想：你今天穿的是什么颜色？
+
+section Extend  Circle and count, then listen and point. | 圈一圈，数一数，再听一听、指一指
+line Colourful chameleons | 五颜六色的变色龙
+line Look, chameleons! | 看，变色龙！
+line The plant is yellow. / The chameleon is yellow, too. | 植物是黄色的。/ 变色龙也是黄色的。
+time 0.12 3.24
+line The ground is grey. / The chameleon is grey, too. | 地面是灰色的。/ 变色龙也是灰色的。
+time 0.12 3.12
+line The tree is red. / The chameleon is red, too. | 树是红色的。/ 变色龙也是红色的。
+time 0.12 3.22
+line The branch is green. / The chameleon is green, too. | 树枝是绿色的。/ 变色龙也是绿色的。
+time 0.12 2.80
+line Think! What colours are the chameleons and the plants? | 想一想：变色龙和植物都是什么颜色的？
+
+section Letters | 字母
+line U, U, duck. U, U, duck. / V, V, dove. V, V, dove. / W, W, swan. W, W, swan. | U，U，duck 鸭子。/ V，V，dove 鸽子。/ W，W，swan 天鹅。
+time 0.12 7.71 14.56
+line A white duck, / a white dove / and a white swan. / A white duck, / a white dove / and a white swan. | 一只白鸭子，/ 一只白鸽子，/ 还有一只白天鹅。/ 一只白鸭子，/ 一只白鸽子，/ 还有一只白天鹅。
+time 4.22-6.52 6.82-8.92 9.42-11.52 16.22-18.52 18.82-21.12 21.42-24.52
+line X, X, fox. X, X, fox. / Y, Y, yak. Y, Y, yak. / Z, Z, zebra. Z, Z, zebra. | X，X，fox 狐狸。/ Y，Y，yak 牦牛。/ Z，Z，zebra 斑马。
+time 0.12 7.16 13.61
+line I see a fox. I see a yak. / I see a zebra in the zoo. / I see a fox. I see a yak. / I see a zebra in the zoo. | 我看到一只狐狸，我看到一头牦牛。/ 我在动物园里看到一匹斑马。/ 我看到一只狐狸，我看到一头牦牛。/ 我在动物园里看到一匹斑马。
+time 4.90-8.80 9.65-13.60 19.20-22.95 23.90-29.20
+line U, U, duck. V, V, dove. W, W, swan. / X, X, fox. Y, Y, yak. Z, Z, zebra. | 鸭子 duck，鸽子 dove，天鹅 swan。/ 狐狸 fox，牦牛 yak，斑马 zebra。
+time 0.12 14.48
+
+words Words | 单词
+word red | 红色
+word white | 白色
+word yellow | 黄色
+word green | 绿色
+word blue | 蓝色
+word black | 黑色

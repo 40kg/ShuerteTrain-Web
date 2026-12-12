@@ -1,0 +1,35 @@
+# If You Give a Mouse a Mooncake：由 scripts/english/build_picture_book.py 从 m.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title If You Give a Mouse a Mooncake | 如果你给老鼠吃月饼
+words 0.12-0.45 0.45-0.79 0.79-1.12 1.12-1.46 1.46-1.79 1.79-2.13 2.13-2.47
+
+page p01
+line A monkey gives a mouse a mooncake. | 猴子给了老鼠一块月饼。
+words 0.12-0.55 0.59-0.81 1.24-1.34 1.34-1.90 1.90-2.05 2.32-2.86 2.86-3.06
+
+page p02
+line "May I have some milk?" | “我能喝点牛奶吗？”
+words 0.12-0.54 0.54-0.76 0.76-0.90 0.90-1.10 1.10-1.48
+line The monkey gives the mouse some milk. | 猴子给了老鼠一些牛奶。
+words 0.12-0.52 0.52-0.92 0.92-1.33 1.33-1.73 1.73-2.14 2.14-2.54 2.54-2.95
+
+page p03
+line "May I have some music?" | “能来点音乐吗？”
+words 0.12-0.56 0.56-0.78 0.78-0.89 0.89-1.16 1.16-1.71
+
+page p04
+line The monkey gives the mouse a Mozart CD. | 猴子给了老鼠一张莫扎特的音乐光盘。
+words 0.13-0.62 0.62-0.88 1.21-1.41 1.41-1.95 2.40-2.81 2.81-2.93 2.93-3.14 3.23-3.78
+
+page p05
+line "May I send a message?" | “我能发条短信吗？”
+words 0.12-0.63 0.63-0.73 0.73-1.05 1.05-1.47 1.50-2.02
+line The monkey gives the mouse a mobile phone. | 猴子给了老鼠一部手机。
+words 0.13-0.57 0.57-1.01 1.01-1.45 1.45-1.89 1.89-2.33 2.33-2.77 2.77-3.21 3.21-3.66
+
+page p06
+line "What a mistake to give a mouse a mooncake!" | “给老鼠吃月饼，真是个大错误！”
+words 0.13-0.32 0.32-0.67 0.67-1.16 1.81-1.95 1.95-2.17 2.17-2.40 2.40-2.90 3.34-3.50 3.50-4.16

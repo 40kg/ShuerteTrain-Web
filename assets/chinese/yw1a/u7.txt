@@ -1,0 +1,25 @@
+# 第七单元 · 阅读（第 84–91 页）
+# 行格式与英语课文相同，只是「| 」后面是拼音（不是中文）：title / section / line / words / word，「 / 」分行；
+# 拼音也按「 / 」分行，每个汉字一个音节，由 scripts/voiceover/annotate_chinese_textbook_pinyin.py 生成，改了文字要重新运行。
+# 录音 NN.m4a 按 title、line、word 出现的顺序一一对应，00 是单元标题。
+title 阅读 | yuè dú
+section 阅读 5 | yuè dú
+line 小小的船 | xiǎo xiǎo de chuán
+line 弯弯的月儿小小的船， / 小小的船儿两头尖。 | wān wān de yuè ér xiǎo xiǎo de chuán / xiǎo xiǎo de chuán ér liǎng tóu jiān
+line 我在小小的船里坐， / 只看见闪闪的星星蓝蓝的天。 | wǒ zài xiǎo xiǎo de chuán lǐ zuò / zhǐ kàn jiàn shǎn shǎn de xīng xing lán lán de tiān
+section 阅读 6 | yuè dú
+line 影子 | yǐng zi
+line 影子在前，影子在后， / 影子常常跟着我， / 就像一条小黑狗。 | yǐng zi zài qián yǐng zi zài hòu / yǐng zi cháng cháng gēn zhe wǒ / jiù xiàng yì tiáo xiǎo hēi gǒu
+line 影子在左，影子在右， / 影子常常陪着我， / 它是我的好朋友。 | yǐng zi zài zuǒ yǐng zi zài yòu / yǐng zi cháng cháng péi zhe wǒ / tā shì wǒ de hǎo péng you
+section 阅读 7 | yuè dú
+line 两件宝 / 陶行知 | liǎng jiàn bǎo / táo xíng zhī
+line 人有两件宝， / 双手和大脑。 | rén yǒu liǎng jiàn bǎo / shuāng shǒu hé dà nǎo
+line 双手会做工， / 大脑会思考。 | shuāng shǒu huì zuò gōng / dà nǎo huì sī kǎo
+line 用手不用脑， / 事情做不好。 | yòng shǒu bú yòng nǎo / shì qing zuò bù hǎo
+line 用脑不用手， / 啥也办不到。 | yòng nǎo bú yòng shǒu / shá yě bàn bú dào
+line 用手又用脑， / 才能有创造。 | yòng shǒu yòu yòng nǎo / cái néng yǒu chuàng zào
+section 语文园地七 · 日积月累 | yǔ wén yuán dì qī rì jī yuè lěi
+line 种瓜得瓜，种豆得豆。 | zhòng guā dé guā zhòng dòu dé dòu
+line 前人栽树，后人乘凉。 | qián rén zāi shù hòu rén chéng liáng
+line 千里之行，始于足下。 | qiān lǐ zhī xíng shǐ yú zú xià
+line 百尺竿头，更进一步。 | bǎi chǐ gān tóu gèng jìn yí bù

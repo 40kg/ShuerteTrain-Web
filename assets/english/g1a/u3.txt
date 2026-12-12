@@ -1,0 +1,75 @@
+# 一年级上册 Unit 3 课文（沪教版《英语（口语交际）》），格式说明见 u1.txt。
+# 录音里没有读单元标题，标题录音是合成的。
+# 文字由原版录音识别后人工整理，人名等拼写请以课本为准。
+
+title What do you take to school? | 你带什么去上学？
+
+section Ready? Go!  A  Listen. Then point and say. | 听一听，再指一指、说一说
+line Look! What do you see? | 看！你看到了什么？
+line 1. I see one pencil case. | 1. 我看到一个铅笔盒。
+line 2. I see two erasers. | 2. 我看到两块橡皮。
+line 3. I see three pencils. | 3. 我看到三支铅笔。
+line 4. I see four rulers. | 4. 我看到四把尺子。
+
+section B  Listen and chant. | 听一听，念歌谣
+line Look at the rulers. / One, two, three, four. / Two for you and two for me. / Look at the pencils. / One, two, three. / Two for you and one for me. / Look at the erasers. / One, two. / One for you and one for me. / Look at the pencil case. / Just one. / It is for you. | 看这些尺子。/ 一、二、三、四。/ 给你两把，给我两把。/ 看这些铅笔。/ 一、二、三。/ 给你两支，给我一支。/ 看这些橡皮。/ 一、二。/ 给你一块，给我一块。/ 看这个铅笔盒。/ 只有一个。/ 它是给你的。
+time 4.83-6.58 7.28-11.23 12.08-15.83 19.83-20.93 21.63-24.28 26.38-30.13 33.38-35.28 35.93-37.48 38.33-42.03 44.18-47.43 48.38-49.98 51.78-53.98
+
+section C  Count and say. | 数一数，说一说
+line 1. I see four pencils. | 1. 我看到四支铅笔。
+line 2. I see two erasers. | 2. 我看到两块橡皮。
+line 3. I see one pencil case. | 3. 我看到一个铅笔盒。
+line 4. I see three rulers. | 4. 我看到三把尺子。
+
+section Story | 故事
+line Mary's pencil case | 玛丽的铅笔盒
+line Good morning, everyone. Let's draw. | 大家早上好。我们来画画吧。
+line Where's my pencil case? | 我的铅笔盒在哪儿？
+line Is that my pencil case? | 那是我的铅笔盒吗？
+line No! | 不是！
+line How many pencils? | 有几支铅笔？
+line Four! | 四支！
+line Oh! I have three pencils. | 哦！我有三支铅笔。
+line Is that my pencil? | 那是我的铅笔吗？
+line No, it's my pencil. | 不，这是我的铅笔。
+line Sorry! | 对不起！
+line Who's at the door? | 谁在门口？
+line It's Mary's dad. | 是玛丽的爸爸。
+line Sorry, Miss Jones. Mary, this is your pencil case. | 对不起，琼斯老师。玛丽，这是你的铅笔盒。
+line Sorry, everybody. | 对不起，大家。
+line Who takes Mary's pencil case to school? | 想一想：是谁把玛丽的铅笔盒带到学校的？
+
+section Communicate  Stick and play a game. | 贴一贴，玩游戏
+line How many erasers? | 有几块橡皮？
+line Four. | 四块。
+line Think! What do you have in your pencil case? | 想一想：你的铅笔盒里有什么？
+
+section Extend | 拓展
+line Do you use them? | 你会用它们吗？
+line This is my pencil. | 这是我的铅笔。
+line This is my pen. | 这是我的钢笔。
+line This is my crayon. | 这是我的蜡笔。
+line This is my coloured pencil. | 这是我的彩色铅笔。
+line Think! What do you use to write or draw? | 想一想：你用什么写字或画画？
+
+section Letters | 字母
+line I, I, insect. I, I, insect. / J, J, jellyfish. J, J, jellyfish. | I，I，insect 昆虫。/ J，J，jellyfish 水母。
+time 0.12 9.28
+line I for insect. J for jellyfish. / The insect can fly. The jellyfish can swim. / I for insect. J for jellyfish. / The insect can fly. The jellyfish can swim. | I 是昆虫 insect，J 是水母 jellyfish。/ 昆虫会飞，水母会游。/ I 是昆虫 insect，J 是水母 jellyfish。/ 昆虫会飞，水母会游。
+time 4.97-9.22 9.72-13.72 19.27-23.22 24.02-29.32
+line K, K, kangaroo. K, K, kangaroo. / L, L, lion. L, L, lion. | K，K，kangaroo 袋鼠。/ L，L，lion 狮子。
+time 0.12 7.22
+line K for kangaroo. L for lion. / The kangaroo has a big bag. The lion has a big head. / K for kangaroo. L for lion. / The kangaroo has a big bag. The lion has a big head. | K 是袋鼠 kangaroo，L 是狮子 lion。/ 袋鼠有个大口袋，狮子有个大脑袋。/ K 是袋鼠 kangaroo，L 是狮子 lion。/ 袋鼠有个大口袋，狮子有个大脑袋。
+time 4.87-8.92 9.37-15.92 21.62-25.57 26.12-34.02
+line I, I, insect. J, J, jellyfish. / K, K, kangaroo. L, L, lion. | 昆虫 insect，水母 jellyfish。/ 袋鼠 kangaroo，狮子 lion。
+time 0.12 10.73
+
+words Words | 单词
+word one | 一
+word pencil case | 铅笔盒
+word two | 二
+word eraser | 橡皮
+word three | 三
+word pencil | 铅笔
+word four | 四
+word ruler | 尺子

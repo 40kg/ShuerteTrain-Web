@@ -1,0 +1,76 @@
+# 一年级上册 Unit 2 课文（沪教版《英语（口语交际）》），格式说明见 u1.txt。
+# 录音里没有单独读单元标题，标题录音借用本单元 Communicate 里同一句话。
+# 文字由原版录音识别后人工整理，人名等拼写请以课本为准。
+
+title How are you today? | 你今天好吗？
+
+section Ready? Go!  A  Listen. Then point and say. | 听一听，再指一指、说一说
+line 1. I'm cold. | 1. 我冷。
+line 2. I'm hot. | 2. 我热。
+line 3. I'm thirsty. | 3. 我渴了。
+line 4. I'm hungry. | 4. 我饿了。
+
+section B  Listen and chant. | 听一听，念歌谣
+line Hi, May. Hi, May. / How are you? How are you? / I'm cold. I'm cold. / Hi, David. Hi, David. / How are you? How are you? / I'm hot. I'm hot. / Hi, Sally. Hi, Sally. / How are you? How are you? / I'm thirsty. I'm thirsty. / Hi, Bob. Hi, Bob. / How are you? How are you? / I'm hungry. I'm hungry. | 嗨，梅。嗨，梅。/ 你好吗？你好吗？/ 我冷。我冷。/ 嗨，大卫。嗨，大卫。/ 你好吗？你好吗？/ 我热。我热。/ 嗨，萨莉。嗨，萨莉。/ 你好吗？你好吗？/ 我渴了。我渴了。/ 嗨，鲍勃。嗨，鲍勃。/ 你好吗？你好吗？/ 我饿了。我饿了。
+time 4.96-8.31 9.66-13.61 15.66-19.01 24.01-27.51 28.76-32.86 35.96-39.11 43.11-46.56 47.86-51.91 55.06-58.71 64.61-67.91 69.36-73.46 76.51-80.26
+
+section C  Listen, point and repeat. | 听一听，指一指，跟着说
+line 1. I'm cold. | 1. 我冷。
+line 2. I'm hot. | 2. 我热。
+line 3. I'm thirsty. | 3. 我渴了。
+line 4. I'm hungry. | 4. 我饿了。
+
+section Story | 故事
+line On the farm | 在农场
+line Hello, Aunt Lee! | 你好，李阿姨！
+line Hi, kids. Welcome to my farm. How are you? | 嗨，孩子们。欢迎来到我的农场。你们好吗？
+line I'm hungry. | 我饿了。
+line An apple for you, Julie. | 给你一个苹果，朱莉。
+line I'm thirsty. | 我渴了。
+line Some orange juice for you, Ann. | 给你一些橙汁，安。
+line I'm hot. | 我热。
+line A fan for you, John. | 给你一把扇子，约翰。
+line Ruff! Ruff! | 汪！汪！
+line Oh! My trousers! | 哎呀！我的裤子！
+line Oh, no! | 哦，不！
+line Look out, Robot! | 小心，机器人！
+line Thank you, Mark. | 谢谢你，马克。
+line You're welcome. | 不客气。
+line How are the children on the farm? | 想一想：孩子们在农场里感觉怎么样？
+
+section Communicate  Make and talk. | 做一做，说一说
+line How are you? | 你好吗？
+line I'm happy! | 我很开心！
+line Think! How are you today? | 想一想：你今天好吗？
+
+section Extend | 拓展
+line The Tortoise and the Rabbit | 龟兔赛跑
+line How are you? | 你好吗？
+line I'm happy. | 我很开心。
+line One, two, three, go! | 一、二、三，跑！
+line I'm tired. | 我累了。
+line I'm hot. | 我热。
+line I'm hot and thirsty. | 我又热又渴。
+line Run! Run! | 跑！跑！
+line OK. | 好的。
+line Tortoise wins! | 乌龟赢了！
+line Think! How is the tortoise? | 想一想：乌龟感觉怎么样？
+line How is the rabbit? | 兔子感觉怎么样？
+
+section Letters | 字母
+line E, E, elephant. E, E, elephant. / F, F, frog. F, F, frog. | E，E，elephant 大象。/ F，F，frog 青蛙。
+time 0.12 7.94
+line E for elephant. F for frog. / A big elephant and a small frog. / E for elephant. F for frog. / A big elephant and a small frog. | E 是大象 elephant，F 是青蛙 frog。/ 一头大象和一只小青蛙。/ E 是大象 elephant，F 是青蛙 frog。/ 一头大象和一只小青蛙。
+time 4.89-8.79 9.34-13.59 19.19-22.54 23.69-29.24
+line G, G, giraffe. G, G, giraffe. / H, H, hen. H, H, hen. | G，G，giraffe 长颈鹿。/ H，H，hen 母鸡。
+time 0.12 7.53
+line G for giraffe. H for hen. / The giraffe is tall, the hen is short. / G for giraffe. H for hen. / The giraffe is tall, the hen is short. | G 是长颈鹿 giraffe，H 是母鸡 hen。/ 长颈鹿高，母鸡矮。/ G 是长颈鹿 giraffe，H 是母鸡 hen。/ 长颈鹿高，母鸡矮。
+time 4.89-8.84 9.39-13.49 19.19-22.99 23.99-29.24
+line E, E, elephant. F, F, frog. / G, G, giraffe. H, H, hen. | 大象 elephant，青蛙 frog。/ 长颈鹿 giraffe，母鸡 hen。
+time 0.12 11.07
+
+words Words | 单词
+word cold | 冷的
+word hot | 热的
+word thirsty | 渴的
+word hungry | 饿的

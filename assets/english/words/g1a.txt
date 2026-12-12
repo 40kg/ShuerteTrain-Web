@@ -1,0 +1,60 @@
+# 单词闯关：一年级上册 · Word list 1。由 scripts/english/build_words.py 从 scripts/english/words/g1a.spec 生成，勿手改。
+# 语音由 Kokoro 82M v1.0（af_bella）按词表音标合成。
+book	g1a	一年级上册 · Word list 1
+unit	u1	Unit 1
+word	grandma	（外）祖母；奶奶；外婆	ˈgrænmɑ	grand·ma	grand·ma	grand/græn/english/words/g1a/blocks/grandma.1.m4a/4 ma/mɑ/english/words/g1a/blocks/grandma.2.m4a	grand:祖辈 + ma:妈妈	english/words/g1a/grandma.m4a	grand·ma
+word	dad	爸爸	dæd	dad	d·ad	d/d/english/words/sound/d.m4a a/æ/english/words/sound/a.m4a d/d/english/words/sound/d.m4a		english/words/g1a/dad.m4a	d·a·d
+word	grandpa	（外）祖父；爷爷；外公	ˈgrænpɑ	grand·pa	grand·pa	grand/græn/english/words/g1a/blocks/grandpa.1.m4a/4 pa/pɑ/english/words/g1a/blocks/grandpa.2.m4a	grand:祖辈 + pa:爸爸	english/words/g1a/grandpa.m4a	grand·pa
+word	mum	妈妈	mʌm	mum	m·um	m/m/english/words/sound/m_front.m4a u/ʌ/english/words/sound/u.m4a m/m/english/words/sound/m_back.m4a		english/words/g1a/mum.m4a	m·u·m
+word	brother	哥哥；弟弟	ˈbrʌðɚ	bro·ther	bro·ther	bro/brʌ/english/words/g1a/blocks/brother.1.m4a ther/ðɚ/english/words/g1a/blocks/brother.2.m4a		english/words/g1a/brother.m4a	bro·ther
+word	sister	姐姐；妹妹	ˈsɪstɚ	sis·ter	sis·ter	sis/sɪs/english/words/g1a/blocks/sister.1.m4a ter/tɚ/english/words/g1a/blocks/sister.2.m4a		english/words/g1a/sister.m4a	sis·ter
+word	noodle	面条	ˈnudəl	noo·dle	noo·dle	noo/nu/english/words/g1a/blocks/noodle.1.m4a dle/dəl/english/words/g1a/blocks/noodle.2.m4a		english/words/g1a/noodle.m4a	noo·dle
+word	pot	锅	pɑt	pot	p·ot	p/p/english/words/sound/p.m4a o/ɑ/english/words/sound/o.m4a t/t/english/words/sound/t.m4a		english/words/g1a/pot.m4a	p·o·t
+unit	u2	Unit 2
+word	cold	冷的	kold	cold	c·old	c/k/english/words/sound/k.m4a old/old/english/words/g1a/blocks/cold.2.m4a		english/words/g1a/cold.m4a	c·o·l·d
+word	hot	热的	hɑt	hot	h·ot	h/h/english/words/sound/h.m4a o/ɑ/english/words/sound/o.m4a t/t/english/words/sound/t.m4a		english/words/g1a/hot.m4a	h·o·t
+word	thirsty	口渴的	ˈθɝstɪ	thirs·ty	thirs·ty	thirs/θɝs/english/words/g1a/blocks/thirsty.1.m4a ty/tɪ/english/words/g1a/blocks/thirsty.2.m4a		english/words/g1a/thirsty.m4a	thirs·ty
+word	hungry	饿的	ˈhʌŋgrɪ	hun·gry	hun·gry	hun/hʌŋ/english/words/g1a/blocks/hungry.1.m4a gry/grɪ/english/words/g1a/blocks/hungry.2.m4a		english/words/g1a/hungry.m4a	hun·gry
+word	robot	机器人	ˈrobɑt	ro·bot	ro·bot	ro/ro/english/words/g1a/blocks/robot.1.m4a bot/bɑt/english/words/g1a/blocks/robot.2.m4a		english/words/g1a/robot.m4a	ro·bot
+word	fan	扇子	fæn	fan	f·an	f/f/english/words/sound/f.m4a a/æ/english/words/sound/a.m4a n/n/english/words/sound/n_back.m4a		english/words/g1a/fan.m4a	f·a·n
+word	trousers	裤子	ˈtrauzɚz	trou·sers	trou·sers	trou/trau/english/words/g1a/blocks/trousers.1.m4a sers/zɚz/english/words/g1a/blocks/trousers.2.m4a		english/words/g1a/trousers.m4a	trou·sers
+word	apple	苹果	ˈæpəl	ap·ple	ap·ple	ap/æp/english/words/g1a/blocks/apple.1.m4a ple/əl/english/words/g1a/blocks/apple.2.m4a/0		english/words/g1a/apple.m4a	ap·ple
+word	orange juice	橙汁	ˈɔrəndʒ dʒus	or·ange juice	or·ange j·uice	or/ɔr/english/words/sound/open_o+r_back.m4a ange/əndʒ/english/words/g1a/blocks/orange_juice.2.m4a/3 _ j/dʒ/english/words/sound/j.m4a uice/us/english/words/g1a/blocks/orange_juice.4.m4a/1,3	orange:橙子 + juice:果汁	english/words/g1a/orange_juice.m4a	o·range j·u·i·c·e
+unit	u3	Unit 3
+word	one	一	wʌn	one	one	o/wʌ/english/words/sound/w+u.m4a n/n/english/words/sound/n_back.m4a e/-/-		english/words/g1a/one.m4a	o·n·e
+word	pencil case	铅笔盒；铅笔袋	ˈpɛnsḷ kes	pen·cil case	pen·cil case	pen/pɛn/english/words/g1a/blocks/pencil_case.1.m4a cil/səl/english/words/g1a/blocks/pencil_case.2.m4a _ case/kes/english/words/g1a/blocks/pencil_case.3.m4a/3	pencil:铅笔 + case:盒子	english/words/g1a/pencil_case.m4a	pen·cil c·a·s·e
+word	two	二	tu	two	two	t/t/english/words/sound/t.m4a w/-/- o/u/english/words/sound/oo_u.m4a		english/words/g1a/two.m4a	t·w·o
+word	eraser	橡皮	ɪˈresɚ	e·ra·ser	e·ra·ser	e/ɪ/english/words/sound/i.m4a ra/re/english/words/g1a/blocks/eraser.2.m4a ser/sɚ/english/words/g1a/blocks/eraser.3.m4a		english/words/g1a/eraser.m4a	e·ra·ser
+word	three	三	θri	three	thr·ee	thr/θr/english/words/g1a/blocks/three.1.m4a ee/i/english/words/sound/e_name.m4a		english/words/g1a/three.m4a	t·h·r·e·e
+word	pencil	铅笔	ˈpɛnsḷ	pen·cil	pen·cil	pen/pɛn/english/words/g1a/blocks/pencil.1.m4a cil/səl/english/words/g1a/blocks/pencil.2.m4a		english/words/g1a/pencil.m4a	pen·cil
+word	four	四	fɔr	four	f·our	f/f/english/words/sound/f.m4a our/ɔr/english/words/sound/open_o+r_back.m4a		english/words/g1a/four.m4a	f·o·u·r
+word	ruler	直尺	ˈrulɚ	ru·ler	ru·ler	ru/ru/english/words/g1a/blocks/ruler.1.m4a ler/lɚ/english/words/g1a/blocks/ruler.2.m4a		english/words/g1a/ruler.m4a	ru·ler
+unit	u4	Unit 4
+word	draw	画	drɔ	draw	dr·aw	dr/dr/english/words/g1a/blocks/draw.1.m4a aw/ɔ/english/words/sound/open_o.m4a		english/words/g1a/draw.m4a	d·r·a·w
+word	write	写字；书写	raɪt	write	wr·ite	wr/r/english/words/sound/r_front.m4a/0 ite/aɪt/english/words/g1a/blocks/write.2.m4a/2		english/words/g1a/write.m4a	w·r·i·t·e
+word	read	阅读	rid	read	r·ead	r/r/english/words/sound/r_front.m4a ead/id/english/words/g1a/blocks/read.2.m4a		english/words/g1a/read.m4a	r·e·a·d
+word	sing	唱（歌）	sɪŋ	sing	s·ing	s/s/english/words/sound/s.m4a ing/ɪŋ/english/words/g1a/blocks/sing.2.m4a		english/words/g1a/sing.m4a	s·i·n·g
+word	dance	跳舞	dæns	dance	d·ance	d/d/english/words/sound/d.m4a ance/æns/english/words/g1a/blocks/dance.2.m4a/3		english/words/g1a/dance.m4a	d·a·n·c·e
+unit	u5	Unit 5
+word	dog	狗	dɔg	dog	d·og	d/d/english/words/sound/d.m4a o/ɔ/english/words/sound/open_o.m4a g/g/english/words/sound/g.m4a		english/words/g1a/dog.m4a	d·o·g
+word	cat	猫	kæt	cat	c·at	c/k/english/words/sound/k.m4a a/æ/english/words/sound/a.m4a t/t/english/words/sound/t.m4a		english/words/g1a/cat.m4a	c·a·t
+word	fish	鱼	fɪʃ	fish	f·ish	f/f/english/words/sound/f.m4a ish/ɪʃ/english/words/g1a/blocks/fish.2.m4a		english/words/g1a/fish.m4a	f·i·s·h
+word	bird	鸟	bɝd	bird	b·ird	b/b/english/words/sound/b.m4a ird/ɝd/english/words/g1a/blocks/bird.2.m4a		english/words/g1a/bird.m4a	b·i·r·d
+word	hamster	仓鼠	ˈhæmstɚ	ham·ster	ham·ster	ham/hæm/english/words/g1a/blocks/hamster.1.m4a ster/stɚ/english/words/g1a/blocks/hamster.2.m4a		english/words/g1a/hamster.m4a	ham·ster
+word	tortoise	龟	ˈtɔrtəs	tor·toise	tor·toise	tor/tɔr/english/words/g1a/blocks/tortoise.1.m4a toise/təs/english/words/g1a/blocks/tortoise.2.m4a/4		english/words/g1a/tortoise.m4a	tor·toise
+word	that	那个	ðæt	that	th·at	th/ð/english/words/sound/dh.m4a at/æt/english/words/g1a/blocks/that.2.m4a		english/words/g1a/that.m4a	t·h·a·t
+word	baby	宝宝；幼崽	ˈbebi	ba·by	ba·by	ba/be/english/words/g1a/blocks/baby.1.m4a by/bi/english/words/g1a/blocks/baby.2.m4a		english/words/g1a/baby.m4a	ba·by
+word	help	帮助	hɛlp	help	h·elp	h/h/english/words/sound/h.m4a elp/ɛlp/english/words/g1a/blocks/help.2.m4a		english/words/g1a/help.m4a	h·e·l·p
+word	look	看	lʊk	look	l·ook	l/l/english/words/sound/l_front.m4a ook/ʊk/english/words/g1a/blocks/look.2.m4a		english/words/g1a/look.m4a	l·o·o·k
+word	nest	鸟窝	nɛst	nest	n·est	n/n/english/words/sound/n_front.m4a est/ɛst/english/words/g1a/blocks/nest.2.m4a		english/words/g1a/nest.m4a	n·e·s·t
+word	happy	开心的	ˈhæpi	hap·py	hap·py	hap/hæp/english/words/g1a/blocks/happy.1.m4a py/i/english/words/g1a/blocks/happy.2.m4a/0		english/words/g1a/happy.m4a	hap·py
+word	in the nest	在鸟窝里	ɪn ðə nɛst	in the nest	in the n·est	in/ɪn/english/words/g1a/blocks/in_the_nest.1.m4a _ the/ðə/english/words/g1a/blocks/in_the_nest.2.m4a _ n/n/english/words/sound/n_front.m4a est/ɛst/english/words/g1a/blocks/in_the_nest.4.m4a		english/words/g1a/in_the_nest.m4a	i·n t·h·e n·e·s·t
+word	be careful	小心	bi ˈkɛrfəl	be care·ful	be care·ful	be/bi/english/words/g1a/blocks/be_careful.1.m4a _ care/kɛr/english/words/g1a/blocks/be_careful.2.m4a/3 ful/fəl/english/words/g1a/blocks/be_careful.3.m4a		english/words/g1a/be_careful.m4a	b·e care·ful
+word	in the garden	在花园里	ɪn ðə ˈgɑrdən	in the gar·den	in the gar·den	in/ɪn/english/words/g1a/blocks/in_the_garden.1.m4a _ the/ðə/english/words/g1a/blocks/in_the_garden.2.m4a _ gar/gar/english/words/g1a/blocks/in_the_garden.3.m4a den/dən/english/words/g1a/blocks/in_the_garden.4.m4a		english/words/g1a/in_the_garden.m4a	i·n t·h·e gar·den
+unit	u6	Unit 6
+word	red	红色的；红色	rɛd	red	r·ed	r/r/english/words/sound/r_front.m4a e/ɛ/english/words/sound/e.m4a d/d/english/words/sound/d.m4a		english/words/g1a/red.m4a	r·e·d
+word	white	白色的；白色	hwaɪt	white	wh·ite	wh/hw/english/words/sound/h+w.m4a ite/aɪt/english/words/g1a/blocks/white.2.m4a/2		english/words/g1a/white.m4a	w·h·i·t·e
+word	yellow	黄色的；黄色	ˈjɛlo	yel·low	yel·low	yel/jɛl/english/words/g1a/blocks/yellow.1.m4a low/lo/english/words/g1a/blocks/yellow.2.m4a		english/words/g1a/yellow.m4a	yel·low
+word	green	绿色的；绿色	grin	green	gr·een	gr/gr/english/words/g1a/blocks/green.1.m4a een/in/english/words/g1a/blocks/green.2.m4a		english/words/g1a/green.m4a	g·r·e·e·n
+word	blue	蓝色的；蓝色	blu	blue	bl·ue	bl/bl/english/words/g1a/blocks/blue.1.m4a ue/u/english/words/sound/oo_u.m4a		english/words/g1a/blue.m4a	b·l·u·e
+word	black	黑色的；黑色	blæk	black	bl·ack	bl/bl/english/words/g1a/blocks/black.1.m4a ack/æk/english/words/g1a/blocks/black.2.m4a		english/words/g1a/black.m4a	b·l·a·c·k

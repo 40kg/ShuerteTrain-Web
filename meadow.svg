@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 430" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#bce3ae"/><stop offset="1" stop-color="#9fd9a7"/></linearGradient>
+  <g id="daisy">
+   <path d="M0 0Q3 16 -5 34M1 22Q-14 8 -18 14Q-13 25 1 22M1 17Q12 4 16 10Q14 19 1 17" stroke="#64aa7a" fill="#67b47b" stroke-width="3"/>
+   <g fill="#fffef6"><ellipse cy="-8" rx="5" ry="8"/><ellipse cy="8" rx="5" ry="8"/><ellipse cx="-8" rx="8" ry="5"/><ellipse cx="8" rx="8" ry="5"/></g><circle r="5.5" fill="#ffbc54"/>
+  </g>
+  <path id="tuft" d="M0 0q-16 -26 -4 -19q6 4 7 14Q6 -32 11 -27Q15 -24 9 -6Q28 -26 23 -12L13 1" fill="#75be86"/>
+ </defs>
+ <path d="M0 70Q84 35 184 93T456 179Q560 177 698 225Q968 243 1100 169T1500 42V430H0" fill="#daedc4"/>
+ <path d="M0 132Q259 151 420 235T880 251T1500 134V430H0" fill="#cde8b6"/>
+ <path d="M0 260Q235 168 541 254T1106 258Q1309 191 1500 247V430H0" fill="url(#grass)"/>
+ <path d="M0 324Q264 232 619 357Q853 441 1115 325Q1358 216 1500 326V430H0" fill="#92cfa2"/>
+ <use xlink:href="#tuft" x="117" y="267"/><use xlink:href="#tuft" x="54" y="376"/><use xlink:href="#tuft" x="410" y="364"/><use xlink:href="#tuft" x="872" y="327"/><use xlink:href="#tuft" x="1344" y="342"/><use xlink:href="#tuft" x="1432" y="275"/>
+ <use xlink:href="#daisy" x="202" y="306"/><use xlink:href="#daisy" transform="translate(247 342) scale(.72)"/><use xlink:href="#daisy" transform="translate(1240 364) scale(.72)"/><use xlink:href="#daisy" x="1436" y="337"/>
+ <g fill="#fff5c3"><circle cx="366" cy="318" r="5"/><circle cx="386" cy="309" r="4"/><circle cx="1344" cy="258" r="4"/><circle cx="1056" cy="390" r="5"/><circle cx="130" cy="374" r="4"/><circle cx="822" cy="331" r="4"/></g>
+</svg>

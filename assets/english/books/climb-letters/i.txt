@@ -1,0 +1,39 @@
+# A Big, Big Day：由 scripts/english/build_picture_book.py 从 i.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title A Big, Big Day | 盛大的日子
+words 0.13-0.22 0.40-0.62 1.07-1.29 1.63-2.01
+
+page p01
+line Today is a big, big day. | 今天是个非常非常重要的日子！
+words 0.12-0.66 1.46-1.58 1.58-1.75 1.91-2.22 2.63-2.96 3.19-3.58
+
+page p02
+line Bill brings a big ship. | 比尔带来了一艘大船。
+words 0.12-0.46 1.20-1.39 1.39-1.52 1.72-2.01 2.16-2.53
+
+page p03
+line Rita brings a big lollipop. | 丽塔带来了一根大棒棒糖。
+words 0.12-0.63 1.36-1.51 1.51-1.64 1.80-2.11 2.34-3.03
+
+page p04
+line Jill brings a big dish. | 吉尔带来了一个大盘子。
+words 0.13-0.55 1.22-1.42 1.42-1.58 1.76-2.07 2.63-3.06
+
+page p05
+line Tina brings a big fish. | 蒂娜带来了一条大鱼。
+words 0.12-0.59 1.25-1.47 1.47-1.62 1.78-2.12 2.50-2.88
+
+page p06
+line Lily brings... | 莉莉带来了……
+words 0.13-0.74 1.18-1.81
+
+page p07
+line A big, big kiss! | 一个大大的吻！
+words 0.12-0.26 0.49-0.90 1.17-1.51 1.70-3.39
+
+page p08
+line "Happy birthday, Tim!" | “蒂姆，生日快乐！”
+words 0.12-0.64 0.64-1.08 1.14-2.20

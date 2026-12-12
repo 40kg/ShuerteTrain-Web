@@ -1,0 +1,39 @@
+# A Quiet Duck：由 scripts/english/build_picture_book.py 从 q.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title A Quiet Duck | 安静的鸭子
+words 0.12-0.19 0.29-0.76 1.06-1.23
+
+page p01
+line The queen has a quiet duck. | 王后有一只安静的鸭子。
+words 0.13-0.43 0.44-0.92 0.98-1.34 1.48-1.57 1.86-2.36 2.58-2.80
+
+page p02
+line "Quack, please." | “请你嘎嘎叫几声吧！”
+words 0.12-0.38 0.60-1.07
+line The duck keeps quiet. | 鸭子一声不响。
+words 0.12-0.21 0.31-0.53 0.97-1.30 1.54-1.85
+line "Quack, please." | “请你嘎嘎叫几声吧！”
+words 0.12-0.31 0.69-1.11
+line The duck keeps quiet. | 鸭子还是一声不响。
+words 0.12-0.21 0.36-0.56 1.17-1.32 1.73-2.05
+
+page p03
+line The queen brings a quacking duck. | 王后带来了一只嘎嘎叫的鸭子。
+words 0.12-0.16 0.39-0.80 0.99-1.45 1.62-1.71 1.97-2.12 2.27-2.90
+
+page p04
+line Quack! Quack! Quack! | 嘎嘎！嘎嘎！嘎嘎！
+words 0.12-0.38 0.58-0.89 1.11-1.45
+
+page p05
+line "Can you quack?" | “你会嘎嘎叫吗？”
+words 0.12-0.45 0.45-0.82 0.98-1.20
+line "Quack! Quack! Quack! Can you be quiet?" | “嘎嘎！嘎嘎！嘎嘎！你能安静点吗？”
+words 0.13-0.51 0.64-1.04 1.18-1.69 2.66-2.77 2.77-2.99 2.99-3.13 3.21-3.66
+
+page p06
+line "Quack! Quack! Quack! Quack!" | “嘎嘎！嘎嘎！嘎嘎！嘎嘎！”
+words 0.12-0.50 0.65-1.02 1.20-1.53 1.72-2.11

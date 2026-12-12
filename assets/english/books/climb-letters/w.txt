@@ -1,0 +1,41 @@
+# I Am a Witch：由 scripts/english/build_picture_book.py 从 w.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title I Am a Witch | 小巫女
+words 0.12-0.57 0.85-1.12 1.28-1.46 1.46-2.01
+
+page p01
+line I am a witch. | 我是一个小巫女。
+words 0.12-0.58 0.88-1.20 1.41-1.67 1.70-2.19
+
+page p02
+line "I want to be a wolf." | “我想变成一匹狼。”
+words 0.12-0.41 0.41-0.86 1.00-1.15 1.29-1.58 1.81-2.07 2.07-2.40
+line "The wolf is coming! The wolf is coming!" | “狼来了！狼来了！”
+words 0.12-0.56 0.56-1.00 1.00-1.44 1.44-1.89 1.89-2.33 2.33-2.77 2.77-3.21 3.21-3.66
+
+page p03
+line "I want to be a beauty." | “我想变成一个美人。”
+words 0.13-0.35 0.35-0.70 0.83-1.14 1.23-1.46 1.46-1.58 1.70-2.54
+line "Wow! What a beautiful woman!" | “哇！好漂亮的姑娘啊！”
+words 0.12-0.93 1.68-2.09 2.22-2.41 2.52-2.97 3.06-3.92
+
+page p04
+line "I want to be the wind." | “我想变成风。”
+words 0.12-0.51 0.56-0.81 0.95-1.12 1.22-1.46 1.46-1.72 1.75-2.34
+line "I won, I won!" | “我赢了，我赢了！”
+words 0.13-0.36 0.41-0.90 1.61-1.80 1.80-2.39
+
+page p05
+line "I want to be a watermelon." | “我想变成一个大西瓜。”
+words 0.13-0.36 0.44-0.68 0.78-0.84 1.02-1.23 1.23-1.48 1.54-2.55
+
+page p06
+line "Wait a minute!" | “等一下！”
+words 0.12-0.40 0.51-0.85 0.85-1.07
+
+page p07
+line "Wait! Wait!" | “等等！等等！”
+words 0.12-0.65 1.31-1.95

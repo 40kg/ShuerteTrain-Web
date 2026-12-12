@@ -1,0 +1,41 @@
+# Zack the Zebra：由 scripts/english/build_picture_book.py 从 z.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title Zack the Zebra | 斑马扎克
+words 0.12-0.29 0.72-0.93 0.93-1.40
+
+page p01
+line Zack is a zebra at the zoo. | 扎克是动物园里的一匹斑马。
+words 0.12-0.46 0.91-1.00 1.00-1.18 1.18-1.73 1.86-1.98 2.15-2.28 2.28-2.73
+
+page p02
+line Sometimes Zack is crazy. | 扎克有时候很疯狂。
+words 0.12-0.93 1.37-1.71 2.13-2.29 2.37-3.70
+
+page p03
+line He can make you dizzy. | 他疯起来能让你头晕。
+words 0.13-0.21 0.25-0.57 0.65-0.88 1.11-1.27 1.27-1.80
+
+page p04
+line Sometimes Zack is lazy. | 扎克有时候很懒。
+words 0.12-1.02 1.46-1.86 2.36-2.70 2.70-3.70
+
+page p05
+line He is the zebra crossing at the zoo. | 他懒起来就成了动物园里的斑马线。
+words 0.12-0.48 0.53-0.69 0.69-1.03 1.03-1.29 1.50-1.95 2.10-2.21 2.41-2.53 2.53-3.03
+
+page p06
+line Zack is an amazing zebra at the zoo. | 扎克是动物园里一匹了不起的斑马。
+words 0.12-0.45 1.10-1.21 1.21-1.97 1.97-2.27 2.27-2.72 2.80-2.91 3.05-3.28 3.28-3.55
+line He gets many prizes. | 他得了很多奖。
+words 0.12-0.26 0.26-0.60 0.79-1.30 1.41-2.00
+
+page p07
+line Zack is a superstar at the zoo. | 扎克是动物园里的超级明星。
+words 0.12-0.50 1.06-1.51 1.51-1.66 1.72-2.19 2.31-2.42 2.63-2.73 2.73-3.13
+
+page p08
+line Everybody loves Zack! | 人人都喜欢扎克！
+words 0.13-0.89 1.15-1.69 1.93-2.26

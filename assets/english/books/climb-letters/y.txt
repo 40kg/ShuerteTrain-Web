@@ -1,0 +1,39 @@
+# Maya's Yo-yo：由 scripts/english/build_picture_book.py 从 y.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title Maya's Yo-yo | 玛雅的悠悠球
+words 0.13-0.75 0.83-1.57
+
+page p01
+line Maya has a yellow yo-yo. | 玛雅有一个黄色的悠悠球。
+words 0.12-0.68 1.03-1.15 1.15-1.35 1.35-1.97 2.01-2.71
+line Look! Maya is playing with the yo-yo. | 看，玛雅在玩悠悠球呢！
+words 0.13-0.39 1.80-2.27 2.36-3.19 3.19-3.38 3.45-3.65 3.65-4.00 4.00-4.31
+
+page p02
+line The yo-yo goes up. | 悠悠球飞上去。
+words 0.13-0.26 0.26-0.79 0.79-1.11 1.11-1.38
+
+page p03
+line The yo-yo goes down. | 悠悠球落下来。
+words 0.12-0.28 0.28-0.84 0.86-1.15 1.27-1.78
+
+page p04
+line The yo-yo is here. | 悠悠球一会儿在这儿。
+words 0.13-0.30 0.30-0.96 0.96-1.06 1.11-1.55
+
+page p05
+line The yo-yo is there. | 悠悠球一会儿在那儿。
+words 0.12-0.31 0.31-0.89 0.95-1.15 1.24-1.64
+
+page p06
+line "Oops!" | “哎呀！”
+words 0.12-0.65
+
+page p07
+line The yo-yo is in the yogurt! | 悠悠球掉进酸奶里了！
+words 0.12-0.30 0.30-0.98 1.08-1.24 1.24-1.63 1.72-1.92 1.92-2.53
+line Yummy! Yummy! | 真好吃！真好吃！
+words 0.12-0.85 0.85-1.50

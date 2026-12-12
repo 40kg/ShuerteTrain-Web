@@ -1,0 +1,41 @@
+# Rabbits Run, Run, Run：由 scripts/english/build_picture_book.py 从 r.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title Rabbits Run, Run, Run | 兔子快跑
+words 0.13-0.74 0.79-1.39 1.44-1.92 1.92-2.48
+
+page p01
+line The rabbits are running. | 兔子们正在赛跑。
+words 0.12-0.32 0.32-0.94 1.15-1.51 1.51-2.02
+
+page p02
+line The rabbits are running down the road. | 它们沿着马路跑。
+words 0.13-0.25 0.25-0.86 1.30-1.54 1.54-2.05 2.12-2.44 2.44-2.64 2.64-3.16
+
+page p03
+line The rabbits are running along the river. | 它们沿着小河跑。
+words 0.12-0.29 0.29-0.86 1.32-1.45 1.45-1.91 2.02-2.48 2.48-2.73 2.73-3.17
+
+page p04
+line The rabbits are running by a rat. | 它们从一只老鼠身边跑过。
+words 0.12-0.30 0.30-0.89 1.41-1.62 1.62-2.14 2.24-2.52 2.61-2.83 2.83-3.09
+line The rabbits are running by a rooster. | 它们从一只公鸡身边跑过。
+words 0.13-0.29 0.29-0.88 1.34-1.54 1.54-2.03 2.15-2.46 2.58-2.75 2.75-3.40
+
+page p05
+line Are the rabbits running for a big radish? | 它们是为了大萝卜在跑吗？
+words 0.12-0.30 0.30-0.48 0.48-1.07 1.27-1.82 1.89-2.15 2.25-2.48 2.57-2.87 2.87-3.30
+line No! | 不是！
+words 0.12-0.75
+
+page p06
+line Are the rabbits running for carrots? | 是为了胡萝卜在跑吗？
+words 0.13-0.27 0.27-0.44 0.44-1.00 1.11-1.59 1.59-1.84 1.92-2.68
+line No! | 不是！
+words 0.13-0.73
+
+page p07
+line The rabbits are running for a rose! | 兔子们是为了一朵玫瑰花在赛跑！
+words 0.12-0.29 0.29-0.77 0.77-1.22 1.22-1.81 1.87-2.16 2.20-2.48 2.48-3.15

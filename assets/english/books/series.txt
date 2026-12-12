@@ -1,0 +1,32 @@
+# 英语绘本系列目录。界面「绘本」页左侧是书目，每本书的内容在 english/books/<系列>/<书>.txt，
+# 录音在 <书>/NN.m4a，插图在 <书>/<页名>.jpg（都可以先没有）。这些文件由 scripts/english/build_picture_book.py 生成。
+# book <编号> <标签> | <英文书名> | <中文书名>
+
+series climb-letters 攀登英语·有趣的字母
+book a Aa | Frank the Rat | 大老鼠弗兰克
+book b Bb | The Biscuits | 我们来做饼干
+book c Cc | Cool Cat | 酷猫卡里
+book d Dd | Dancing Dad | 爸爸爱跳舞
+book e Ee | Red Ben | 小本的红色世界
+book f Ff | The Frog's Love Story | 青蛙的爱情故事
+book g Gg | Wow! A Goat! | 哇！一只山羊！
+book h Hh | Hungry Hat | 饥饿的帽子先生
+book i Ii | A Big, Big Day | 盛大的日子
+book j Jj | Jack and Jim | 小杰克，大吉姆
+book k Kk | The King Is... | 国王打喷嚏
+book l Ll | Look! Look! Look! | 看！看！看！
+book m Mm | If You Give a Mouse a Mooncake | 如果你给老鼠吃月饼
+book n Nn | Mr. No-Nose | 没鼻子先生
+book o Oo | What's Going On? | 叠罗汉
+book p Pp | The Pig's Backpack | 小猪的背包
+book q Qq | A Quiet Duck | 安静的鸭子
+book r Rr | Rabbits Run, Run, Run | 兔子快跑
+book s Ss | Sam Wants to Be Strong | 小蛇山姆
+book t Tt | Tick Tock | 闹钟嘀嗒响
+book u Uu | It's Fun to Jump | 开心跳跳跳
+book v Vv | Vicky Visits a Village | 薇琪要去小村庄
+book w Ww | I Am a Witch | 小巫女
+book x Xx | The Fox and the Ox | 狐狸和牛
+book y Yy | Maya's Yo-yo | 玛雅的悠悠球
+book z Zz | Zack the Zebra | 斑马扎克
+end

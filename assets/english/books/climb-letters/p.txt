@@ -1,0 +1,39 @@
+# The Pig's Backpack：由 scripts/english/build_picture_book.py 从 p.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title The Pig's Backpack | 小猪的背包
+words 0.13-0.71 0.93-1.08 1.30-1.51
+
+page p01
+line The pig. | 一只小猪。
+words 0.12-0.21 0.31-0.67
+line The pink pig. | 一只粉红色的小猪。
+words 0.12-0.20 0.34-0.73 0.85-1.30
+
+page p02
+line The pink pig in pants. | 一只穿着裤子的粉红色小猪。
+words 0.12-0.19 0.36-0.70 0.94-1.29 1.44-1.65 1.74-2.29
+line The pig is going for a picnic. | 小猪要去野餐了。
+words 0.13-0.21 0.33-0.67 1.18-1.27 1.37-1.80 1.86-2.17 2.17-2.42 2.44-2.90
+
+page p03
+line The pig puts a pear in the backpack. | 小猪把一个梨放进背包。
+words 0.12-0.19 0.31-0.67 1.22-1.32 1.32-1.50 1.60-2.06 2.15-2.40 2.56-2.74 2.92-3.13
+line The pig puts a peach in the backpack. | 小猪把一个桃子放进背包。
+words 0.12-0.20 0.33-0.69 1.46-1.56 1.56-1.72 1.84-2.27 2.57-2.85 2.90-2.99 3.17-3.76
+
+page p04
+line The pig puts a potato in the backpack. | 小猪把一个土豆放进背包。
+words 0.12-0.19 0.32-0.67 1.22-1.32 1.32-1.49 1.55-1.98 2.04-2.76 2.84-2.91 3.10-3.70
+line The pig puts some peanuts in the backpack. | 小猪又把一些花生放进背包。
+words 0.12-0.32 0.35-0.73 1.19-1.32 1.34-1.66 1.74-2.18 2.25-2.75 2.75-2.87 3.01-3.59
+
+page p05
+line "Oops!" | “哎呀！”
+words 0.12-0.75
+
+page p06
+line "Poor pig!" | “可怜的小猪！”
+words 0.12-0.39 0.60-0.91

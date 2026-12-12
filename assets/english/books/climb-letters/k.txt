@@ -1,0 +1,43 @@
+# The King Is...：由 scripts/english/build_picture_book.py 从 k.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title The King Is... | 国王打喷嚏
+words 0.12-0.19 0.36-0.68 0.87-1.18
+
+page p01
+line The king is... | 国王他……
+words 0.12-0.20 0.29-0.87 1.19-1.61
+
+page p02
+line "AHCHOO!" | “阿嚏！”
+words 0.12-0.72
+
+page p03
+line A kite flies away. | 一只风筝飞走了。
+words 0.12-0.20 0.25-0.72 1.17-1.54 1.54-2.14
+line A kid flies away. | 一个小孩飞走了。
+words 0.13-0.24 0.34-0.78 1.52-2.00 2.09-2.71
+line A koala flies away. | 一只考拉飞走了。
+words 0.13-0.19 0.25-1.04 1.57-1.99 2.10-2.72
+line A kangaroo flies away. | 一只袋鼠飞走了。
+words 0.12-0.17 0.25-1.12 1.47-1.96 2.03-2.59
+
+page p04
+line The kite is in the tree. | 风筝落在了树上。
+words 0.13-0.21 0.25-0.68 1.17-1.27 1.27-1.58 1.58-1.68 1.71-2.28
+line The kid is in the tree. | 小孩落在了树上。
+words 0.12-0.20 0.27-0.69 1.46-1.57 1.57-1.90 1.90-2.02 2.08-2.58
+
+page p05
+line The koala is in the tree. | 考拉落在了树上。
+words 0.12-0.21 0.22-0.89 1.49-1.69 1.69-1.97 1.97-2.08 2.15-2.63
+line The kangaroo is in the tree. | 袋鼠落在了树上。
+words 0.13-0.58 0.58-1.04 1.04-1.50 1.50-1.95 1.95-2.41 2.41-2.87
+
+page p06
+line The king is... | 国王他……
+words 0.12-0.22 0.30-0.83 0.83-1.21
+line "AHCHOO!" | “阿嚏！”
+words 0.12-0.68

@@ -1,0 +1,39 @@
+# The Biscuits：由 scripts/english/build_picture_book.py 从 b.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title The Biscuits | 我们来做饼干
+words 0.13-0.20 0.33-1.01
+
+page p01
+line A biscuit... | 一块饼干……
+words 0.12-0.22 0.38-0.94
+
+page p02
+line A biscuit can be a bus. | 一块饼干可以是公共汽车。
+words 0.12-0.24 0.39-0.52 0.52-0.67 0.75-0.92 1.26-1.49 1.61-2.65
+line A biscuit can be a bike. | 一块饼干可以是自行车。
+words 0.13-0.20 0.37-0.48 0.48-0.64 0.72-0.86 0.93-0.95 1.47-2.78
+
+page p03
+line A biscuit can be a boat. | 一块饼干可以是小船。
+words 0.12-0.20 0.31-0.79 1.36-1.57 1.65-1.91 2.08-2.15 2.43-2.61
+line A biscuit can be a banana. | 一块饼干可以是香蕉。
+words 0.12-0.19 0.29-0.86 1.24-1.51 1.57-1.85 2.08-2.15 2.27-2.93
+
+page p04
+line A biscuit can be a bear. | 一块饼干可以是小熊。
+words 0.12-0.20 0.30-0.79 1.35-1.56 1.63-1.90 1.95-2.05 2.17-2.58
+line A biscuit can be a butterfly. | 一块饼干可以是蝴蝶。
+words 0.12-0.16 0.29-0.76 1.27-1.48 1.56-1.84 1.94-2.03 2.26-3.07
+
+page p05
+line But... | 但是……
+words 0.12-0.52
+line If birds are nearby... | 如果小鸟恰好在旁边……
+words 0.12-0.24 0.51-0.86 0.92-1.05 1.05-2.25
+
+page p06
+line The biscuits can only be birds. | 饼干就只能是小鸟啦。
+words 0.12-0.20 0.33-0.45 0.45-0.59 0.65-0.83 0.93-1.02 1.59-3.32

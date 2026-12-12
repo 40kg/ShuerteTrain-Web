@@ -1,0 +1,37 @@
+# The Fox and the Ox：由 scripts/english/build_picture_book.py 从 x.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title The Fox and the Ox | 狐狸和牛
+words 0.12-0.23 0.36-0.78 1.14-1.44 1.61-2.01 2.24-2.38
+
+page p01
+line A box falls on an ox and a fox. | 一个箱子掉下来，砸到了牛和狐狸。
+words 0.12-0.24 0.37-0.87 1.40-1.87 2.19-2.51 2.62-2.82 3.03-3.09 3.61-3.83 3.94-4.02 4.23-4.40
+
+page p02
+line The ox wants the box. | 牛想要箱子。
+words 0.12-0.50 0.70-0.80 1.21-1.65 1.98-2.06 2.17-2.39
+line The fox wants the box. | 狐狸也想要箱子。
+words 0.12-0.63 0.84-0.89 1.50-1.89 2.24-2.31 2.38-2.54
+
+page p03
+line The ox sits on the box. | 牛坐在箱子上。
+words 0.12-0.21 0.30-0.87 1.15-1.78 2.00-2.29 2.31-2.41 2.53-2.71
+line The fox sits on the box. | 狐狸也坐在箱子上。
+words 0.12-0.42 0.55-0.77 0.95-1.04 1.65-1.79 2.00-2.04 2.34-3.00
+
+page p04
+line The ox pushes the fox. | 牛推了狐狸一下。
+words 0.13-0.20 0.31-0.57 0.70-1.93 2.16-2.25 2.46-2.69
+line The fox kicks the ox. | 狐狸踢了牛一脚。
+words 0.13-0.30 0.51-0.93 1.47-1.79 2.02-2.17 2.59-3.19
+
+page p05
+line The fox and the ox fight for the box. | 狐狸和牛为了箱子打了起来。
+words 0.13-0.23 0.42-0.84 1.19-1.60 1.73-1.84 2.02-2.49 3.09-3.49 3.92-4.26 4.28-4.40 4.65-5.06
+
+page p06
+line Boxes are falling! | 又有好多箱子掉下来了！
+words 0.12-0.59 0.59-0.74 0.95-1.69

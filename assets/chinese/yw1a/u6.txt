@@ -1,0 +1,29 @@
+# 第六单元 · 识字（第 73–81 页）
+# 语文园地六的日积月累《古朗月行》已移到「诗词」。
+# 行格式与英语课文相同，只是「| 」后面是拼音（不是中文）：title / section / line / words / word，「 / 」分行；
+# 拼音也按「 / 」分行，每个汉字一个音节，由 scripts/voiceover/annotate_chinese_textbook_pinyin.py 生成，改了文字要重新运行。
+# 录音 NN.m4a 按 title、line、word 出现的顺序一一对应，00 是单元标题。
+title 识字 | shí zì
+section 识字 5 | shí zì
+line 对韵歌 | duì yùn gē
+line 云对雨， / 雪对风。 | yún duì yǔ / xuě duì fēng
+line 花对树， / 鸟对虫。 | huā duì shù / niǎo duì chóng
+line 山清对水秀， / 柳绿对桃红。 | shān qīng duì shuǐ xiù / liǔ lǜ duì táo hóng
+section 识字 6 | shí zì
+line 日月明 | rì yuè míng
+line 日月明，田力男。 / 小大尖，小土尘。 | rì yuè míng tián lì nán / xiǎo dà jiān xiǎo tǔ chén
+line 二人从，三人众。 / 双木林，三木森。 | èr rén cóng sān rén zhòng / shuāng mù lín sān mù sēn
+line 一人不成众， / 独木不成林。 | yì rén bù chéng zhòng / dú mù bù chéng lín
+line 众人一条心， / 黄土变成金。 | zhòng rén yì tiáo xīn / huáng tǔ biàn chéng jīn
+section 识字 7 | shí zì
+line 小书包 | xiǎo shū bāo
+line 我的小书包， / 宝贝真不少。 | wǒ de xiǎo shū bāo / bǎo bèi zhēn bù shǎo
+line 课本作业本， / 铅笔转笔刀。 | kè běn zuò yè běn / qiān bǐ zhuàn bǐ dāo
+line 天天起得早， / 陪我去学校。 | tiān tiān qǐ de zǎo / péi wǒ qù xué xiào
+section 识字 8 | shí zì
+line 升国旗 | shēng guó qí
+line 五星红旗， / 我们的国旗。 | wǔ xīng hóng qí / wǒ men de guó qí
+line 国歌声中， / 徐徐升起； | guó gē shēng zhōng / xú xú shēng qǐ
+line 迎风飘扬， / 多么美丽。 | yíng fēng piāo yáng / duō me měi lì
+line 向着国旗， / 我们立正； | xiàng zhe guó qí / wǒ men lì zhèng
+line 望着国旗， / 我们敬礼。 | wàng zhe guó qí / wǒ men jìng lǐ

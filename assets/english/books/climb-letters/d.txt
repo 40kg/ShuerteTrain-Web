@@ -1,0 +1,37 @@
+# Dancing Dad：由 scripts/english/build_picture_book.py 从 d.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title Dancing Dad | 爸爸爱跳舞
+words 0.13-0.50 0.50-1.24
+
+page p01
+line Dad loves dancing! | 爸爸爱跳舞！
+words 0.12-0.46 0.97-1.49 1.77-2.40
+
+page p02
+line Dad is dancing with the desk. | 爸爸和书桌一起跳舞。
+words 0.12-0.47 1.00-1.10 1.25-1.89 1.89-2.15 2.15-2.31 2.42-2.81
+line Dad is dancing with the duck. | 爸爸和鸭子一起跳舞。
+words 0.12-0.48 1.07-1.21 1.35-1.73 1.73-2.19 2.23-2.34 2.46-2.69
+
+page p03
+line Dad is dancing with the door. | 爸爸和门一起跳舞。
+words 0.12-0.48 0.90-1.02 1.16-1.53 1.53-1.98 1.98-2.13 2.24-2.60
+line Dad is dancing with the dog. | 爸爸和小狗一起跳舞。
+words 0.12-0.52 0.97-1.08 1.23-1.79 1.79-1.99 1.99-2.12 2.29-2.66
+
+page p04
+line Dad is dancing with the deer. | 爸爸和小鹿一起跳舞。
+words 0.12-0.45 0.99-1.12 1.25-1.49 1.49-2.06 2.06-2.21 2.32-2.68
+
+page p05
+line Where is Dad? | 爸爸在哪里？
+words 0.12-0.38 0.38-0.65 0.78-1.12
+line Wow! | 哇！
+words 0.13-0.77
+
+page p06
+line What a dancing Dad! | 真是个爱跳舞的爸爸！
+words 0.12-0.35 0.35-0.59 0.67-1.28 1.28-1.73

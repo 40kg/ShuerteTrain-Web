@@ -1,0 +1,26 @@
+# 英语课本目录，按年级顺序排列，界面左侧的册别列表就是这里的顺序。
+# 新增一册：照着下面的样子加一个 book … end 块，例如 book g1b 一年级下册。
+# unit <编号> [标题]：界面按顺序显示成 Unit 1、Unit 2…；标题可先空着，拿到课本后再补。
+# 每个单元的课文放在 english/<册编号>/<单元编号>.txt，文件存在时该单元才可以点开学习。
+
+# 一年级上册：沪教版《英语（口语交际）》，上海教育出版社，广东省 2025 年复审版。
+# 另有 Project 1、Project 2 两个综合单元，暂不收录。
+book g1a 一年级上册
+unit u1 What is your family like?
+unit u2 How are you today?
+unit u3 What do you take to school?
+unit u4 What can you do?
+unit u5 What is your favourite animal?
+unit u6 What colours can you see?
+end
+
+# 一年级下册：沪教版《英语（口语交际）》，上海教育出版社。课文由配套原版录音识别整理，单元标题以录音朗读为准。
+# 另有 Project 1、Project 2 两个综合单元，暂不收录。
+book g1b 一年级下册
+unit u1 What food do you like?
+unit u2 What do we do in the classroom?
+unit u3 How do we play?
+unit u4 Which season do you like?
+unit u5 What do you know about fruit?
+unit u6 How do animals grow?
+end

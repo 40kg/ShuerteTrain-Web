@@ -1,0 +1,79 @@
+# 一年级下册 Unit 5 课文（上海教育出版社《英语》一年级下册），格式说明见 ../g1a/u1.txt。
+# 标题录音是原版录音里单独读的单元标题。录音里的页码和板块提示语只显示、不播放。
+# 文字以课本为准：对照课本内页文字（课课贴）和配套课件逐句核对；课本资料里查不到的句子按原版录音整理。
+
+title What do you know about fruit? | 你对水果了解多少？
+
+section Ready? Go!  A  Listen. Then point and say. | 听一听，再指一指、说一说
+line 1. I have a lemon. It's yellow. | 1. 我有一个柠檬，它是黄色的。
+line 2. I have a banana. It's yellow. | 2. 我有一根香蕉，它是黄色的。
+line 3. I have an apple. It's red. | 3. 我有一个苹果，它是红色的。
+line 4. I have a watermelon. It's green. | 4. 我有一个西瓜，它是绿色的。
+line 5. I have a pear. It's yellow. | 5. 我有一个梨，它是黄色的。
+line 6. I have a pineapple. It's yellow. | 6. 我有一个菠萝，它是黄色的。
+line 7. I have a peach. It's pink. | 7. 我有一个桃子，它是粉色的。
+line 8. I have an orange. It's orange. | 8. 我有一个橙子，它是橙色的。
+
+section B  Listen and chant. | 听一听，念歌谣
+line I like apples. I like pears. / I like sweet fruit. How about you? / I like peaches. I like oranges. / I like juicy fruit. How about you? / Apples and pears. Peaches and lemons. / Fruit is good for us. | 我喜欢苹果，我喜欢梨。/ 我喜欢甜甜的水果。你呢？/ 我喜欢桃子，我喜欢橙子。/ 我喜欢多汁的水果。你呢？/ 苹果和梨，桃子和柠檬。/ 水果对我们有好处。
+time 1.55-5.85 6.35-11.90 13.60-18.00 18.45-25.15 26.80-31.20 31.70-34.80
+
+section C  Listen, point and repeat. | 听一听，指一指，跟着说
+line 1. I like lemons and bananas. | 1. 我喜欢柠檬和香蕉。
+line 2. I like apples. I don't like watermelons. | 2. 我喜欢苹果。我不喜欢西瓜。
+line 3. I like pears and pineapples. | 3. 我喜欢梨和菠萝。
+line 4. I like peaches. I don't like oranges. | 4. 我喜欢桃子。我不喜欢橙子。
+
+section Story  A  Look and tick.  B  Listen and check. | 故事：看一看、勾一勾，再听一听、核对
+line What fruit is in the story? | 故事里有哪些水果？
+line Leon on the farm | 利昂在农场
+line Hello, John! | 你好，约翰！
+line Hi, Uncle Dan! I can't find Leon. | 你好，丹叔叔！我找不到利昂了。
+line What are those? / They're lemons. | 那些是什么？/ 是柠檬。
+time 0.12-1.42 2.32-3.54
+line Do you like lemons? / No, I don't. They are sour. | 你喜欢柠檬吗？/ 不，我不喜欢。柠檬是酸的。
+time 0.12-1.92 2.77-6.28
+line Let's play a game. / OK. But where's Leon? | 我们来玩个游戏吧。/ 好的。可是利昂在哪儿？
+time 0.12-1.82 2.37-5.06
+line Look! Blue Clue! / Watermelon! | 看！蓝色线索：/ 西瓜！
+time 0.12-2.86 3.96-5.14
+line Close your eyes. What are these? / I think they're pears. | 闭上眼睛。这些是什么？/ 我想是梨。
+time 0.17-3.87 4.47-6.48
+line Do you like pears? / Yes, I do. They're sweet and juicy. | 你喜欢梨吗？/ 是的，我喜欢。梨又甜又多汁。
+time 0.17-2.12 2.72-7.14
+line What are these? / They're so HEAVY. / Look out! | 这些是什么？/ 它们好重啊！/ 小心！
+time 0.12-1.35 2.05-4.00 4.72-5.75
+line It's Leon. | 是利昂。
+line What's your favourite fruit? | 想一想：你最喜欢什么水果？
+
+section Communicate  Play a game. | 玩游戏
+line They're red. / They're sweet. / They're on the tree! / What are they? / They're apples. | 它们是红色的。/ 它们是甜的。/ 它们长在树上！/ 它们是什么？/ 是苹果。
+time 0.12-1.22 2.18-3.02 4.00-5.52 6.44-7.60 8.50-9.90
+line Think! How many kinds of fruit do you know? | 想一想：你知道多少种水果？
+
+section Extend | 拓展
+line Strawberries, apples and bananas | 草莓、苹果和香蕉
+line Strawberries grow on low plants. They grow in warm weather. | 草莓长在矮矮的植物上，在温暖的天气里生长。
+line Apples grow on trees. People pick apples in autumn. | 苹果长在树上，人们在秋天摘苹果。
+line Bananas grow on tall plants. They grow in hot places. | 香蕉长在高高的植物上，生长在炎热的地方。
+line Think! Where does fruit grow? | 想一想：水果长在哪里？
+
+section Sounds | 字母和发音
+line Qq  [kw] / Quack, quack, quack. / Please be quiet, little little duck. / Quack, quack, quack. / Please be quiet, little little duck. | 字母 Qq，发音 [kw] / 嘎，嘎，嘎。/ 请安静点，小小鸭子。/ 嘎，嘎，嘎。/ 请安静点，小小鸭子。
+time 0.28-1.63 6.83-8.83 9.28-13.18 18.98-21.32 21.33-25.28
+line Rr  [r] / Rain, rain, go away. / Little rabbit wants to play. / Rain, rain, go away. / Little rabbit wants to play. | 字母 Rr，发音 [r] / 雨啊雨，快走开。/ 小兔子想出来玩。/ 雨啊雨，快走开。/ 小兔子想出来玩。
+time 0.28-1.48 6.68-11.08 11.48-15.88 21.18-25.53 25.98-31.58
+line Ss  [s] / Sing, sing, sing a song. / Sophie can sing a soft song. / Sing, sing, sing a song. / Sophie can sing a soft song. | 字母 Ss，发音 [s] / 唱，唱，唱首歌。/ 索菲会唱一首轻柔的歌。/ 唱，唱，唱首歌。/ 索菲会唱一首轻柔的歌。
+time 0.28-1.63 7.28-11.68 12.03-16.48 21.78-26.13 26.58-32.13
+line Tt  [t] / Taste, taste, taste the soup. / Taste the soup on the table. / Taste, taste, taste the soup. / Taste the soup on the table. | 字母 Tt，发音 [t] / 尝，尝，尝尝汤。/ 尝尝桌上的汤。/ 尝，尝，尝尝汤。/ 尝尝桌上的汤。
+time 0.28-0.83 6.23-11.18 11.63-14.78 21.23-25.18 26.08-31.68
+
+words Words | 单词
+word lemon | 柠檬
+word banana | 香蕉
+word apple | 苹果
+word watermelon | 西瓜
+word pear | 梨
+word pineapple | 菠萝
+word peach | 桃子
+word orange | 橙子

@@ -1,0 +1,27 @@
+# 第五单元 · 阅读（第 60–69 页）
+# 阅读 2《江南》已移到「诗词」；其余篇目保留课本编号。
+# 行格式与英语课文相同，只是「| 」后面是拼音（不是中文）：title / section / line / words / word，「 / 」分行；
+# 拼音也按「 / 」分行，每个汉字一个音节，由 scripts/voiceover/annotate_chinese_textbook_pinyin.py 生成，改了文字要重新运行。
+# 录音 NN.m4a 按 title、line、word 出现的顺序一一对应，00 是单元标题。
+title 阅读 | yuè dú
+section 阅读 1 | yuè dú
+line 秋天 | qiū tiān
+line 天气凉了，树叶黄了， / 一片片叶子从树上落下来。 | tiān qì liáng le shù yè huáng le / yí piàn piàn yè zi cóng shù shàng luò xià lái
+line 天那么蓝，那么高。 | tiān nà me lán nà me gāo
+line 一群大雁往南飞， / 一会儿排成个“人”字， / 一会儿排成个“一”字。 | yì qún dà yàn wǎng nán fēi / yí huì r pái chéng gè rén zì / yí huì r pái chéng gè yī zì
+line 啊！秋天来了！ | à qiū tiān lái le
+section 阅读 3 | yuè dú
+line 雪地里的小画家 | xuě dì lǐ de xiǎo huà jiā
+line 下雪啦，下雪啦！ / 雪地里来了一群小画家。 | xià xuě la xià xuě la / xuě dì lǐ lái le yì qún xiǎo huà jiā
+line 小鸡画竹叶，小狗画梅花， / 小鸭画枫叶，小马画月牙。 | xiǎo jī huà zhú yè xiǎo gǒu huà méi huā / xiǎo yā huà fēng yè xiǎo mǎ huà yuè yá
+line 不用颜料不用笔， / 几步就成一幅画。 | bú yòng yán liào bú yòng bǐ / jǐ bù jiù chéng yì fú huà
+line 青蛙为什么没参加？ / 他在洞里睡着啦。 | qīng wā wèi shén me méi cān jiā / tā zài dòng lǐ shuì zháo la
+section 阅读 4 | yuè dú
+line 四季 | sì jì
+line 草芽尖尖， / 他对小鸟说： / “我是春天。” | cǎo yá jiān jiān / tā duì xiǎo niǎo shuō / wǒ shì chūn tiān
+line 荷叶圆圆， / 他对青蛙说： / “我是夏天。” | hé yè yuán yuán / tā duì qīng wā shuō / wǒ shì xià tiān
+line 谷穗弯弯， / 他鞠着躬说： / “我是秋天。” | gǔ suì wān wān / tā jū zhe gōng shuō / wǒ shì qiū tiān
+line 雪人大肚子一挺， / 他顽皮地说： / “我就是冬天。” | xuě rén dà dù zi yì tǐng / tā wán pí de shuō / wǒ jiù shì dōng tiān
+section 语文园地五 · 日积月累 | yǔ wén yuán dì wǔ rì jī yuè lěi
+line 一年之计在于春， / 一日之计在于晨。 | yì nián zhī jì zài yú chūn / yí rì zhī jì zài yú chén
+line 一寸光阴一寸金， / 寸金难买寸光阴。 | yí cùn guāng yīn yí cùn jīn / cùn jīn nán mǎi cùn guāng yīn

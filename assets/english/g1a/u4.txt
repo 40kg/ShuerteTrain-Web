@@ -1,0 +1,76 @@
+# 一年级上册 Unit 4 课文（沪教版《英语（口语交际）》），格式说明见 u1.txt。
+# 录音里没有单独读单元标题，标题录音借用本单元 Communicate 里同一句话。
+# 文字由原版录音识别后人工整理，人名等拼写请以课本为准。
+
+title What can you do? | 你会做什么？
+
+section Ready? Go!  A  Listen. Then point and say. | 听一听，再指一指、说一说
+line 1. I can draw. | 1. 我会画画。
+line 2. I can write. | 2. 我会写字。
+line 3. I can read. | 3. 我会读书。
+line 4. I can sing. | 4. 我会唱歌。
+line 5. I can dance. | 5. 我会跳舞。
+
+section B  Listen and chant. | 听一听，念歌谣
+line I can draw. I can draw. / I can draw a rainbow. / I can write. I can write. / I can write Chinese. / I can read. I can read. / I can read books. / I can sing. I can sing. / I can sing a song. / I can dance. I can dance. / I can sing and dance. / I'm great. / I can do many things. | 我会画画。我会画画。/ 我会画彩虹。/ 我会写字。我会写字。/ 我会写汉字。/ 我会读书。我会读书。/ 我会读好多书。/ 我会唱歌。我会唱歌。/ 我会唱一首歌。/ 我会跳舞。我会跳舞。/ 我会边唱边跳。/ 我真棒。/ 我会做好多事情。
+time 4.89-8.84 9.64-12.79 14.39-18.24 19.19-21.89 23.94-27.89 28.74-31.24 33.54-37.49 38.29-41.14 43.09-47.04 47.89-50.59 52.04-52.89 53.84-57.74
+
+section C  Listen, point and repeat. | 听一听，指一指，跟着说
+line 1. I can dance. | 1. 我会跳舞。
+line 2. I can write. | 2. 我会写字。
+line 3. I can sing. | 3. 我会唱歌。
+line 4. I can draw. | 4. 我会画画。
+line 5. I can read. | 5. 我会读书。
+
+section Story | 故事
+line The talent show | 才艺表演
+line Dongdong has a dream. | 东东做了一个梦。
+line Can you help me, Grandpa? | 爷爷，你能帮帮我吗？
+line Sure. | 当然。
+line What can you do? | 你会做什么？
+line I can sing. | 我会唱歌。
+line I can play the violin. | 我会拉小提琴。
+line Great! | 太好了！
+line I can dance. | 我会跳舞。
+line I can ride a bike! | 我会骑自行车！
+line At the school talent show | 在学校才艺表演上
+line Hello, everyone. / My sister can dance. / My grandma can play the violin. / My grandpa can sing. | 大家好。/ 我的姐姐会跳舞。/ 我的奶奶会拉小提琴。/ 我的爷爷会唱歌。
+time 0.12 1.92 4.92 8.92
+line I can ride a bike. | 我会骑自行车。
+line We win! | 我们赢了！
+line What can Dongdong's family do in his dream? | 想一想：在东东的梦里，他的家人都会做什么？
+
+section Communicate  Do a survey. | 做个小调查
+line What can Jim do? | 吉姆会做什么？
+line Jim can write and read. | 吉姆会写字和读书。
+line Think! What can you do? | 想一想：你会做什么？
+
+section Extend | 拓展
+line What can animals do? | 动物们会做什么？
+line It can fly. Can you see? / It can't swim. Say with me. / It's a bird. | 它会飞。你看到了吗？/ 它不会游泳。跟我一起说。/ 它是一只鸟。
+time 4.48-8.83 9.58-13.53 14.98-16.30
+line It can swim. Can you see? / It can't run. Say with me. / It's a fish. | 它会游泳。你看到了吗？/ 它不会跑。跟我一起说。/ 它是一条鱼。
+time 1.68-5.23 5.68-9.93 10.88-12.70
+line It can jump. Can you see? / It can swim. Say with me. / It's a frog. | 它会跳。你看到了吗？/ 它会游泳。跟我一起说。/ 它是一只青蛙。
+time 1.70-4.55 6.30-10.00 10.80-13.92
+line Think! Can you fly? | 想一想：你会飞吗？
+line Can you swim? | 你会游泳吗？
+
+section Letters | 字母
+line M, M, monkey. M, M, monkey. / N, N, nightingale. N, N, nightingale. | M，M，monkey 猴子。/ N，N，nightingale 夜莺。
+time 0.12 7.68
+line M for monkey. N for nightingale. / I can see a monkey. I can see a nightingale. / M for monkey. N for nightingale. / I can see a monkey. I can see a nightingale. | M 是猴子 monkey，N 是夜莺 nightingale。/ 我能看到一只猴子，我能看到一只夜莺。/ M 是猴子 monkey，N 是夜莺 nightingale。/ 我能看到一只猴子，我能看到一只夜莺。
+time 4.91-9.36 9.66-14.16 19.16-23.66 24.01-29.26
+line O, O, ox. O, O, ox. / P, P, pig. P, P, pig. | O，O，ox 公牛。/ P，P，pig 猪。
+time 0.12 6.52
+line O for ox. P for pig. / The ox works. The pig sleeps. / O for ox. P for pig. / The ox works. The pig sleeps. | O 是公牛 ox，P 是猪 pig。/ 公牛干活，小猪睡觉。/ O 是公牛 ox，P 是猪 pig。/ 公牛干活，小猪睡觉。
+time 4.92-9.22 9.72-13.82 19.27-23.52 24.07-29.27
+line M, M, monkey. N, N, nightingale. / O, O, ox. P, P, pig. | 猴子 monkey，夜莺 nightingale。/ 公牛 ox，猪 pig。
+time 0.12 10.77
+
+words Words | 单词
+word draw | 画画
+word write | 写字
+word read | 读书
+word sing | 唱歌
+word dance | 跳舞

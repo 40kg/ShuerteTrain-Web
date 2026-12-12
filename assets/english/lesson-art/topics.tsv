@@ -1,0 +1,147 @@
+# Atlas name, zero-based cell in a 4×4 grid (-1 for a standalone image), and English aliases.
+people	0	grandma|grandmother
+people	1	dad|daddy|father
+people	2	grandpa|grandfather
+people	3	mum|mom|mother
+people	4	brother|brothers
+people	5	sister|sisters|little girl
+people	6	family|families
+people	7	magic pot|cooking pot|pot
+people	8	draw|draws|drawing
+people	9	write|writes|writing
+people	10	read|reads|reading
+people	11	sing|sings|singing
+people	12	dance|dances|dancing
+people	13	school
+people	14	ride a bike|rides a bike|bike|bikes|bicycle|bicycles
+people	15	ride a scooter|rides a scooter|scooter|scooters
+animals	0	dog|dogs|puppy|puppies
+animals	1	cat|cats|kitty|kitten|kittens
+animals	2	fish
+animals	3	bird|birds
+animals	4	hamster|hamsters
+animals	5	tortoise|tortoises
+animals	6	frog|frogs
+animals	7	tadpole|tadpoles
+animals	8	butterfly|butterflies
+animals	9	goldfish
+animals	10	duck|ducks|duckling|ducklings
+animals	11	rabbit|rabbits
+animals	12	chicken|chickens|hen|hens
+animals	13	cow|cows
+animals	14	play football|plays football|football
+animals	15	skateboard|skateboards|skateboarding
+school	0	schoolbag|schoolbags|school bag|school bags|backpack|backpacks
+school	1	pencil case|pencil cases
+school	2	pencil|pencils
+school	3	eraser|erasers
+school	4	ruler|rulers
+school	5	book|books
+school	6	window|windows
+school	7	blackboard|blackboards
+school	8	door|doors
+school	9	desk|desks
+school	10	chair|chairs
+school	11	rollerblade|rollerblades|rollerblading|roller skate|roller skates
+school	12	thirsty
+school	13	hungry
+school	14	hot
+school	15	cold
+food	0	noodles|noodle
+food	1	baozi|steamed bun|steamed buns
+food	2	rice
+food	3	carrot|carrots
+food	4	tomato|tomatoes
+food	5	bread
+food	6	egg|eggs
+food	7	milk
+food	8	lemon|lemons
+food	9	banana|bananas
+food	10	apple|apples
+food	11	watermelon|watermelons
+food	12	pear|pears
+food	13	pineapple|pineapples
+food	14	peach|peaches
+food	15	orange|oranges|orange juice
+nature	0	spring|warm
+nature	1	summer
+nature	2	autumn|fall season|cool
+nature	3	winter
+nature	4	sunny|sun
+nature	5	rain|rainy|raining
+nature	6	snow|snowy|snowing
+nature	7	wind|windy
+nature	8	flower|flowers
+nature	9	tree|trees
+nature	10	umbrella|umbrellas
+nature	11	balloon|balloons
+nature	12	good morning|morning
+nature	13	good night|night|moon
+nature	14	classroom|classrooms
+nature	15	playground|playgrounds
+stories	0	bear|bears
+stories	1	elephant|elephants
+stories	2	giraffe|giraffes
+stories	3	ladybug|ladybugs|insect|insects
+stories	4	jellyfish
+stories	5	kangaroo|kangaroos
+stories	6	lion|lions
+stories	7	monkey|monkeys
+stories	8	nightingale|nightingales
+stories	9	violin|violins
+stories	10	queen|queens
+stories	11	king|kings
+stories	12	snake|snakes
+stories	13	tiger|tigers
+stories	14	swan|swans
+stories	15	zebra|zebras
+extras	0	kite|kites
+extras	1	chameleon|chameleons
+extras	2	nest|nests
+extras	3	bee|bees|honeybee
+extras	4	farm|farms
+extras	5	garden|gardens
+extras	6	crayon|crayons
+extras	7	pen|pens
+extras	8	a fan|folding fan
+extras	9	teddy bear|teddy
+extras	10	panda|pandas
+extras	11	rainbow|rainbows
+extras	12	spider|spiders
+extras	13	pond|ponds
+extras	14	boy can run|i can run
+extras	15	i'm happy|i am happy|feel happy
+colors	0	black cat|cat. it's black
+colors	1	yellow pencil|pencil. it's yellow
+colors	2	green bird|bird. it's green
+colors	3	red fish|fish. it's red
+colors	4	white eraser|eraser. it's white
+colors	5	blue ruler|ruler. it's blue
+colors	6	green tree|tree is green
+colors	7	green frog
+colors	8	white bird|white dove|dove|doves
+colors	9	white duck
+colors	10	yellow flowers|yellow flower
+colors	11	yellow chameleon|chameleon is yellow
+colors	12	grey chameleon|gray chameleon|chameleon is grey|chameleon is gray
+colors	13	red chameleon|chameleon is red
+colors	14	green chameleon|chameleon is green
+colors	15	red tree|tree is red
+grandpa-singing	-1	grandpa can sing
+phonics	0	ant|ants
+phonics	1	ox|oxen
+phonics	2	pig|pigs
+phonics	3	fox|foxes
+phonics	4	yak|yaks
+phonics	5	queen bee|queen bees
+phonics	6	a can for you|tin can|tin cans
+phonics	7	doll|dolls
+phonics	8	gift|gifts
+phonics	9	hat|hats
+phonics	10	box|boxes
+phonics	11	juice
+phonics	12	jelly
+phonics	13	van|vans
+phonics	14	yo-yo|yo-yos|yoyo|yoyos
+phonics	15	soup
+empty-nest	-1	look! a nest|look, a nest

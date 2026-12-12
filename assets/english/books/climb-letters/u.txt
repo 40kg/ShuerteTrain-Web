@@ -1,0 +1,37 @@
+# It's Fun to Jump：由 scripts/english/build_picture_book.py 从 u.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title It's Fun to Jump | 开心跳跳跳
+words 0.12-0.40 0.50-0.93 1.07-1.23 1.31-1.61
+
+page p01
+line It's fun to jump, jump, jump! | 跳呀，跳呀，跳呀，真有趣！
+words 0.13-0.40 0.44-0.88 0.96-1.39 2.15-2.57 3.06-3.42 3.98-4.37
+
+page p02
+line Jump over the duck. | 跳过鸭子。
+words 0.12-0.43 0.79-1.11 1.11-1.23 1.43-1.62
+line Jump over the drum. | 跳过大鼓。
+words 0.12-0.49 1.05-1.41 1.41-1.57 1.72-2.28
+
+page p03
+line Jump over the cups. | 跳过杯子。
+words 0.12-0.51 1.14-1.51 1.51-2.03 2.26-2.44
+line Jump over the mushroom. | 跳过蘑菇。
+words 0.12-0.48 1.00-1.38 1.40-1.64 1.64-2.32
+
+page p04
+line Jump over the bus. | 跳过公共汽车。
+words 0.12-0.49 1.02-1.22 1.22-1.62 1.74-2.07
+
+page p05
+line Jump over the sun. | 跳过太阳。
+words 0.12-0.52 1.02-1.41 1.41-1.81 1.81-2.25
+
+page p06
+line "Oops!" | “哎呀！”
+words 0.12-0.64
+line Up! Up! Up! It's fun to jump! | 向上！向上！向上！跳起来真有趣！
+words 0.12-0.27 0.82-0.96 1.55-1.76 3.07-3.22 3.37-3.71 3.81-3.96 4.02-4.36

@@ -1,0 +1,35 @@
+# Wow! A Goat!：由 scripts/english/build_picture_book.py 从 g.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title Wow! A Goat! | 哇！一只山羊！
+words 0.12-0.54 1.21-1.29 1.42-1.64
+
+page p01
+line Wow! A goat! | 哇！一只山羊！
+words 0.12-0.62 1.19-1.29 1.55-2.00
+
+page p02
+line Gaby gives the goat some grass. | 戈比给山羊一些青草。
+words 0.12-0.34 0.40-1.03 1.15-1.23 1.46-1.73 1.82-2.31 2.48-2.89
+line The goat doesn't like grass. | 可山羊不喜欢青草。
+words 0.12-0.24 0.36-0.84 1.13-1.57 1.57-1.88 2.22-2.68
+
+page p03
+line Gaby gives the goat some grapes. | 戈比给山羊一些葡萄。
+words 0.12-0.60 0.91-1.15 1.15-1.42 1.61-1.86 1.94-2.28 2.45-2.74
+line The goat doesn't like grapes. | 可山羊不喜欢葡萄。
+words 0.12-0.21 0.37-0.75 1.00-1.45 1.57-1.87 2.12-2.38
+
+page p04
+line Gaby gives the goat her glasses. | 戈比把自己的眼镜给了山羊。
+words 0.13-0.55 0.77-1.00 1.07-1.18 1.32-1.64 1.64-1.84 1.89-2.58
+line The goat doesn't like the glasses. | 可山羊不喜欢眼镜。
+words 0.13-0.22 0.36-0.76 1.05-1.39 1.39-1.76 2.07-2.14 2.22-2.88
+
+page p05
+line Gaby gives the goat her guitar. | 戈比把自己的吉他给了山羊。
+words 0.12-0.59 1.00-1.23 1.29-1.39 1.48-1.73 1.75-1.99 2.06-2.77
+line The goat loves the guitar! | 山羊非常喜欢吉他！
+words 0.12-0.23 0.40-0.77 1.05-1.68 1.79-1.90 2.06-2.64

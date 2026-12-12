@@ -1,0 +1,23 @@
+# 第一单元 · 识字（第 8–16 页）；语文园地一第 15 页的谜语诗（谜底：雪）也收录
+# 语文园地一的日积月累《咏鹅》已移到「诗词」。
+# 行格式与英语课文相同，只是「| 」后面是拼音（不是中文）：title / section / line / words / word，「 / 」分行；
+# 拼音也按「 / 」分行，每个汉字一个音节，由 scripts/voiceover/annotate_chinese_textbook_pinyin.py 生成，改了文字要重新运行。
+# 录音 NN.m4a 按 title、line、word 出现的顺序一一对应，00 是单元标题。
+title 识字 | shí zì
+section 识字 1 | shí zì
+line 天地人 | tiān dì rén
+line 天　地　人 / 你　我　他 | tiān dì rén / nǐ wǒ tā
+section 识字 2 | shí zì
+line 金木水火土 | jīn mù shuǐ huǒ tǔ
+line 一二三四五， / 金木水火土。 | yī èr sān sì wǔ / jīn mù shuǐ huǒ tǔ
+line 天地分上下， / 日月照今古。 | tiān dì fēn shàng xià / rì yuè zhào jīn gǔ
+section 识字 3 | shí zì
+line 口耳目手足 | kǒu ěr mù shǒu zú
+line 口　耳　目　手　足 | kǒu ěr mù shǒu zú
+line 站如松，坐如钟。 / 行如风，卧如弓。 | zhàn rú sōng zuò rú zhōng / xíng rú fēng wò rú gōng
+section 识字 4 | shí zì
+line 日月山川 | rì yuè shān chuān
+line 日　月　山　川 / 水　火　田　禾 | rì yuè shān chuān / shuǐ huǒ tián hé
+section 语文园地一 · 识字加油站 | yǔ wén yuán dì yī shí zì jiā yóu zhàn
+line 一片两片三四片， / 五片六片七八片。 | yí piàn liǎng piàn sān sì piàn / wǔ piàn liù piàn qī bā piàn
+line 九片十片无数片， / 飞入芦花都不见。 | jiǔ piàn shí piàn wú shù piàn / fēi rù lú huā dōu bú jiàn

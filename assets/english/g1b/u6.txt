@@ -1,0 +1,83 @@
+# 一年级下册 Unit 6 课文（上海教育出版社《英语》一年级下册），格式说明见 ../g1a/u1.txt。
+# 标题录音是原版录音里单独读的单元标题。录音里的页码和板块提示语只显示、不播放。
+# 文字以课本为准：对照课本内页文字（课课贴）和配套课件逐句核对；课本资料里查不到的句子按原版录音整理。
+
+title How do animals grow? | 动物是怎样长大的？
+
+section Ready? Go!  A  Listen. Then point and say. | 听一听，再指一指、说一说
+line 1. We're tadpoles! | 1. 我们是蝌蚪！
+line 2. I'm a frog. | 2. 我是一只青蛙。
+line 3. I'm a butterfly. | 3. 我是一只蝴蝶。
+line 4. I'm a goldfish. | 4. 我是一条金鱼。
+line 5. I'm a duck. | 5. 我是一只鸭子。
+line 6. I'm a tortoise. | 6. 我是一只乌龟。
+
+section B  Listen and chant. | 听一听，念歌谣
+line Hello, Butterfly by the pond. / Hello, Butterfly. How are you? / Hello, Tortoise by the pond. / Hello, Tortoise. How are you? / Hello, Duck on the pond. / Hello, Duck. How are you? / Hello, Goldfish in the pond. / Hello, Goldfish. How are you? / Hello, Frog in the pond. / Hello, Frog. How are you? / I'm Little Tadpole in the pond. / I'm Little Tadpole. Happy every day. | 你好，池塘边的蝴蝶。/ 你好，蝴蝶。你好吗？/ 你好，池塘边的乌龟。/ 你好，乌龟。你好吗？/ 你好，池塘上的鸭子。/ 你好，鸭子。你好吗？/ 你好，池塘里的金鱼。/ 你好，金鱼。你好吗？/ 你好，池塘里的青蛙。/ 你好，青蛙。你好吗？/ 我是池塘里的小蝌蚪。/ 我是小蝌蚪。每天都快乐。
+time 1.48-5.83 6.28-10.63 12.18-16.33 17.08-21.38 22.63-25.93 26.28-31.68 32.73-37.08 37.53-41.93 42.68-45.88 46.23-51.88 53.58-57.93 58.43-63.63
+
+section C  Listen, point and repeat. | 听一听，指一指，跟着说
+line 1. These are the butterfly's eggs. They're small. | 1. 这些是蝴蝶的卵，它们很小。
+line 2. These are the duck's eggs. They're big and white. | 2. 这些是鸭蛋，它们又大又白。
+line 3. These are the frog's eggs. They're small and black. | 3. 这些是青蛙的卵，它们又小又黑。
+
+section Story | 故事
+line Little Tadpole | 小蝌蚪
+line Now it is spring. The eggs are tadpoles. | 现在是春天，卵变成了蝌蚪。
+line I'm an egg. I'm small and black. | 我是一颗卵，又小又黑。
+line Little Tadpole can't find his mummy. | 小蝌蚪找不到妈妈了。
+line A butterfly is coming. / Mummy! Mummy! I'm Little Tadpole. | 一只蝴蝶飞来了。/ 妈妈！妈妈！我是小蝌蚪。
+time 0.17-2.17 3.07-6.90
+line I'm not your mummy. Your mummy has big eyes. | 我不是你的妈妈。你的妈妈有大大的眼睛。
+line A goldfish is coming. / Mummy! Mummy! | 一条金鱼游来了。/ 妈妈！妈妈！
+time 0.12-2.82 3.98-5.68
+line I'm not your mummy. Your mummy has a big mouth. | 我不是你的妈妈。你的妈妈有一张大嘴巴。
+line Oh. I'm sorry! | 哦。对不起！
+line Now Little Tadpole has two legs. / A duck is coming. / Mummy! Mummy! | 现在小蝌蚪长出了两条腿。/ 一只鸭子游来了。/ 妈妈！妈妈！
+time 0.23-4.58 5.38-7.23 7.93-9.50
+line I'm not your mummy. Your mummy has a green body. | 我不是你的妈妈。你的妈妈有绿色的身体。
+line Oh. I'm sorry! | 哦。对不起！
+line Now Little Tadpole has four legs. / A tortoise is coming. | 现在小蝌蚪长出了四条腿。/ 一只乌龟爬来了。
+time 0.17-4.12 5.02-6.56
+line Oh! Mummy! Mummy! | 哦！妈妈！妈妈！
+line I'm not your mummy. Your mummy can jump. But I can't. | 我不是你的妈妈。你的妈妈会跳。可是我不会。
+line Oh. I'm sorry! | 哦。对不起！
+line Now Little Tadpole has no tail. | 现在小蝌蚪的尾巴不见了。
+line A frog is coming. | 一只青蛙跳来了。
+line Big eyes, a big mouth, / and a green body. And she can jump. / Mummy! Mummy! / Oh, my baby! I miss you! | 大大的眼睛，大大的嘴巴，/ 还有绿色的身体。她还会跳。/ 妈妈！妈妈！/ 哦，我的宝贝！我好想你！
+time 0.12-2.52 2.97-6.47 7.27-8.82 9.72-14.02
+line Let's catch flies. / OK! | 我们去捉苍蝇吧。/ 好的！
+time 0.18-2.68 3.43-4.34
+
+section Communicate  Think and order. Then role-play. | 想一想、排一排，再演一演
+line Think! How does a frog grow? | 想一想：青蛙是怎样长大的？
+
+section Extend | 拓展
+line How do I grow? | 我是怎样长大的？
+line 1. Look! I'm an egg. I'm small. | 1. 看！我是一颗卵，我很小。
+line 2. Now I'm a caterpillar. I'm green. I have many legs. | 2. 现在我是一条毛毛虫。我是绿色的，我有很多条腿。
+line 3. Now I'm in a cocoon. It's warm inside. | 3. 现在我在茧里，里面很暖和。
+line 4. Now I'm a butterfly. My wings are big and beautiful. I can fly. | 4. 现在我是一只蝴蝶。我的翅膀又大又漂亮，我会飞。
+line Think! How does a butterfly grow? | 想一想：蝴蝶是怎样长大的？
+
+section Sounds | 字母和发音
+line Uu  [ʌ] / Uncle Li, Uncle Li, it's rainy. / An umbrella for you. An umbrella for me. / Uncle Li, Uncle Li, it's rainy. / An umbrella for you. An umbrella for me. | 字母 Uu，发音 [ʌ] / 李叔叔，李叔叔，下雨啦。/ 一把伞给你。一把伞给我。/ 李叔叔，李叔叔，下雨啦。/ 一把伞给你。一把伞给我。
+time 0.31-0.86 7.16-11.12 11.48-16.36 21.61-24.76 25.16-32.01
+line Vv  [v] / One, two, three, four, five. / One, two, three, four, five. / I see five doves on the van. / One, two, three, four, five. / One, two, three, four, five. / I see five doves on the van. | 字母 Vv，发音 [v] / 一、二、三、四、五。/ 一、二、三、四、五。/ 我看见货车上有五只鸽子。/ 一、二、三、四、五。/ 一、二、三、四、五。/ 我看见货车上有五只鸽子。
+time 0.31-1.61 7.11-10.26 10.71-13.91 14.36-18.71 24.01-26.76 27.61-30.36 31.21-36.81
+line Ww  [w] / It is winter. It is snowy. / It is windy. It is snowy and windy. / It is winter. It is snowy. / It is windy. It is snowy and windy. | 字母 Ww，发音 [w] / 现在是冬天，下雪了。/ 刮风了，又下雪又刮风。/ 现在是冬天，下雪了。/ 刮风了，又下雪又刮风。
+time 0.24-1.74 4.64-8.99 9.44-14.99 19.09-23.44 23.89-31.89
+line Xx  [ks] / Here is a toy fox. Here is a box. / Put the toy fox in the box. / Here is a toy fox. Here is a box. / Put the toy fox in the box. | 字母 Xx，发音 [ks] / 这是一只玩具狐狸，这是一个盒子。/ 把玩具狐狸放进盒子里。/ 这是一只玩具狐狸，这是一个盒子。/ 把玩具狐狸放进盒子里。
+time 0.27-1.82 7.47-11.82 12.32-16.62 21.87-25.82 26.77-32.32
+line Yy  [j] / I have a yo-yo. It is yellow. / Can you play yo-yo? / I have a yo-yo. It is yellow. / Can you play yo-yo? | 字母 Yy，发音 [j] / 我有一个溜溜球，它是黄色的。/ 你会玩溜溜球吗？/ 我有一个溜溜球，它是黄色的。/ 你会玩溜溜球吗？
+time 0.30-1.75 6.85-11.20 11.65-13.60 18.95-23.25 23.65-26.85
+line Zz  [z] / Zebras, zebras, where are you? / Little Zac is in the zoo. / Little Zac wants to see you. / Zebras, zebras, where are you? / Little Zac is in the zoo. / Little Zac wants to see you. | 字母 Zz，发音 [z] / 斑马，斑马，你们在哪里？/ 小扎克在动物园里。/ 小扎克想见你们。/ 斑马，斑马，你们在哪里？/ 小扎克在动物园里。/ 小扎克想见你们。
+time 0.27-1.62 7.02-11.37 11.82-16.17 16.62-21.02 26.32-30.67 31.12-35.47 35.87-41.52
+
+words Words | 单词
+word tadpole | 蝌蚪
+word frog | 青蛙
+word butterfly | 蝴蝶
+word goldfish | 金鱼
+word duck | 鸭子
+word tortoise | 乌龟

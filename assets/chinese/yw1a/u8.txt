@@ -1,0 +1,26 @@
+# 第八单元 · 阅读（第 95–103 页）
+# 语文园地八的日积月累《风》已移到「诗词」。
+# 行格式与英语课文相同，只是「| 」后面是拼音（不是中文）：title / section / line / words / word，「 / 」分行；
+# 拼音也按「 / 」分行，每个汉字一个音节，由 scripts/voiceover/annotate_chinese_textbook_pinyin.py 生成，改了文字要重新运行。
+# 录音 NN.m4a 按 title、line、word 出现的顺序一一对应，00 是单元标题。
+title 阅读 | yuè dú
+section 阅读 8 | yuè dú
+line 比尾巴 | bǐ wěi ba
+line 谁的尾巴长？ / 谁的尾巴短？ / 谁的尾巴好像一把伞？ | shuí de wěi ba cháng / shuí de wěi ba duǎn / shuí de wěi ba hǎo xiàng yì bǎ sǎn
+line 猴子的尾巴长。 / 兔子的尾巴短。 / 松鼠的尾巴好像一把伞。 | hóu zi de wěi ba cháng / tù zi de wěi ba duǎn / sōng shǔ de wěi ba hǎo xiàng yì bǎ sǎn
+line 谁的尾巴弯？ / 谁的尾巴扁？ / 谁的尾巴最好看？ | shuí de wěi ba wān / shuí de wěi ba biǎn / shuí de wěi ba zuì hǎo kàn
+line 公鸡的尾巴弯。 / 鸭子的尾巴扁。 / 孔雀的尾巴最好看。 | gōng jī de wěi ba wān / yā zi de wěi ba biǎn / kǒng què de wěi ba zuì hǎo kàn
+section 阅读 9 | yuè dú
+line 乌鸦喝水 | wū yā hē shuǐ
+line 一只乌鸦口渴了，到处找水喝。 | yì zhī wū yā kǒu kě le dào chù zhǎo shuǐ hē
+line 乌鸦看见一个瓶子，瓶子里有水。 / 但是，瓶子里水不多，瓶口又小， / 乌鸦喝不着水。怎么办呢？ | wū yā kàn jiàn yí gè píng zi píng zi lǐ yǒu shuǐ / dàn shì píng zi lǐ shuǐ bù duō píng kǒu yòu xiǎo / wū yā hē bù zháo shuǐ zěn me bàn ne
+line 乌鸦看见旁边有许多小石子， / 想出办法来了。 | wū yā kàn jiàn páng biān yǒu xǔ duō xiǎo shí zǐ / xiǎng chū bàn fǎ lái le
+line 乌鸦把小石子一颗一颗地放进瓶子里。 / 瓶子里的水渐渐升高，乌鸦就喝着水了。 | wū yā bǎ xiǎo shí zǐ yì kē yì kē de fàng jìn píng zi lǐ / píng zi lǐ de shuǐ jiàn jiàn shēng gāo wū yā jiù hē zháo shuǐ le
+section 阅读 10 | yuè dú
+line 雨点儿 | yǔ diǎn r
+line 数不清的雨点儿， / 从云彩里落下来。 | shǔ bù qīng de yǔ diǎn r / cóng yún cai lǐ luò xià lái
+line 半空中，大雨点儿问小雨点儿： / “你要到哪里去？” | bàn kōng zhōng dà yǔ diǎn r wèn xiǎo yǔ diǎn r / nǐ yào dào nǎ lǐ qù
+line 小雨点儿回答： / “我要去有花有草的地方。你呢？” | xiǎo yǔ diǎn r huí dá / wǒ yào qù yǒu huā yǒu cǎo de dì fang nǐ ne
+line 大雨点儿说： / “我要去没有花没有草的地方。” | dà yǔ diǎn r shuō / wǒ yào qù méi yǒu huā méi yǒu cǎo de dì fang
+line 不久，有花有草的地方， / 花更红了，草更绿了。 | bù jiǔ yǒu huā yǒu cǎo de dì fang / huā gèng hóng le cǎo gèng lǜ le
+line 没有花没有草的地方， / 开出了红的花，长出了绿的草。 | méi yǒu huā méi yǒu cǎo de dì fang / kāi chū le hóng de huā zhǎng chū le lǜ de cǎo

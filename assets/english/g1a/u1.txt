@@ -1,0 +1,73 @@
+# 一年级上册 Unit 1 课文（沪教版《英语（口语交际）》）。
+# title 对应 u1/00.m4a；之后每个 line / word 按出现顺序对应 01.m4a、02.m4a…
+# 竖线左边英文、右边中文；" / " 表示在同一段里换行，英文和中文的行数必须一样。
+# 原版录音里的板块提示语（如 "A. Listen. Then point and say."）只显示，不单独播放。
+# time 给多行段落标每行在录音里的起止秒数（"起" 或 "起-止"），用于歌谣的逐行变色；不写则按字数平均分配。
+# 歌谣录音一般先唱两遍、再留一段伴奏给孩子跟唱，所以歌词按实际演唱遍数重复列出。
+
+title What is your family like? | 你的家庭是什么样的？
+
+section Ready? Go!  A  Listen. Then point and say. | 听一听，再指一指、说一说
+line 1. This is my grandma. | 1. 这是我的奶奶（外婆）。
+line 2. This is my dad. This is my grandpa. | 2. 这是我的爸爸。这是我的爷爷（外公）。
+line 3. This is my mum. | 3. 这是我的妈妈。
+line 4. I'm Ann. This is my brother Tim. | 4. 我是安。这是我的弟弟蒂姆。
+line I'm Tim. This is my sister Ann. | 我是蒂姆。这是我的姐姐安。
+
+section B  Listen and chant. | 听一听，念歌谣
+line You can see my family. / You can see my family. / Who is she? Who is she? / She's my mum. Can you see? / She is kind and she loves me. / You can see my family. / You can see my family. / Who is he? Who is he? / He's my dad. Can you see? / He is kind and he loves me. | 你能看到我的家人。/ 你能看到我的家人。/ 她是谁？她是谁？/ 她是我的妈妈。你看到了吗？/ 她很和蔼，她爱我。/ 你能看到我的家人。/ 你能看到我的家人。/ 他是谁？他是谁？/ 他是我的爸爸。你看到了吗？/ 他很和蔼，他爱我。
+time 4.9 9.6 13.0 18.3 23.0-28.0 31.5 36.45 40.9 45.45 50.3-54.5
+
+section C  Listen, point and repeat. | 听一听，指一指，跟着说
+line 1. I'm Joe. This is my dad. | 1. 我是乔。这是我的爸爸。
+line 2. This is my mum. | 2. 这是我的妈妈。
+line 3. This is my sister. | 3. 这是我的姐姐（妹妹）。
+line 4. This is my sister, too. | 4. 这也是我的姐姐（妹妹）。
+line 5. This is my grandma. | 5. 这是我的奶奶（外婆）。
+line 6. This is my grandpa. | 6. 这是我的爷爷（外公）。
+line 7. This is me. | 7. 这是我。
+
+section Story | 故事
+line Grandma's magic pot | 奶奶的魔法锅
+line This is my magic pot. Cook, pot! | 这是我的魔法锅。锅儿锅儿，煮吧！
+line Whoa! | 哇！
+line Stop! Stop! Stop, pot! | 停！停！锅儿锅儿，停下！
+line I like noodles. | 我喜欢面条。
+line Bye! / Bye! | 再见！/ 再见！
+line I'm hungry. Cook, pot! | 我饿了。锅儿锅儿，煮吧！
+line Stop, pot! Hey, stop, pot! | 锅儿，停下！嘿，锅儿，停下！
+line Let's help. Stop, pot! | 我们来帮忙。锅儿，停下！
+line Oh, no! / Oh! / Help! | 哦，不！/ 哦！/ 救命！
+line Stop! Stop! Stop, pot! | 停！停！锅儿锅儿，停下！
+line Thank you! | 谢谢！
+line How do the family members help each other? | 想一想：家人之间是怎样互相帮助的？
+
+section Communicate  Make and say. | 做一做，说一说
+line This is my mum. | 这是我的妈妈。
+line This is my dad. | 这是我的爸爸。
+line This is my brother. | 这是我的哥哥（弟弟）。
+line This is ... | 这是……（轮到你来说）
+line Think! Who is in your family? | 想一想：你家里都有谁？
+
+section Extend  Different families | 不同的家庭
+line I'm Keke. My family is small. | 我是可可。我家是个小家庭。
+line I'm Linlin. This is my family. It's big. | 我是琳琳。这是我的家人。我家是个大家庭。
+line I'm An'an. This is ... | 我是安安。这是……（轮到你来说）
+line Think! Which family is like your family? | 想一想：哪个家庭和你家很像？
+
+section Letters | 字母
+line A, A, ant. A, A, ant. / B, B, bear. B, B, bear. | A，A，ant 蚂蚁。/ B，B，bear 熊。
+line A for ant. B for bear. / Ant, ant, ant. / Bear, bear, bear. / A for ant. B for bear. / Ant, ant, ant. / Bear, bear, bear. | A 是蚂蚁 ant，B 是熊 bear。/ 蚂蚁，蚂蚁，蚂蚁。/ 熊，熊，熊。/ A 是蚂蚁 ant，B 是熊 bear。/ 蚂蚁，蚂蚁，蚂蚁。/ 熊，熊，熊。
+time 4.5-9.0 9.1-11.3 11.45-13.6 19.2-23.8 24.0-26.2 26.35-28.3
+line C, C, cow. C, C, cow. / D, D, dog. D, D, dog. | C，C，cow 奶牛。/ D，D，dog 狗。
+line C for cow. D for dog. / A cow and a dog. / A dog and a cow. / C for cow. D for dog. / A cow and a dog. / A dog and a cow. | C 是奶牛 cow，D 是狗 dog。/ 一头奶牛和一只狗。/ 一只狗和一头奶牛。/ C 是奶牛 cow，D 是狗 dog。/ 一头奶牛和一只狗。/ 一只狗和一头奶牛。
+time 4.5-8.4 9.1-10.8 11.5-13.6 19.2-23.1 23.8-25.5 26.2-28.3
+line A, A, ant. B, B, bear. / C, C, cow. D, D, dog. | 蚂蚁 ant，熊 bear。/ 奶牛 cow，狗 dog。
+
+words Words | 单词
+word grandma | 奶奶；外婆
+word dad | 爸爸
+word grandpa | 爷爷；外公
+word mum | 妈妈
+word brother | 哥哥；弟弟
+word sister | 姐姐；妹妹

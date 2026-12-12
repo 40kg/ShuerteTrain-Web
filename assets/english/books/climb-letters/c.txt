@@ -1,0 +1,33 @@
+# Cool Cat：由 scripts/english/build_picture_book.py 从 c.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title Cool Cat | 酷猫卡里
+words 0.12-0.49 0.61-0.79
+
+page p01
+line Cary is a cool cat. | 卡里是一只酷猫。
+words 0.13-0.69 1.18-1.43 1.56-1.64 1.66-2.03 2.17-2.36
+
+page p02
+line Cary can cut carrots like this. | 卡里能像这样切胡萝卜。
+words 0.12-0.63 1.07-1.25 1.36-1.68 1.85-2.22 2.75-2.91 3.07-3.30
+
+page p03
+line Cary can climb a coconut tree like this. | 卡里能像这样爬椰子树。
+words 0.12-0.59 1.00-1.20 1.29-1.74 1.89-2.06 2.16-2.36 2.50-2.81 3.24-3.38 3.51-3.72
+
+page p04
+line Cary can clean a crocodile like this. | 卡里能像这样给鳄鱼洗澡。
+words 0.12-0.65 0.98-1.15 1.23-1.70 1.83-1.84 1.89-2.65 2.91-3.09 3.25-3.49
+
+page p05
+line Cary can catch flies like this. | 卡里能像这样捉苍蝇。
+words 0.13-0.57 0.73-0.88 0.95-1.26 1.32-1.81 2.69-2.84 2.93-3.14
+line Can Cary color like this? | 卡里能像这样涂颜色吗？
+words 0.13-0.34 0.34-0.76 0.85-1.07 1.07-1.45 1.58-1.80
+
+page p06
+line Yes! Cary is a cool cat. | 能！卡里是一只酷猫。
+words 0.12-0.57 1.33-1.84 2.03-2.29 2.41-2.49 2.51-3.00 3.11-3.46

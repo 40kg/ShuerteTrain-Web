@@ -1,0 +1,80 @@
+# 一年级下册 Unit 3 课文（上海教育出版社《英语》一年级下册），格式说明见 ../g1a/u1.txt。
+# 标题录音是原版录音里单独读的单元标题。录音里的页码和板块提示语只显示、不播放。
+# 文字以课本为准：对照课本内页文字（课课贴）和配套课件逐句核对；课本资料里查不到的句子按原版录音整理。
+
+title How do we play? | 我们怎么玩？
+
+section Ready? Go!  A  Listen. Then point and say. | 听一听，再指一指、说一说
+line 1. The boy can ride a bike. | 1. 这个男孩会骑自行车。
+line 2. The girl can ride a scooter. | 2. 这个女孩会骑滑板车。
+line 3. The girl can rollerblade. | 3. 这个女孩会滑旱冰。
+line 4. They can play football. | 4. 他们会踢足球。
+line 5. The boy can skateboard. | 5. 这个男孩会玩滑板。
+
+section B  Listen and chant. | 听一听，念歌谣
+line I can ride a bike. / You can ride a scooter. / It's so fun. / I can skateboard. / You can play yo-yo. / It's so fun. / I can play football. / You can rollerblade. / It's so fun. | 我会骑自行车。/ 你会骑滑板车。/ 真好玩！/ 我会玩滑板。/ 你会玩溜溜球。/ 真好玩！/ 我会踢足球。/ 你会滑旱冰。/ 真好玩！
+time 1.49-4.59 6.19-9.49 11.09-13.04 15.89-18.19 19.44-22.69 23.14-25.09 26.79-29.59 30.34-33.54 34.04-35.94
+
+section C  Listen, point and repeat. | 听一听，指一指，跟着说
+line 1. This boy can ride a bike. | 1. 这个男孩会骑自行车。
+line 2. This boy can run. | 2. 这个男孩会跑步。
+line 3. This girl can ride a scooter. | 3. 这个女孩会骑滑板车。
+line 4. This girl can't rollerblade. | 4. 这个女孩不会滑旱冰。
+
+section Story  A  Look and tick.  B  Listen and check. | 故事：看一看、勾一勾，再听一听、核对
+line What do Grace and Tim do in the story? | 故事里，格蕾丝和蒂姆做了什么？
+line Leon in the park | 利昂在公园里
+line It's a park! / Where's Leon? / I don't know, Grace. | 这是一个公园！/ 利昂在哪儿？/ 我不知道，格蕾丝。
+time 0.12-1.32 2.32-3.67 4.37-6.28
+line Hey! It's Leon. / Can you ride a bike, Tim? | 嘿，是利昂！/ 你会骑自行车吗，蒂姆？
+time 0.27-1.67 2.27-4.58
+line No, I can't. | 不，我不会。
+line But I can run. Come on! | 不过我会跑步！快来！
+line OK! | 好的！
+line I'm tired. / Me too! / Look! We can rollerblade! | 我累了！/ 我也是！/ 看！我们可以滑旱冰！
+time 0.17-1.32 1.92-3.07 3.82-6.52
+line Hello! Is that Leon? / Leon? / No, it isn't. | 你好！那是利昂吗？/ 利昂？/ 不，不是。
+time 0.23-2.78 3.43-4.03 4.68-6.53
+line This is my teddy. | 这是我的泰迪熊！
+line Look! Blue Clue. Play football. | 看！蓝色线索：踢足球！
+line I can play football. / Me too! | 我会踢足球。/ 我也会。
+time 0.17-3.37 3.92-4.87
+line Goal! | 射门！
+line Look! There's Leon! | 看！利昂在那儿！
+line What do you do with your friends? | 想一想：你和朋友们一起做什么？
+
+section D  Listen, match and say. | 听一听，连一连，说一说
+line The boy can ride a bike. | 这个男孩会骑自行车。
+line Grace can play football, run and rollerblade. | 格蕾丝会踢足球、跑步和滑旱冰。
+line Tim can play football, run and rollerblade. | 蒂姆会踢足球、跑步和滑旱冰。
+
+section Communicate  Do a survey. | 做个调查
+line Can you ride a bike? / Yes, I can. / Can you ...? / Yes, I can. / No, I can't. | 你会骑自行车吗？/ 是的，我会。/ 你会……吗？/ 是的，我会。/ 不，我不会。
+time 0.17-1.67 2.52-4.47 5.22-6.82 7.52-9.12 9.92-11.72
+line Think! What do you do with your classmates? | 想一想：你和同学们一起做什么？
+
+section Extend | 拓展
+line Our weekends | 我们的周末
+line 1. I go to the park with my family. | 1. 我和家人去公园。
+line 2. I play in the playground with my sister. | 2. 我和姐姐（妹妹）在游乐场玩。
+line 3. I fly a kite with my father. | 3. 我和爸爸放风筝。
+line 4. I row a boat with my parents. | 4. 我和爸爸妈妈划船。
+line 5. I have a picnic with my family in the park. | 5. 我和家人在公园里野餐。
+line Think! How do you have fun with your family? | 想一想：你和家人一起怎么玩？
+
+section Sounds | 字母和发音
+line Ii  [ɪ] / An insect in a box! In a big big box. / An insect in a box! In a big big box. | 字母 Ii，发音 [ɪ] / 一只昆虫在盒子里！在一个大大的盒子里。/ 一只昆虫在盒子里！在一个大大的盒子里。
+time 0.25-1.50 6.20-11.15 15.85-22.00
+line Jj  [dʒ] / Jenny likes juice. Jenny likes jelly. / Jenny likes juice and jelly. / Jenny likes juice. Jenny likes jelly. / Jenny likes juice and jelly. | 字母 Jj，发音 [dʒ] / 珍妮喜欢果汁。珍妮喜欢果冻。/ 珍妮喜欢果汁和果冻。/ 珍妮喜欢果汁。珍妮喜欢果冻。/ 珍妮喜欢果汁和果冻。
+time 0.26-1.66 7.06-11.51 11.91-15.11 19.16-23.56 24.01-27.16
+line Kk  [k] / A kite! A kite! Kitty flies a kite. / The kite is in the sky. / A kite! A kite! Kitty flies a kite. / The kite is in the sky. | 字母 Kk，发音 [k] / 一只风筝！一只风筝！凯蒂放风筝。/ 风筝在空中。/ 一只风筝！一只风筝！凯蒂放风筝。/ 风筝在空中。
+time 0.28-0.88 9.03-14.28 14.33-17.58 21.08-25.48 25.88-29.08
+line Ll  [l] / Little lion! Little lion! I like you. I like you. / Little lion! Little lion! I like you. I like you. | 字母 Ll，发音 [l] / 小狮子！小狮子！我喜欢你。我喜欢你。/ 小狮子！小狮子！我喜欢你。我喜欢你。
+time 0.28-1.38 6.98-13.73 19.03-25.78
+
+words Words | 单词
+word ride a bike | 骑自行车
+word ride a scooter | 骑滑板车
+word rollerblade | 滑旱冰
+word play football | 踢足球
+word skateboard | 玩滑板

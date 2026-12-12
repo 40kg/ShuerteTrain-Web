@@ -1,0 +1,18 @@
+# 我上学了（统编版一年级上册 第 2–7 页）
+# 行格式与英语课文相同，只是「| 」后面是拼音（不是中文）：title / section / line / words / word，「 / 」分行；
+# 拼音也按「 / 」分行，每个汉字一个音节，由 scripts/voiceover/annotate_chinese_textbook_pinyin.py 生成，改了文字要重新运行。
+# 录音 NN.m4a 按 title、line、word 出现的顺序一一对应，00 是单元标题。
+title 我上学了 | wǒ shàng xué le
+section 我是中国人 | wǒ shì zhōng guó rén
+line 我是中国人。 / 我们都是中国人。 / 中华民族是一家。 | wǒ shì zhōng guó rén / wǒ men dōu shì zhōng guó rén / zhōng huá mín zú shì yì jiā
+section 我爱我们的祖国 | wǒ ài wǒ men de zǔ guó
+line 我爱五星红旗。 / 我爱北京天安门。 | wǒ ài wǔ xīng hóng qí / wǒ ài běi jīng tiān ān mén
+line 我爱长江，我爱黄河。 / 我爱中华人民共和国。 | wǒ ài cháng jiāng wǒ ài huáng hé / wǒ ài zhōng huá rén mín gòng hé guó
+section 我是小学生 | wǒ shì xiǎo xué shēng
+line 上学歌 | shàng xué gē
+line 太阳当空照， / 花儿对我笑。 | tài yáng dāng kōng zhào / huā ér duì wǒ xiào
+line 小鸟说：“早，早，早， / 你为什么背上小书包？” | xiǎo niǎo shuō zǎo zǎo zǎo / nǐ wèi shén me bēi shàng xiǎo shū bāo
+line 我去上学校， / 天天不迟到。 | wǒ qù shàng xué xiào / tiān tiān bù chí dào
+line 爱学习，爱劳动， / 长大要为人民立功劳。 | ài xué xí ài láo dòng / zhǎng dà yào wèi rén mín lì gōng láo
+section 我爱学语文 | wǒ ài xué yǔ wén
+line 读书　写字 / 讲故事　听故事 | dú shū xiě zì / jiǎng gù shì tīng gù shì

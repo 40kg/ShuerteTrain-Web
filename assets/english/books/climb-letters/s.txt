@@ -1,0 +1,51 @@
+# Sam Wants to Be Strong：由 scripts/english/build_picture_book.py 从 s.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title Sam Wants to Be Strong | 小蛇山姆
+words 0.12-0.66 0.74-1.04 1.04-1.38 1.51-1.79 1.84-2.65
+
+page p01
+line Sam is a slim snake. | 山姆是一条瘦瘦的小蛇。
+words 0.12-0.59 0.88-1.14 1.27-1.40 1.40-2.11 2.15-2.53
+line He wants to be strong. | 他想变得强壮。
+words 0.13-0.32 0.32-0.54 0.61-0.85 1.04-1.42 1.58-2.06
+
+page p02
+line In spring, Sam runs in the sun. | 春天，山姆在阳光下跑步。
+words 0.13-0.45 0.57-0.87 1.49-2.01 2.01-2.44 2.44-2.83 2.83-2.99 2.99-3.37
+
+page p03
+line In summer, Sam swims in the sea. | 夏天，山姆在大海里游泳。
+words 0.12-0.46 0.46-0.87 1.57-2.07 2.07-2.62 2.80-3.14 3.14-3.28 3.28-3.63
+
+page p04
+line In autumn, Sam sweeps the leaves. | 秋天，山姆扫落叶。
+words 0.12-0.27 0.35-0.95 1.73-2.35 2.45-2.62 2.76-2.84 2.94-3.45
+
+page p05
+line Sam eats a sandwich, a sausage and some salad. | 山姆吃了一个三明治、一根香肠和一些沙拉。
+words 0.12-0.53 0.79-1.09 1.29-1.39 1.39-2.35 3.44-3.66 3.66-4.27 4.95-5.36 5.36-5.90 5.91-6.32
+
+page p06
+line Winter comes... | 冬天来了……
+words 0.13-0.64 0.76-1.26
+line Sam is sleepy. | 山姆困了。
+words 0.12-0.61 0.66-1.12 1.15-1.97
+line "I want to be strong..." | “我想变强壮……”
+words 0.12-0.68 0.75-0.92 1.04-1.24 1.24-1.48 1.53-2.23
+
+page p07
+line Spring comes again... | 春天又来了……
+words 0.12-0.72 0.72-1.20 1.25-1.61
+
+page p08
+line "He is so strong!" | “他好强壮啊！”
+words 0.12-0.40 0.40-0.85 0.85-1.08 1.08-1.98
+line "How strong he is!" | “他真强壮呀！”
+words 0.12-0.35 0.35-0.99 0.99-1.44 1.46-1.98
+
+page p09
+line Sam is strong! | 山姆变强壮了！
+words 0.11-0.59 0.68-0.84 0.84-1.81

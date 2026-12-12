@@ -1,0 +1,172 @@
+# 诗词学习题库，也是语音计划的唯一数据源（scripts/voiceover/create_recitation_plans.py）。
+# 每个汉字对应一个带声调拼音，以空格分隔；标点、括号、方括号和空格不注音。
+# “一”“不”按小学教材标变调；朗读按这里的拼音逐字标音。核对说明见 docs/诗词学习题库.md。
+# 格式：poem <id>，随后 title / author / line 各行写“文本 | 拼音”，以 end 结束。
+
+poem liang_zhou_ci_wang_han
+title 凉州词（其一） | liáng zhōu cí qí yī
+author [唐] 王翰 | táng wáng hàn
+line 葡萄美酒夜光杯， | pú táo měi jiǔ yè guāng bēi
+line 欲饮琵琶马上催。 | yù yǐn pí pá mǎ shàng cuī
+line 醉卧沙场君莫笑， | zuì wò shā chǎng jūn mò xiào
+line 古来征战几人回。 | gǔ lái zhēng zhàn jǐ rén huí
+end
+
+poem hui_xiang_ou_shu
+title 回乡偶书（其一） | huí xiāng ǒu shū qí yī
+author [唐] 贺知章 | táng hè zhī zhāng
+line 少小离家老大回， | shào xiǎo lí jiā lǎo dà huí
+line 乡音无改鬓毛衰。 | xiāng yīn wú gǎi bìn máo shuāi
+line 儿童相见不相识， | ér tóng xiāng jiàn bù xiāng shí
+line 笑问客从何处来。 | xiào wèn kè cóng hé chù lái
+end
+
+poem chun_xiao
+title 春晓 | chūn xiǎo
+author [唐] 孟浩然 | táng mèng hào rán
+line 春眠不觉晓， | chūn mián bù jué xiǎo
+line 处处闻啼鸟。 | chù chù wén tí niǎo
+line 夜来风雨声， | yè lái fēng yǔ shēng
+line 花落知多少。 | huā luò zhī duō shǎo
+end
+
+poem chi_le_ge
+title 敕勒歌 | chì lè gē
+author 北朝民歌 | běi cháo mín gē
+line 敕勒川，阴山下， | chì lè chuān yīn shān xià
+line 天似穹庐， | tiān sì qióng lú
+line 笼盖四野。 | lǒng gài sì yě
+line 天苍苍，野茫茫， | tiān cāng cāng yě máng máng
+line 风吹草低见牛羊。 | fēng chuī cǎo dī xiàn niú yáng
+end
+
+poem chu_sai
+title 出塞 | chū sài
+author [唐] 王昌龄 | táng wáng chāng líng
+line 秦时明月汉时关， | qín shí míng yuè hàn shí guān
+line 万里长征人未还。 | wàn lǐ cháng zhēng rén wèi huán
+line 但使龙城飞将在， | dàn shǐ lóng chéng fēi jiàng zài
+line 不教胡马度阴山。 | bú jiào hú mǎ dù yīn shān
+end
+
+poem deng_guan_que_lou
+title 登鹳雀楼 | dēng guàn què lóu
+author [唐] 王之涣 | táng wáng zhī huàn
+line 白日依山尽， | bái rì yī shān jìn
+line 黄河入海流。 | huáng hé rù hǎi liú
+line 欲穷千里目， | yù qióng qiān lǐ mù
+line 更上一层楼。 | gèng shàng yì céng lóu
+end
+
+poem yong_liu
+title 咏柳 | yǒng liǔ
+author [唐] 贺知章 | táng hè zhī zhāng
+line 碧玉妆成一树高， | bì yù zhuāng chéng yí shù gāo
+line 万条垂下绿丝绦。 | wàn tiáo chuí xià lǜ sī tāo
+line 不知细叶谁裁出， | bù zhī xì yè shuí cái chū
+line 二月春风似剪刀。 | èr yuè chūn fēng sì jiǎn dāo
+end
+
+poem fu_rong_lou_song_xin_jian
+title 芙蓉楼送辛渐 | fú róng lóu sòng xīn jiàn
+author [唐] 王昌龄 | táng wáng chāng líng
+line 寒雨连江夜入吴， | hán yǔ lián jiāng yè rù wú
+line 平明送客楚山孤。 | píng míng sòng kè chǔ shān gū
+line 洛阳亲友如相问， | luò yáng qīn yǒu rú xiāng wèn
+line 一片冰心在玉壶。 | yí piàn bīng xīn zài yù hú
+end
+
+poem liang_zhou_ci_wang_zhi_huan
+title 凉州词（其一） | liáng zhōu cí qí yī
+author [唐] 王之涣 | táng wáng zhī huàn
+line 黄河远上白云间， | huáng hé yuǎn shàng bái yún jiān
+line 一片孤城万仞山。 | yí piàn gū chéng wàn rèn shān
+line 羌笛何须怨杨柳， | qiāng dí hé xū yuàn yáng liǔ
+line 春风不度玉门关。 | chūn fēng bú dù yù mén guān
+end
+
+poem feng
+title 风 | fēng
+author [唐] 李峤 | táng lǐ qiáo
+line 解落三秋叶， | jiě luò sān qiū yè
+line 能开二月花。 | néng kāi èr yuè huā
+line 过江千尺浪， | guò jiāng qiān chǐ làng
+line 入竹万竿斜。 | rù zhú wàn gān xié
+end
+
+# ---- 以下 5 首来自统编版一年级上册语文课本（2024），按课本顺序；《风》已在上面。----
+poem yong_e
+title 咏鹅 | yǒng é
+author [唐] 骆宾王 | táng luò bīn wáng
+line 鹅，鹅，鹅， | é é é
+line 曲项向天歌。 | qū xiàng xiàng tiān gē
+line 白毛浮绿水， | bái máo fú lǜ shuǐ
+line 红掌拨清波。 | hóng zhǎng bō qīng bō
+end
+
+poem hua
+title 画 | huà
+author [唐] 王维 | táng wáng wéi
+line 远看山有色， | yuǎn kàn shān yǒu sè
+line 近听水无声。 | jìn tīng shuǐ wú shēng
+line 春去花还在， | chūn qù huā hái zài
+line 人来鸟不惊。 | rén lái niǎo bù jīng
+end
+
+poem min_nong
+title 悯农（其二） | mǐn nóng qí èr
+author [唐] 李绅 | táng lǐ shēn
+line 锄禾日当午， | chú hé rì dāng wǔ
+line 汗滴禾下土。 | hàn dī hé xià tǔ
+line 谁知盘中餐， | shuí zhī pán zhōng cān
+line 粒粒皆辛苦。 | lì lì jiē xīn kǔ
+end
+
+poem jiang_nan
+title 江南 | jiāng nán
+author 汉乐府 | hàn yuè fǔ
+line 江南可采莲， | jiāng nán kě cǎi lián
+line 莲叶何田田。 | lián yè hé tián tián
+line 鱼戏莲叶间。 | yú xì lián yè jiān
+line 鱼戏莲叶东， | yú xì lián yè dōng
+line 鱼戏莲叶西， | yú xì lián yè xī
+line 鱼戏莲叶南， | yú xì lián yè nán
+line 鱼戏莲叶北。 | yú xì lián yè běi
+end
+
+poem gu_lang_yue_xing
+title 古朗月行（节选） | gǔ lǎng yuè xíng jié xuǎn
+author [唐] 李白 | táng lǐ bái
+line 小时不识月， | xiǎo shí bù shí yuè
+line 呼作白玉盘。 | hū zuò bái yù pán
+line 又疑瑶台镜， | yòu yí yáo tái jìng
+line 飞在青云端。 | fēi zài qīng yún duān
+end
+
+
+poem lu_zhai
+title 鹿柴 | lù zhài
+author [唐] 王维 | táng wáng wéi
+line 空山不见人， | kōng shān bú jiàn rén
+line 但闻人语响。 | dàn wén rén yǔ xiǎng
+line 返景入深林， | fǎn yǐng rù shēn lín
+line 复照青苔上。 | fù zhào qīng tái shàng
+end
+
+poem song_yuan_er_shi_an_xi
+title 送元二使安西 | sòng yuán èr shǐ ān xī
+author [唐] 王维 | táng wáng wéi
+line 渭城朝雨浥轻尘， | wèi chéng zhāo yǔ yì qīng chén
+line 客舍青青柳色新。 | kè shè qīng qīng liǔ sè xīn
+line 劝君更尽一杯酒， | quàn jūn gèng jìn yì bēi jiǔ
+line 西出阳关无故人。 | xī chū yáng guān wú gù rén
+end
+
+poem jiu_yue_jiu_ri
+title 九月九日忆山东兄弟 | jiǔ yuè jiǔ rì yì shān dōng xiōng dì
+author [唐] 王维 | táng wáng wéi
+line 独在异乡为异客， | dú zài yì xiāng wéi yì kè
+line 每逢佳节倍思亲。 | měi féng jiā jié bèi sī qīn
+line 遥知兄弟登高处， | yáo zhī xiōng dì dēng gāo chù
+line 遍插茱萸少一人。 | biàn chā zhū yú shǎo yì rén
+end

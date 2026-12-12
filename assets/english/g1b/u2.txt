@@ -1,0 +1,87 @@
+# 一年级下册 Unit 2 课文（上海教育出版社《英语》一年级下册），格式说明见 ../g1a/u1.txt。
+# 标题录音是原版录音里单独读的单元标题。录音里的页码和板块提示语只显示、不播放。
+# 文字以课本为准：对照课本内页文字（课课贴）和配套课件逐句核对；课本资料里查不到的句子按原版录音整理。
+
+title What do we do in the classroom? | 我们在教室里做什么？
+
+section Ready? Go!  A  Listen. Then point and say. | 听一听，再指一指、说一说
+line 1. This is a window. | 1. 这是一扇窗户。
+line 2. This is a blackboard. | 2. 这是一块黑板。
+line 3. This is a door. | 3. 这是一扇门。
+line 4. This is my desk, and this is my chair. | 4. 这是我的书桌，这是我的椅子。
+line 5. This is my schoolbag. | 5. 这是我的书包。
+
+section B  Listen and chant. | 听一听，念歌谣
+line This is our classroom. / Please have a look! / This is a window. This is a door. / And that's a blackboard. / This is my chair. This is my desk. / And this is my schoolbag. / This is our classroom. / And please come in! | 这是我们的教室。/ 请看一看！/ 这是窗户。这是门。/ 那是黑板。/ 这是我的椅子。这是我的书桌。/ 这是我的书包。/ 这是我们的教室。/ 请进来吧！
+time 1.59-3.72 3.82-6.59 7.59-11.64 12.09-14.49 16.04-19.84 20.29-24.24 25.69-28.02 28.12-32.04
+
+section C  Colour, point and say. | 涂一涂，指一指，说一说
+line 1. This is a window. | 1. 这是一扇窗户。
+line 2. This is a desk. | 2. 这是一张书桌。
+line 3. This is a chair. | 3. 这是一把椅子。
+line 4. This is a schoolbag. | 4. 这是一个书包。
+line 5. This is a door. | 5. 这是一扇门。
+line 6. This is a blackboard. | 6. 这是一块黑板。
+
+section Story  A  Look and tick.  B  Listen and check. | 故事：看一看、勾一勾，再听一听、核对
+line What do Emily and Ted see in the classroom? | 埃米莉和特德在教室里看到了什么？
+line Leon in the classroom | 利昂在教室里
+line Where's Leon, Ted? / Let's find him, Emily. / Close the door, please. | 利昂在哪儿，特德？/ 我们去找找他吧，埃米莉。/ 请关上门。
+time 0.17-2.27 3.42-5.47 5.97-7.77
+line Look at this schoolbag. Is Leon in it? | 看这个书包！利昂在里面吗？
+line No. Put the schoolbag in the desk. / OK. | 不在。把书包放进书桌里吧。/ 好的。
+time 0.12-3.72 4.73-5.55
+line Hey, Ted. It's Leon. / Yes, but it's a picture. | 嘿，特德，是利昂！/ 是的，不过这是一幅画。
+time 0.12-2.42 2.77-5.07
+line Clean the blackboard, please. / OK. | 请擦一擦黑板。/ 好的。
+time 0.22-2.27 2.77-3.58
+line Oh, no! It's my picture. | 哦，不！那是我的画。
+line Oh, sorry! But don't draw on the blackboard, please. | 哦，对不起！不过请不要在黑板上画画。
+line Look! Blue Clue. Find a tree. | 看！蓝色线索：找一棵树！
+line A tree? / Here! Look! A tree! / I have an idea. | 一棵树？/ 这儿！看！一棵树！/ 我有个主意！
+time 0.12-0.87 1.37-4.77 5.47-7.09
+line Give me an eraser, please. / Here you are. / Thanks. | 请给我一块黑板擦。/ 给你。/ 谢谢。
+time 0.12-2.52 3.17-4.37 5.22-5.87
+line It's Leon! | 是利昂！
+line What should or shouldn't we do in the classroom? | 想一想：在教室里，我们应该做什么、不应该做什么？
+
+section Communicate  Stick and play a game. | 贴一贴，玩游戏
+line 1. Close the door. | 1. 关上门。
+line 2. Go back one space. | 2. 后退一格。
+line 3. Look at the blackboard. | 3. 看黑板。
+line 4. Open the bin. | 4. 打开垃圾桶。
+line 5. Clean the desk. | 5. 擦一擦书桌。
+line 6. Go back two spaces. | 6. 后退两格。
+line 7. Close the book. | 7. 合上书。
+line 8. Go back three spaces. | 8. 后退三格。
+line 9. Close the window. | 9. 关上窗户。
+line 10. Open the book. | 10. 打开书。
+line 11. Clean the window. | 11. 擦一擦窗户。
+line Think! What do you do when you are on duty at school? | 想一想：在学校值日时，你会做些什么？
+
+section Extend | 拓展
+line School is over. | 放学了。
+line 1. We pack our schoolbags. | 1. 我们收拾好书包。
+line 2. We clean the classroom. | 2. 我们打扫教室。
+line 3. We close the window. | 3. 我们关上窗户。
+line 4. We turn off the lights. | 4. 我们关掉电灯。
+line 5. We close the door. | 5. 我们关上门。
+line Think! What do you do before leaving school? | 想一想：离开学校前，你会做些什么？
+
+section Sounds | 字母和发音
+line Ee  [e] / Look, Ben! A red hen. Look, Ben! A white egg. / Look, Ben! A red hen. Look, Ben! A white egg. | 字母 Ee，发音 [e] / 看，本！一只红母鸡。看，本！一只白鸡蛋。/ 看，本！一只红母鸡。看，本！一只白鸡蛋。
+time 0.24-1.84 7.24-11.74 16.84-22.44
+line Ff  [f] / One, two, three, four! My father has four fish. / One, two, three, four! My father has four fish. | 字母 Ff，发音 [f] / 一、二、三、四！我爸爸有四条鱼。/ 一、二、三、四！我爸爸有四条鱼。
+time 0.24-1.69 7.09-11.44 16.79-22.29
+line Gg  [g] / Little girl! Little girl! Here's a gift for you. / Little girl! Little girl! Here's a gift for you. | 字母 Gg，发音 [g] / 小女孩！小女孩！给你一个礼物。/ 小女孩！小女孩！给你一个礼物。
+time 0.28-1.63 6.83-10.73 16.43-22.03
+line Hh  [h] / A hen in a hat! A hen in a big big hat! / A hen in a hat! A hen in a big big hat! | 字母 Hh，发音 [h] / 一只母鸡在帽子里！一只母鸡在一顶大大的帽子里！/ 一只母鸡在帽子里！一只母鸡在一顶大大的帽子里！
+time 0.24-0.84 6.14-12.29 15.79-24.34
+
+words Words | 单词
+word window | 窗户
+word blackboard | 黑板
+word door | 门
+word desk | 书桌
+word chair | 椅子
+word schoolbag | 书包

@@ -1,0 +1,63 @@
+# 一年级上册 Unit 5 课文（沪教版《英语（口语交际）》），格式说明见 u1.txt。
+# 本单元录音没有单元标题和单词表：标题录音是合成的，单词录音取自 A 部分的单词跟读。
+# 文字由原版录音识别后人工整理，人名等拼写请以课本为准。
+
+title What is your favourite animal? | 你最喜欢什么动物？
+
+section A  Listen. Then point and say. | 听一听，再指一指、说一说
+line 1. I see a dog. | 1. 我看到一只狗。
+line 2. I see a cat. | 2. 我看到一只猫。
+line 3. I see a fish. | 3. 我看到一条鱼。
+line 4. I see a bird. | 4. 我看到一只鸟。
+line 5. I see a hamster. | 5. 我看到一只仓鼠。
+line 6. I see a tortoise. | 6. 我看到一只乌龟。
+
+section B  Listen and chant. | 听一听，念歌谣
+line It's a dog. Woof! / It's a cat. Meow! / It's a fish. Splash! / It's a bird. Tweet! / What is it? A hamster. / It's a hamster. It's a lovely hamster. / What is it? A tortoise. / It's a tortoise. It's a lovely tortoise. | 是一只狗。汪！/ 是一只猫。喵！/ 是一条鱼。哗啦！/ 是一只鸟。啾啾！/ 它是什么？一只仓鼠。/ 是一只仓鼠，一只可爱的仓鼠。/ 它是什么？一只乌龟。/ 是一只乌龟，一只可爱的乌龟。
+time 4.60-7.50 8.10-11.30 11.60-14.70 15.10-18.10 20.10-23.35 24.00-29.40 29.90-32.75 33.00-38.75
+
+section C  Guess and say. | 猜一猜，说一说
+line 1. It's a bird. | 1. 是一只鸟。
+line 2. It's a dog. | 2. 是一只狗。
+line 3. It's a hamster. | 3. 是一只仓鼠。
+line 4. It's a cat. | 4. 是一只猫。
+line 5. It's a fish. | 5. 是一条鱼。
+line 6. It's a tortoise. | 6. 是一只乌龟。
+
+section Story | 故事
+line In the garden | 在花园里
+line 1. Tweet! Tweet! What's that, Grandpa? | 1. 啾啾！啾啾！爷爷，那是什么？
+line 2. Oh, it's a baby bird! | 2. 哦，是一只小鸟宝宝！
+line 3. Grandpa, let's help the bird! | 3. 爷爷，我们帮帮这只小鸟吧！
+line 4. Oh no, Coco! | 4. 哦，不，可可！
+line 5. Look! A nest! | 5. 看！一个鸟窝！
+line 6. Let's put the bird in the nest. | 6. 我们把小鸟放回鸟窝吧。
+line Be careful, Grandpa! | 爷爷，小心！
+line The baby bird is happy now! | 小鸟宝宝现在很开心！
+
+section Extend | 拓展
+line A big fish! | 一条大鱼！
+line 1. Let's go fishing. / OK, Mum. | 1. 我们去钓鱼吧。/ 好的，妈妈。
+line 2. What's this, Mum? Shh! | 2. 妈妈，这是什么？嘘！
+line 3. What's this, Mum? | 3. 妈妈，这是什么？
+line 4. Where's Little Cat? | 4. 小猫去哪儿了？
+line 5. I'm sorry, Mum. | 5. 对不起，妈妈。
+line 6. Look! Mum! A big fish! / Well done! | 6. 看！妈妈！一条大鱼！/ 干得好！
+
+section Letters | 字母
+line Q, Q, queen bee. Q, Q, queen bee. / R, R, rabbit. R, R, rabbit. | Q，Q，queen bee 蜂王。/ R，R，rabbit 兔子。
+time 0.12 7.92
+line Q for queen bee. R for rabbit. / The queen bee flies around. The rabbit runs around. / Q for queen bee. R for rabbit. / The queen bee flies around. The rabbit runs around. | Q 是蜂王 queen bee，R 是兔子 rabbit。/ 蜂王飞来飞去，兔子跑来跑去。/ Q 是蜂王 queen bee，R 是兔子 rabbit。/ 蜂王飞来飞去，兔子跑来跑去。
+time 4.97-8.97 9.47-13.57 19.32-23.12 23.77-29.32
+line S, S, snake. S, S, snake. / T, T, tiger. T, T, tiger. | S，S，snake 蛇。/ T，T，tiger 老虎。
+time 0.12 7.59
+line S for snake. T for tiger. / Who is the king? The snake or the tiger? / S for snake. T for tiger. / Who is the king? The snake or the tiger? | S 是蛇 snake，T 是老虎 tiger。/ 谁是大王？蛇还是老虎？/ S 是蛇 snake，T 是老虎 tiger。/ 谁是大王？蛇还是老虎？
+time 4.97-9.02 9.72-13.82 19.32-23.37 24.07-29.27
+
+words Words | 单词
+word dog | 狗
+word cat | 猫
+word fish | 鱼
+word bird | 鸟
+word hamster | 仓鼠
+word tortoise | 乌龟

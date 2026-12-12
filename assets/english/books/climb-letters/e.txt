@@ -1,0 +1,43 @@
+# Red Ben：由 scripts/english/build_picture_book.py 从 e.spec 生成，请勿手改。
+# title/line 依次对应 NN.m4a；words 是每个词在本段音频里的起止秒数（用于逐词变色和点词发音）。
+# cover/page 后面是插图文件名（<字母>/<名字>.jpg，可以暂时没有）；title 在封面页。
+
+cover cover
+title Red Ben | 小本的红色世界
+words 0.13-0.39 0.80-1.19
+
+page p01
+line Ben likes red. | 小本喜欢红色。
+words 0.12-0.50 0.93-1.23 1.28-1.87
+
+page p02
+line Ben paints the eggs red. | 小本把鸡蛋涂成红色。
+words 0.12-0.47 0.98-1.32 1.39-1.49 1.61-2.00 2.12-2.48
+
+page p03
+line Ben paints the eggplants red. | 小本把茄子涂成红色。
+words 0.12-0.48 0.96-1.29 1.36-1.44 1.57-2.23 2.29-2.59
+
+page p04
+line Ben paints the lemons red. | 小本把柠檬涂成红色。
+words 0.12-0.45 1.17-1.50 1.58-1.93 1.93-2.33 2.38-2.64
+
+page p05
+line Ben paints the hen red. | 小本把母鸡涂成红色。
+words 0.12-0.47 1.07-1.40 1.46-1.63 1.63-2.09 2.14-2.43
+
+page p06
+line Ben paints the elephant red. | 小本把大象涂成红色。
+words 0.12-0.52 1.11-1.49 1.50-1.65 1.79-2.32 2.42-2.75
+line "Oh, no!" | “哦，不！”
+words 0.13-0.49 0.49-1.15
+
+page p07
+line The elephant doesn't like red! | 大象不喜欢红色！
+words 0.13-0.22 0.40-0.91 1.18-1.45 1.45-1.86 2.09-2.44
+line They don't like red! | 它们都不喜欢红色！
+words 0.12-0.33 0.39-0.71 0.90-1.20 1.49-1.82
+
+page p08
+line "We like red!" | “我们喜欢红色！”
+words 0.12-0.57 0.57-1.12 1.12-1.83

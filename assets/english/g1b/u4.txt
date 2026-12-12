@@ -1,0 +1,77 @@
+# 一年级下册 Unit 4 课文（上海教育出版社《英语》一年级下册），格式说明见 ../g1a/u1.txt。
+# 标题录音是原版录音里单独读的单元标题（录音读的是 season 单数）。录音里的页码和板块提示语只显示、不播放。
+# 文字以课本为准：对照课本内页文字（课课贴）和配套课件逐句核对；课本资料里查不到的句子按原版录音整理。
+
+title Which season do you like? | 你喜欢哪个季节？
+
+section Ready? Go!  A  Listen. Then point and say. | 听一听，再指一指、说一说
+line 1. It's spring. It's warm. | 1. 现在是春天，天气暖和。
+line 2. It's summer. It's hot. | 2. 现在是夏天，天气炎热。
+line 3. It's autumn. It's cool. | 3. 现在是秋天，天气凉爽。
+line 4. It's winter. It's cold. | 4. 现在是冬天，天气寒冷。
+
+section B  Listen and chant. | 听一听，念歌谣
+line Spring is warm. / We see beautiful flowers. / Summer is hot. / We swim in the pool. / Autumn is cool. / We pick up leaves. / Winter is cold. / We play in the snow. | 春天暖和，/ 我们看到美丽的花。/ 夏天炎热，/ 我们在泳池里游泳。/ 秋天凉爽，/ 我们捡起落叶。/ 冬天寒冷，/ 我们在雪地里玩耍。
+time 1.41-3.91 4.41-7.56 8.66-10.71 12.26-14.76 16.46-18.41 19.51-22.01 23.66-25.56 26.66-30.46
+
+section C  Look, think and say. | 看一看，想一想，说一说
+line 1. It's autumn. | 1. 现在是秋天。
+line 2. It's spring. | 2. 现在是春天。
+line 3. It's winter. | 3. 现在是冬天。
+line 4. It's summer. | 4. 现在是夏天。
+
+section Story  A  Look and tick.  B  Listen and check. | 故事：看一看、勾一勾，再听一听、核对
+line Which season does Oliver like in the story? | 故事里，奥利弗喜欢哪个季节？
+line Leon in the game | 游戏里的利昂
+line Sophie, let's try this. / OK. But where's Leon, Oliver? | 索菲，我们来试试这个吧。/ 好的。可是利昂在哪儿，奥利弗？
+time 0.12-2.87 3.72-7.62
+line What season is it? / It's spring. It's warm. | 现在是什么季节？/ 是春天，天气暖和。
+time 0.24-1.64 2.64-5.59
+line I like spring. / Look! Beautiful flowers! / But where's Leon? | 我喜欢春天！/ 看！美丽的花！/ 可是利昂在哪儿？
+time 0.17-1.37 2.27-5.17 5.97-8.27
+line Look! It's a butterfly. | 看！是一只蝴蝶！
+line And ... | 还有……
+line Hey, this is MY NOSE! | 嘿，这是我的鼻子！
+line Look! Blue Clue! / Winter! | 看！蓝色线索：/ 冬天！
+time 0.17-2.12 3.32-4.18
+line What season is it now? | 现在是什么季节？
+line It's summer. It's hot! | 是夏天，天气炎热！
+line It's autumn. It's cool. | 是秋天，天气凉爽。
+line It's winter. It's cold. / I don't like winter. / I like winter. It's fun. | 是冬天，天气寒冷。/ 我不喜欢冬天。/ 我喜欢冬天，冬天很好玩。
+time 4.55-7.55 8.15-10.00 10.35-13.50
+line Look! A snowman. / And Leon! He looks so cold. | 看！一个雪人。/ 还有利昂！他看起来好冷。
+time 0.19-2.24 3.14-6.34
+line That's fun! One more time! | 真好玩！再来一次！
+line What can you see in your favourite season? | 想一想：在你最喜欢的季节里，你能看到什么？
+
+section Communicate  Draw and guess. | 画一画，猜一猜
+line What season is it? / Is this spring? / Yes, it is. | 这是什么季节？/ 这是春天吗？/ 是的，是春天。
+time 0.17-1.76 2.88-3.86 4.98-6.52
+line Think! Which is your favourite season? Why? | 想一想：你最喜欢哪个季节？为什么？
+
+section Extend | 拓展
+line Do you like summer? | 你喜欢夏天吗？
+line Summer is here. It is hot. Do you like it? | 夏天来了，天气很热。你喜欢夏天吗？
+line I feel hot all day. | 我一整天都觉得热。
+line But I can go out and play. | 不过我可以出去玩。
+line Think! Which season do you like? Why? | 想一想：你喜欢哪个季节？为什么？
+
+section Sounds | 字母和发音
+line Mm  [m] / Good morning. Good morning. Milk for you. / Good morning. Good morning. Milk for you. | 字母 Mm，发音 [m] / 早上好。早上好。牛奶给你。/ 早上好。早上好。牛奶给你。
+time 0.24-1.49 6.94-11.29 16.54-22.14
+line Nn  [n] / Taste the noodles. Taste the noodles. / Nice! Nice! Nice! / Taste the noodles. Taste the noodles. / Nice! Nice! Nice! | 字母 Nn，发音 [n] / 尝尝面条。尝尝面条。/ 好吃！好吃！真好吃！/ 尝尝面条。尝尝面条。/ 好吃！好吃！真好吃！
+time 0.24-1.54 6.79-11.14 11.64-14.89 20.64-25.59 26.04-31.64
+line Oo  [ɒ] / It is a frog. A big big frog. / Look! The frog can hop. / It is a frog. A big big frog. / Look! The frog can hop. | 字母 Oo，发音 [ɒ] / 这是一只青蛙。一只大大的青蛙。/ 看！青蛙会跳。/ 这是一只青蛙。一只大大的青蛙。/ 看！青蛙会跳。
+time 0.22-1.52 7.34-11.69 12.14-14.89 19.39-24.49 24.84-29.79
+line Pp  [p] / A pig on the farm. A panda in the zoo. / The pig is fat. The panda is fat too. / A pig on the farm. A panda in the zoo. / The pig is fat. The panda is fat too. | 字母 Pp，发音 [p] / 农场里有一头猪，动物园里有一只熊猫。/ 猪很胖。熊猫也很胖。/ 农场里有一头猪，动物园里有一只熊猫。/ 猪很胖。熊猫也很胖。
+time 0.20-0.60 6.45-11.12 11.22-16.20 20.90-25.52 25.62-31.85
+
+words Words | 单词
+word spring | 春天
+word warm | 温暖的
+word summer | 夏天
+word hot | 炎热的
+word autumn | 秋天
+word cool | 凉爽的
+word winter | 冬天
+word cold | 寒冷的

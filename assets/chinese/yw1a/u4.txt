@@ -1,0 +1,110 @@
+# 第四单元 · 汉语拼音（第 45–59 页）：字母和音节的拼读练习不收录（另有「拼音」页），
+# 只收录每课的词语和要认的字（家长要求加入），以及语文园地四的「识字加油站」（含要认的 8 个字）。
+# 要认的字按课本附录识字表（2024 年版）核对。
+# 每课的儿歌（洗手歌、欢迎台湾小朋友、月儿弯弯、家、两只羊）也收录（家长要求加入）。
+# 日积月累《悯农》在「诗词」里；「和大人一起读」不收录。
+# 行格式与英语课文相同，只是「| 」后面是拼音（不是中文）：title / section / line / words / word，「 / 」分行；
+# 拼音也按「 / 」分行，每个汉字一个音节，由 scripts/voiceover/annotate_chinese_textbook_pinyin.py 生成，改了文字要重新运行。
+# 录音 NN.m4a 按 title、line、word 出现的顺序一一对应，00 是单元标题。
+title 拼音课里的字词 | pīn yīn kè lǐ de zì cí
+words 10 ai ei ui · 读词语 | dú cí yǔ
+word 萝卜 | luó bo
+word 白菜 | bái cài
+word 蔬菜 | shū cài
+word 鸭梨 | yā lí
+word 西瓜 | xī guā
+word 水果 | shuǐ guǒ
+words 10 ai ei ui · 认一认 | rèn yi rèn
+word 白 | bái
+word 菜 | cài
+word 西 | xī
+word 瓜 | guā
+word 果 | guǒ
+section 10 ai ei ui · 读一读 | dú yi dú
+line 洗手歌 | xǐ shǒu gē
+line 排着队，向前走， / 做什么？去洗手。 | pái zhe duì xiàng qián zǒu / zuò shén me qù xǐ shǒu
+line 肥皂用来搓搓手， / 清水帮我冲冲手， | féi zào yòng lái cuō cuo shǒu / qīng shuǐ bāng wǒ chōng chong shǒu
+line 毛巾给我擦擦手。 | máo jīn gěi wǒ cā ca shǒu
+line 小手洗得真干净， / 大家一起笑开口。 | xiǎo shǒu xǐ de zhēn gān jìng / dà jiā yì qǐ xiào kāi kǒu
+words 11 ao ou iu · 读词语 | dú cí yǔ
+word 小桥 | xiǎo qiáo
+word 流水 | liú shuǐ
+word 垂柳 | chuí liǔ
+word 桃花 | táo huā
+words 11 ao ou iu · 认一认 | rèn yi rèn
+word 小 | xiǎo
+word 桥 | qiáo
+word 流 | liú
+word 柳 | liǔ
+section 11 ao ou iu · 读一读 | dú yi dú
+line 欢迎台湾小朋友 | huān yíng tái wān xiǎo péng you
+line 一只船，扬起帆， / 漂啊漂啊到台湾。 | yì zhī chuán yáng qǐ fān / piāo a piāo a dào tái wān
+line 接来台湾小朋友， / 到我学校来参观。 | jiē lái tái wān xiǎo péng you / dào wǒ xué xiào lái cān guān
+line 伸出双手紧紧握， / 热情的话儿说不完。 | shēn chū shuāng shǒu jǐn jǐn wò / rè qíng de huà ér shuō bù wán
+words 12 ie üe er · 读词语 | dú cí yǔ
+word 梅花开 | méi huā kāi
+word 雪花飘 | xuě huā piāo
+word 夜色美 | yè sè měi
+words 12 ie üe er · 认一认 | rèn yi rèn
+word 开 | kāi
+word 雪 | xuě
+word 夜 | yè
+word 色 | sè
+word 美 | měi
+section 12 ie üe er · 读一读 | dú yi dú
+line 月儿弯弯 | yuè ér wān wān
+line 月儿弯弯挂蓝天， / 小溪弯弯出青山。 | yuè ér wān wān guà lán tiān / xiǎo xī wān wān chū qīng shān
+line 大河弯弯流入海， / 山路弯弯到校园。 | dà hé wān wān liú rù hǎi / shān lù wān wān dào xiào yuán
+words 13 an en in un ün · 读词语 | dú cí yǔ
+word 蓝天 | lán tiān
+word 白云 | bái yún
+word 草原 | cǎo yuán
+word 森林 | sēn lín
+words 13 an en in un ün · 认一认 | rèn yi rèn
+word 蓝 | lán
+word 云 | yún
+word 草 | cǎo
+word 原 | yuán
+section 13 an en in un ün · 读一读 | dú yi dú
+line 家 | jiā
+line 蓝天是白云的家， / 树林是小鸟的家， | lán tiān shì bái yún de jiā / shù lín shì xiǎo niǎo de jiā
+line 小河是鱼儿的家， / 泥土是种子的家。 | xiǎo hé shì yú ér de jiā / ní tǔ shì zhǒng zi de jiā
+line 我们是祖国的花朵， / 祖国就是我们的家。 | wǒ men shì zǔ guó de huā duǒ / zǔ guó jiù shì wǒ men de jiā
+words 14 ang eng ing ong · 读词语 | dú cí yǔ
+word 游泳 | yóu yǒng
+word 滑冰 | huá bīng
+word 骑自行车 | qí zì xíng chē
+word 打乒乓球 | dǎ pīng pāng qiú
+words 14 ang eng ing ong · 认一认 | rèn yi rèn
+word 冰 | bīng
+word 自 | zì
+word 行 | xíng
+word 车 | chē
+section 14 ang eng ing ong · 读一读 | dú yi dú
+line 两只羊 | liǎng zhī yáng
+line 桥东走来一只羊， / 桥西走来一只羊， | qiáo dōng zǒu lái yì zhī yáng / qiáo xī zǒu lái yì zhī yáng
+line 一起走到小桥上。 | yì qǐ zǒu dào xiǎo qiáo shàng
+line 你也不肯让， / 我也不肯让， | nǐ yě bù kěn ràng / wǒ yě bù kěn ràng
+line 扑通掉进河中央。 | pū tōng diào jìn hé zhōng yāng
+words 语文园地四 · 识字加油站 | yǔ wén yuán dì sì shí zì jiā yóu zhàn
+word 上午 | shàng wǔ
+word 下午 | xià wǔ
+word 晚上 | wǎn shang
+word 昨天 | zuó tiān
+word 今天 | jīn tiān
+word 明天 | míng tiān
+word 上个月 | shàng gè yuè
+word 这个月 | zhè gè yuè
+word 下个月 | xià gè yuè
+word 去年 | qù nián
+word 今年 | jīn nián
+word 明年 | míng nián
+words 语文园地四 · 认一认 | yǔ wén yuán dì sì rèn yi rèn
+word 晚 | wǎn
+word 昨 | zuó
+word 今 | jīn
+word 明 | míng
+word 个 | gè
+word 这 | zhè
+word 去 | qù
+word 年 | nián

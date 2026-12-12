@@ -1,0 +1,136 @@
+# 第三单元 · 汉语拼音（第 32–44 页）：字母和音节的拼读练习不收录（另有「拼音」页），
+# 只收录每课的词语、要认的字和儿歌（说话、在一起、过桥、绕口令、哪座房子最漂亮），以及语文园地三的
+# 「识字加油站」（课程表，要认的 8 个字）、「用拼音」里的词语、「字词句运用」和日积月累（数字成语）（家长要求加入）。
+# 「和大人一起读」不收录。
+# 行格式与英语课文相同，只是「| 」后面是拼音（不是中文）：title / section / line / words / word，「 / 」分行；
+# 拼音也按「 / 」分行，每个汉字一个音节，由 scripts/voiceover/annotate_chinese_textbook_pinyin.py 生成，改了文字要重新运行。
+# 录音 NN.m4a 按 title、line、word 出现的顺序一一对应，00 是单元标题。
+title 拼音课里的字词 | pīn yīn kè lǐ de zì cí
+words 5 g k h · 读词语 | dú cí yǔ
+word 哥哥 | gē ge
+word 弟弟 | dì di
+word 画画 | huà huà
+word 荷花 | hé huā
+words 5 g k h · 认一认 | rèn yi rèn
+word 哥 | gē
+word 弟 | dì
+word 画 | huà
+word 花 | huā
+section 5 g k h · 读一读 | dú yi dú
+line 说话 | shuō huà
+line 小溪流说话，哗哗，哗哗。 / 小雨点说话，沙沙，沙沙。 | xiǎo xī liú shuō huà huā huā huā huā / xiǎo yǔ diǎn shuō huà shā shā shā shā
+line 小鸽子说话，咕咕，咕咕。 / 小鸭子说话，嘎嘎，嘎嘎。 | xiǎo gē zi shuō huà gū gū gū gū / xiǎo yā zi shuō huà gā gā gā gā
+line 小花猫说话，喵喵，喵喵。 / 小青蛙说话，呱呱，呱呱。 | xiǎo huā māo shuō huà miāo miāo miāo miāo / xiǎo qīng wā shuō huà guā guā guā guā
+words 6 j q x · 读词语 | dú cí yǔ
+word 打鼓 | dǎ gǔ
+word 下棋 | xià qí
+word 搭积木 | dā jī mù
+words 6 j q x · 认一认 | rèn yi rèn
+word 打 | dǎ
+word 棋 | qí
+word 积 | jī
+word 木 | mù
+section 6 j q x · 读一读 | dú yi dú
+line 在一起 | zài yì qǐ
+line 小黄鸡，小黑鸡， / 欢欢喜喜在一起。 | xiǎo huáng jī xiǎo hēi jī / huān huān xǐ xǐ zài yì qǐ
+line 刨刨土，捉捉虫， / 青草地上做游戏。 | páo pao tǔ zhuō zhuo chóng / qīng cǎo dì shàng zuò yóu xì
+words 7 z c s · 读词语 | dú cí yǔ
+word 字 | zì
+word 词语 | cí yǔ
+word 句子 | jù zi
+words 7 z c s · 认一认 | rèn yi rèn
+word 字 | zì
+word 词 | cí
+word 语 | yǔ
+word 句 | jù
+word 子 | zǐ
+section 7 z c s · 读一读 | dú yi dú
+line 过桥 | guò qiáo
+line 数学题，一道道。 / 等号就像一座桥。 | shù xué tí yí dào dào / děng hào jiù xiàng yí zuò qiáo
+line 做对了，走过桥， / 做错了，过不了。 | zuò duì le zǒu guò qiáo / zuò cuò le guò bù liǎo
+line 想一想，算一算， / 快快乐乐过了桥。 | xiǎng yi xiǎng suàn yi suàn / kuài kuài lè lè guò le qiáo
+words 8 zh ch sh r · 读词语 | dú cí yǔ
+word 擦桌子 | cā zhuō zi
+word 折纸 | zhé zhǐ
+word 读书 | dú shū
+words 8 zh ch sh r · 认一认 | rèn yi rèn
+word 桌 | zhuō
+word 纸 | zhǐ
+word 读 | dú
+word 书 | shū
+section 8 zh ch sh r · 读一读 | dú yi dú
+line 绕口令 | rào kǒu lìng
+line 四是四，十是十。 / 十四是十四，四十是四十。 | sì shì sì shí shì shí / shí sì shì shí sì sì shí shì sì shí
+line 四十不是十四， / 十四不是四十。 | sì shí bú shì shí sì / shí sì bú shì sì shí
+words 9 y w · 读词语 | dú cí yǔ
+word 鱼 | yú
+word 鸭子 | yā zi
+word 乌鸦 | wū yā
+word 蚂蚁 | mǎ yǐ
+words 9 y w · 认一认 | rèn yi rèn
+word 鱼 | yú
+word 鸭 | yā
+word 乌 | wū
+word 鸦 | yā
+section 9 y w · 读一读 | dú yi dú
+line 哪座房子最漂亮 | nǎ zuò fáng zi zuì piào liang
+line 一座房，两座房， / 青青的瓦，白白的墙。 | yí zuò fáng liǎng zuò fáng / qīng qīng de wǎ bái bái de qiáng
+line 三座房，四座房， / 房前花果香，屋后树成行。 | sān zuò fáng sì zuò fáng / fáng qián huā guǒ xiāng wū hòu shù chéng háng
+line 哪座房子最漂亮？ / 要数我们的小学堂。 | nǎ zuò fáng zi zuì piào liang / yào shǔ wǒ men de xiǎo xué táng
+words 语文园地三 · 识字加油站 · 课程表 | yǔ wén yuán dì sān shí zì jiā yóu zhàn kè chéng biǎo
+word 上午 | shàng wǔ
+word 下午 | xià wǔ
+word 星期一 | xīng qī yī
+word 星期二 | xīng qī èr
+word 星期三 | xīng qī sān
+word 星期四 | xīng qī sì
+word 星期五 | xīng qī wǔ
+word 语文 | yǔ wén
+word 数学 | shù xué
+word 音乐 | yīn yuè
+word 美术 | měi shù
+word 写字 | xiě zì
+word 科学 | kē xué
+word 劳动 | láo dòng
+word 班会 | bān huì
+word 道德与法治 | dào dé yǔ fǎ zhì
+word 体育与健康 | tǐ yù yǔ jiàn kāng
+word 综合实践活动 | zōng hé shí jiàn huó dòng
+words 语文园地三 · 认一认 | yǔ wén yuán dì sān rèn yi rèn
+word 午 | wǔ
+word 星 | xīng
+word 期 | qī
+word 语 | yǔ
+word 文 | wén
+word 数 | shù
+word 写 | xiě
+word 会 | huì
+words 语文园地三 · 用拼音 · 读一读，比一比 | yǔ wén yuán dì sān yòng pīn yīn dú yi dú bǐ yi bǐ
+word 字母 | zì mǔ
+word 蜘蛛 | zhī zhū
+word 擦玻璃 | cā bō li
+word 喝茶 | hē chá
+word 宿舍 | sù shè
+word 书架 | shū jià
+words 语文园地三 · 用拼音 · 读一读，做动作 | yǔ wén yuán dì sān yòng pīn yīn dú yi dú zuò dòng zuò
+word 刷牙 | shuā yá
+word 骑马 | qí mǎ
+word 吃西瓜 | chī xī guā
+word 拖地 | tuō dì
+word 理发 | lǐ fà
+word 拔萝卜 | bá luó bo
+words 语文园地三 · 字词句运用 | yǔ wén yuán dì sān zì cí jù yùn yòng
+word 鸡 | jī
+word 鱼 | yú
+word 河 | hé
+word 一座山 | yí zuò shān
+word 一棵树 | yì kē shù
+word 四只鸽子 | sì zhī gē zi
+word 七朵花 | qī duǒ huā
+words 语文园地三 · 日积月累 | yǔ wén yuán dì sān rì jī yuè lěi
+word 一模一样 | yì mú yí yàng
+word 一心一意 | yì xīn yí yì
+word 独一无二 | dú yī wú èr
+word 三头六臂 | sān tóu liù bì
+word 五颜六色 | wǔ yán liù sè
+word 十全十美 | shí quán shí měi
