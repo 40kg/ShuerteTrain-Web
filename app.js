@@ -1,10 +1,10 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=34da973da5a2'
-import {training} from './training.js?v=34da973da5a2'
-import {lessons} from './lessons.js?v=34da973da5a2'
-import {english} from './english.js?v=34da973da5a2'
-import {reading} from './reading.js?v=34da973da5a2'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=faf8eae616ce'
+import {training} from './training.js?v=faf8eae616ce'
+import {lessons} from './lessons.js?v=faf8eae616ce'
+import {english} from './english.js?v=faf8eae616ce'
+import {reading} from './reading.js?v=faf8eae616ce'
 
-const version = '34da973da5a2'
+const version = 'faf8eae616ce'
 const bundled = location.pathname.includes('/_apk/')
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
@@ -42,7 +42,7 @@ const scenery = '<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
 const find = selector => root.querySelector(selector)
 let active = 'locked', category = 0, digits = '', checking = false
 let unlocked = false
-let offlineStatus = '离线下载'
+let offlineStatus = get('offlineRelease', '') === version ? '已离线保存' : '离线下载'
 const pinHash = 'e39eef82f61b21e2e7f762fcc4307358f165757f2e77ec855d6992f7e0191932'
 
 function showLock() {
@@ -192,8 +192,9 @@ window.addEventListener('keydown', event => {
 window.addEventListener('pageshow', event => { if (event.persisted) showLock() })
 function offline() {
   if (!navigator.serviceWorker.controller) return toast('正在准备离线功能，稍后再试')
-  if (offlineStatus !== '离线下载') return toast(offlineStatus)
-  if (!confirm('下载全部课本、朗读、绘本和跟读模型，约 137 MB。建议连接 Wi-Fi，并保持网页打开。')) return
+  if (offlineStatus.startsWith('正在下载')) return toast(offlineStatus)
+  if (offlineStatus === '已离线保存' && !confirm('重新检查离线资源并补齐缺失文件？')) return
+  if (offlineStatus === '离线下载' && !confirm('下载全部课本、朗读、绘本和跟读模型，约 137 MB。建议连接 Wi-Fi，并保持网页打开。')) return
   const port = new MessageChannel()
   function label(text) {
     offlineStatus = text
@@ -203,6 +204,7 @@ function offline() {
   port.port1.onmessage = ({data}) => {
     if (data.error || data.done) {
       port.port1.close()
+      if (data.done) set('offlineRelease',data.version)
       label(data.done ? '已离线保存' : '离线下载')
       toast(data.done ? '离线内容已就绪' : '下载中断，请检查网络和剩余空间后重试')
     } else label('正在下载 ' + data.progress + '%')
@@ -212,7 +214,7 @@ function offline() {
 
 showLock()
 if (!bundled && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=34da973da5a2', {updateViaCache:'none'}).catch(() => {})
+  navigator.serviceWorker.register('./sw.js?v=faf8eae616ce', {updateViaCache:'none'}).catch(() => {})
   // Check only on startup. Never replace a game or interrupt a recording.
   fetch('./version.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(live => {
     if (!unlocked && !checking && !digits && live.version && live.version !== version &&

@@ -27,7 +27,7 @@ async function load() {
   if (!window.Vosk) {
     await new Promise((resolve, reject) => {
       const script = document.createElement('script')
-      script.src = './vosk.js?v=34da973da5a2'
+      script.src = './vosk.js?v=faf8eae616ce'
       script.onload = resolve
       script.onerror = reject
       document.head.append(script)

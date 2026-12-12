@@ -1,5 +1,5 @@
-import {root, home, onLeave, onBack, get, set, sound, play, stop, esc, toast} from './common.js?v=34da973da5a2'
-import {prepareModel, recognize} from './voice.js?v=34da973da5a2'
+import {root, home, onLeave, onBack, get, set, sound, play, stop, esc, toast} from './common.js?v=faf8eae616ce'
+import {prepareModel, recognize} from './voice.js?v=faf8eae616ce'
 
 const booksPath = './assets/english/books/'
 const loops = {POEM: '整本循环', LINE: '单句循环', ALL: '全部循环', SELECTED: '选中循环'}
