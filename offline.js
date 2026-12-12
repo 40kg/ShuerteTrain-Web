@@ -1,31 +1,87 @@
-import {get, set, toast} from './common.js?v=7d2cd3e1f178'
+import {root, get, set, toast} from './common.js?v=393dde209f6c'
+import {clearModelCache} from './voice.js?v=393dde209f6c'
 
-const version = '7d2cd3e1f178'
+const version = '393dde209f6c'
 const service = navigator.serviceWorker
 let registration
 let state = get('offlineRelease', '') === version ? 'saved' : 'idle'
 let hint = '', progress = null
-const labels = {idle:'离线下载', preparing:'正在准备', downloading:'正在下载', saved:'已离线保存', error:'点击重试'}
-const busy = () => state === 'preparing' || state === 'downloading'
+const labels = {idle:'离线下载', preparing:'正在准备', checking:'正在检查', clearing:'正在清理', downloading:'正在下载', saved:'已离线保存', error:'点击重试'}
+const busy = () => ['preparing','checking','clearing','downloading'].includes(state)
 
 // Start installing at page load. Only download the full library after confirmation.
 export function registerOffline() {
-  registration = service.register('./sw.js?v=7d2cd3e1f178', {updateViaCache:'none'}).catch(() => null)
+  registration = service.register('./sw.js?v=393dde209f6c', {updateViaCache:'none'}).catch(() => null)
 }
 
+const find = id => document.getElementById(id)
+const panel = find('resource-panel')
+let opener, report = '', checking = false, clearError = ''
+
+// A previously complete library can lose files even without a version change.
+service?.addEventListener('message', ({data}) => {
+  if (data?.type !== 'missing' || data.version !== version || state !== 'saved') return
+  set('offlineRelease', 'incomplete')
+  checking = true
+  report = '离线内容不完整，请联网后检查并修复'
+  show('error', report)
+})
+
 export function bindOffline() {
-  document.querySelector('#offline').onclick = requestDownload
+  const button = find('settings') || find('repair')
+  button.onclick = () => {
+    opener = button
+    find('resource-title').textContent = button.id === 'settings' ? '设置' : '资源修复'
+    panel.hidden = false
+    root.inert = true
+    render()
+    find('close-settings').focus()
+  }
+  if (find('offline')) find('offline').onclick = () => requestDownload(state === 'error' && checking)
   render()
 }
 
+export function closeSettings() {
+  if (panel.hidden) return false
+  if (state === 'clearing') return true
+  panel.hidden = true
+  root.inert = false
+  opener?.focus()
+  return true
+}
+find('close-settings').onclick = closeSettings
+panel.onclick = event => { if (event.target === panel) closeSettings() }
+find('check-resources').onclick = () => requestDownload(true)
+find('clear-resources').onclick = async () => {
+  if (busy() || !confirm('清空本设备上的资源缓存并重新加载？离线使用需要重新下载。学习记录、设置和导入的书会保留。')) return
+  const previous = state
+  clearError = ''
+  show('clearing', '正在检查连接并清理缓存…')
+  try { await window.rebuildSite(clearModelCache) }
+  catch (error) {
+    clearError = error.message
+    show(previous, previous === 'error' ? report : '')
+  }
+}
+
 function render() {
-  const button = document.querySelector('#offline')
+  if (!panel.hidden) {
+    find('check-resources').disabled = find('clear-resources').disabled = busy()
+    find('close-settings').disabled = state === 'clearing'
+    find('check-scope').textContent = get('offlineRelease', '')
+      ? '核对全部离线文件，只补齐缺失或损坏的内容。'
+      : '核对基础文件和已缓存的课程，只修复异常内容。'
+    const text = busy() ? (progress == null ? hint : labels[state] + ' ' + progress + '%') : clearError || report
+    find('resource-status').textContent = text
+    find('resource-status').classList.toggle('issue', state === 'error' || !!clearError)
+  }
+  const button = find('offline')
   if (!button) return
   button.dataset.state = state
   button.disabled = busy()
   button.style.setProperty('--progress', (progress || 0) + '%')
   button.querySelector('span').textContent = labels[state] + (progress == null ? '' : ' ' + progress + '%')
-  const note = document.querySelector('#offline-hint')
+  const note = find('offline-hint')
   if (note.textContent !== hint) note.textContent = hint
 }
 
@@ -36,14 +92,16 @@ function show(next, message = '', percent = null) {
   render()
 }
 
-async function requestDownload() {
+async function requestDownload(manual = false) {
   if (busy()) return
-  const prompt = state === 'saved' ? '重新检查离线资源并补齐缺失文件？'
+  const prompt = state === 'saved' ? '重新检查全部离线资源并修复损坏或缺失的文件？'
     : '下载全部课本、朗读、绘本和跟读模型，约 137 MB。建议连接 Wi-Fi，并保持网页打开。'
   const retry = state === 'error'
-  if (!retry && !confirm(prompt)) return
-
-  const preparing = '准备好后会自动下载，请保持页面打开'
+  if (!manual && !retry && !confirm(prompt)) return
+  checking = manual || state === 'saved'
+  const full = !manual || !!get('offlineRelease', '')
+  clearError = report = ''
+  const preparing = checking ? '准备好后会自动检查，请保持页面打开' : '准备好后会自动下载，请保持页面打开'
   const downloading = '正在保存离线内容，请保持页面打开'
   show('preparing', preparing)
   let worker, port, timer, finished = false
@@ -56,6 +114,7 @@ async function requestDownload() {
   }
   function fail(reason) {
     close()
+    report = reason
     show('error', reason)
   }
   // Restart on progress, so a long, healthy transfer is never cut short.
@@ -73,24 +132,33 @@ async function requestDownload() {
     try { worker.postMessage(command, [channel.port2]) }
     catch { fail('离线功能暂时不可用，请重试') }
   }
+  function complete(data) {
+    if (data.error) {
+      if (full) set('offlineRelease', 'incomplete')
+      return fail('保存中断，请检查网络和剩余空间后重试')
+    }
+    if (!data.done) {
+      watchProgress()
+      return show(checking ? 'checking' : 'downloading', hint, data.progress)
+    }
+    if (data.version !== version || data.count == null) return fail('网页版本已变化，请重新打开页面')
+    if (data.failed) {
+      if (full) set('offlineRelease', 'incomplete')
+      return fail('有 ' + data.failed + ' 个文件未能保存，请检查网络和剩余空间后重试')
+    }
+    close()
+    if (full) set('offlineRelease', data.version)
+    report = '检查完成，共 ' + data.count + ' 个文件，' + (data.repaired ? '已补齐或修复 ' + data.repaired + ' 个。' : '全部正常。')
+    show(full ? 'saved' : 'idle')
+    if (panel.hidden) toast(checking ? report : '离线内容已就绪')
+  }
   function checkWorker() {
     if (worker.state === 'redundant') {
       fail(state === 'preparing' ? '准备失败，请检查网络和剩余空间' : '网页已更新，请重试下载')
     } else if (worker.state === 'activated' && state === 'preparing') {
-      show('downloading', downloading, 0)
+      show(checking ? 'checking' : 'downloading', checking ? '正在校验并修复资源，请保持页面打开' : downloading, 0)
       watchProgress()
-      connect('offline', data => {
-        if (data.error) return fail('下载中断，请检查网络和剩余空间')
-        if (!data.done) {
-          watchProgress()
-          return show('downloading', downloading, data.progress)
-        }
-        close()
-        if (data.version !== version) return show('error', '网页版本已变化，请重新打开页面')
-        set('offlineRelease', data.version)
-        show('saved')
-        toast('离线内容已就绪')
-      })
+      connect(checking ? {type:'check', full} : 'offline', complete)
     }
   }
 
@@ -107,6 +175,9 @@ async function requestDownload() {
     }
     if (finished) return
     worker = reg?.installing || reg?.waiting || reg?.active
+    if (worker && new URL(worker.scriptURL).searchParams.get('v') !== version) {
+      return fail('网页和离线资源版本不同，请联网重新打开页面')
+    }
     if (!worker) return fail('无法准备离线内容，请检查网络和浏览器设置')
     worker.addEventListener('statechange', checkWorker)
     if (worker.state === 'installing') {

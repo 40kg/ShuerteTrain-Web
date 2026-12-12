@@ -1,12 +1,12 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=7d2cd3e1f178'
-import {training} from './training.js?v=7d2cd3e1f178'
-import {lessons} from './lessons.js?v=7d2cd3e1f178'
-import {english} from './english.js?v=7d2cd3e1f178'
-import {reading} from './reading.js?v=7d2cd3e1f178'
-import {bindOrientation} from './orientation.js?v=7d2cd3e1f178'
-import {registerOffline, bindOffline} from './offline.js?v=7d2cd3e1f178'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=393dde209f6c'
+import {training} from './training.js?v=393dde209f6c'
+import {lessons} from './lessons.js?v=393dde209f6c'
+import {english} from './english.js?v=393dde209f6c'
+import {reading} from './reading.js?v=393dde209f6c'
+import {bindOrientation} from './orientation.js?v=393dde209f6c'
+import {registerOffline, bindOffline, closeSettings} from './offline.js?v=393dde209f6c'
 
-const version = '7d2cd3e1f178'
+const version = '393dde209f6c'
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
   ['舒尔特方格', [
@@ -34,6 +34,8 @@ const paths = {
   mute:'<path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/>',
   trophy:'<path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v6m-5 0h10"/>',
   arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  settings:'<path d="M4 6h4m4 0h8M4 12h9m4 0h3M4 18h3m4 0h9"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>',
+  repair:'<path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8.5 11.5l2.5 2.5 4.5-5"/>',
   rotate:'<rect x="4.5" y="7" width="15" height="10" rx="2"/><path d="M3 7a10 10 0 0 1 11-5l2 1m-1-2 1 2-2 1M21 17a10 10 0 0 1-11 5l-2-1m1 2-1-2 2-1"/>',
   download:'<path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>',
 }
@@ -47,11 +49,14 @@ let unlocked = false
 const pinHash = 'e39eef82f61b21e2e7f762fcc4307358f165757f2e77ec855d6992f7e0191932'
 
 function showLock() {
+  closeSettings()
   unlocked = false
   digits = ''
   active = 'locked'
   resetScreen()
-  root.innerHTML = `${scenery}${orientationButton}<div class="gate">
+  root.innerHTML = `${scenery}${orientationButton}
+    ${'serviceWorker' in navigator ? `<button id="repair">${icon('repair')}修复</button>` : ''}
+    <div class="gate">
     <div class="mascot">${logo}<img src="./bunny.svg" alt=""></div>
     <section class="pad">
       <h2>${icon('lock')}请输入访问密码</h2>
@@ -67,6 +72,7 @@ function showLock() {
     if (key) enterDigit(key)
   }
   bindOrientation()
+  if ('serviceWorker' in navigator) bindOffline()
   find('.brand').onclick = bounce
   window.schulteReady = true
 }
@@ -145,10 +151,12 @@ function showHome() {
     <footer>
       ${category === 0 ? `<button data-mode="records">${icon('trophy')}最高记录</button>` : ''}
       ${'serviceWorker' in navigator ? `<button id="offline" aria-describedby="offline-hint">${icon('download')}<span></span></button>
+        <button id="settings">${icon('settings')}设置</button>
         <p id="offline-hint" role="status"></p>` : ''}
     </footer>
   </div>`
   bindOrientation()
+  if ('serviceWorker' in navigator) bindOffline()
   find('.brand').onclick = bounce
   find('#audio').onclick = () => {
     set('sound',!sound())
@@ -156,7 +164,6 @@ function showHome() {
     if (sound()) play('./raw/sound_button.wav')
   }
   find('#relock').onclick = showLock
-  if (find('#offline')) bindOffline()
   root.querySelectorAll('[data-category]').forEach(button => {
     button.onclick = () => { category = Number(button.dataset.category); showHome() }
   })
@@ -175,6 +182,7 @@ function showHome() {
   })
 }
 window.schulteBack = () => {
+  if (closeSettings()) return true
   if (!unlocked || active === 'home') return false
   back()
   return true
@@ -184,6 +192,10 @@ window.addEventListener('popstate', () => {
 })
 window.addEventListener('keydown', event => {
   if (event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
+  if (!document.querySelector('#resource-panel').hidden) {
+    if (event.key === 'Escape') closeSettings()
+    return
+  }
   if (!unlocked) {
     if (/^\d$/.test(event.key)) enterDigit(event.key)
     else if (event.key === 'Backspace') enterDigit('退格')
@@ -199,7 +211,7 @@ if ('serviceWorker' in navigator) {
   registerOffline()
   // Check only on startup. Never replace a game or interrupt a recording.
   fetch('./version.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(live => {
-    if (!unlocked && !checking && !digits && live.version && live.version !== version &&
+    if (!unlocked && !checking && !digits && document.querySelector('#resource-panel').hidden && live.version && live.version !== version &&
         !location.search.includes('v=' + live.version)) location.replace('./?v=' + encodeURIComponent(live.version))
   }).catch(() => {})
 }

@@ -1,6 +1,6 @@
-import {root, home, onLeave, onBack, get, set, sound, play, stop, esc, toast} from './common.js?v=7d2cd3e1f178'
-import {prepareModel, recognize} from './voice.js?v=7d2cd3e1f178'
-import {viewDelta} from './orientation.js?v=7d2cd3e1f178'
+import {root, home, onLeave, onBack, get, set, sound, play, stop, audioChannel, esc, toast} from './common.js?v=393dde209f6c'
+import {prepareModel, recognize} from './voice.js?v=393dde209f6c'
+import {viewDelta} from './orientation.js?v=393dde209f6c'
 
 const booksPath = './assets/english/books/'
 const loops = {POEM: '整本循环', LINE: '单句循环', ALL: '全部循环', SELECTED: '选中循环'}
@@ -75,7 +75,7 @@ function bookshelf(lines) {
   const chosen = new Set(get('book_selected', []))
   let group = series[0], current, index = 0, loop = get('book_mode', 'POEM')
   if (!Object.keys(loops).includes(loop)) loop = 'POEM'
-  let chinese = get('book_chinese', true), reading = false, timer, frame, clip, revision = 0
+  let chinese = get('book_chinese', true), reading = false, timer, frame, revision = 0
 
   function halt() {
     revision++
@@ -83,8 +83,6 @@ function bookshelf(lines) {
     clearTimeout(timer)
     cancelAnimationFrame(frame)
     stop()
-    if (clip) URL.revokeObjectURL(clip)
-    clip = null
   }
   function background() {
     if (!document.hidden) return
@@ -309,7 +307,7 @@ function bookshelf(lines) {
     timer = setTimeout(read, turned ? 1200 : 700)
   }
 
-  async function read(line = index, word = -1) {
+  function read(line = index, word = -1) {
     halt()
     index = line
     const token = revision, segment = current.segments[index]
@@ -338,22 +336,9 @@ function bookshelf(lines) {
       audioError()
     }
     const src = booksPath + current.key + '/' + String(index).padStart(2, '0') + '.m4a'
-    // Blob URLs also allow seeking on development servers and offline caches
-    // that return the complete M4A instead of HTTP range responses.
-    if (word >= 0) {
-      buttons[word].classList.add('en-speaking')
-      try {
-        const response = await fetch(src)
-        if (!response.ok) return fail()
-        const data = await response.blob()
-        if (revision !== token) return
-        clip = URL.createObjectURL(data)
-      } catch { return fail() }
-    }
-    const audio = play(clip || src, finish, fail)
-    if (word >= 0) {
-      audio.currentTime = Math.max(0, times[word][0] - .04)
-    }
+    if (word >= 0) buttons[word].classList.add('en-speaking')
+    const from = word >= 0 ? Math.max(0, times[word][0] - .04) : undefined
+    const audio = play(src, finish, fail, {from})
     let last = -1
     const tick = () => {
       if (revision !== token) return
@@ -419,11 +404,9 @@ function quest(lines) {
   const {id, title, words} = parseWords(lines)
   const mastered = new Set(get(id + '.mastered', []))
   let index = get(id + '.index', 0), word, step, done, timer, passed, cancelMic, keyInput
-  const effect = new Audio()
+  const effect = audioChannel()
   const cue = name => {
-    if (!sound()) return
-    effect.src = './raw/sound_' + name + '.wav'
-    effect.play().catch(() => {})
+    if (sound()) effect.play('./raw/sound_' + name + '.wav', null, () => {})
   }
   const hear = () => {
     if (!document.hidden) play('./assets/' + word.clip, undefined, audioError)
@@ -431,14 +414,14 @@ function quest(lines) {
   const cleanup = () => {
     clearTimeout(timer)
     stop()
-    effect.pause()
+    effect.stop()
     if (cancelMic) cancelMic()
     cancelMic = keyInput = null
   }
   const background = () => {
     if (!document.hidden) return
     stop()
-    effect.pause()
+    effect.stop()
     if (cancelMic) cancelMic()
   }
   const keyboard = e => {

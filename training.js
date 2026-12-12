@@ -1,5 +1,5 @@
-import {root, home, onLeave, onBack, get, set, sound, toast, play, stop} from './common.js?v=7d2cd3e1f178';
-import {shapes, shapeBoard, shuffle} from './shapes.js?v=7d2cd3e1f178';
+import {root, home, onLeave, onBack, get, set, sound, toast, play, stop} from './common.js?v=393dde209f6c';
+import {shapes, shapeBoard, shuffle} from './shapes.js?v=393dde209f6c';
 
 // Grade-one textbook selections from PoemCatalog. Keep the original ids for record migration.
 const poems = [
@@ -395,28 +395,20 @@ function learn(pinyin) {
     <span></span></div>`, 'tr-learn');
   const tiles = all('[data-say]');
   const auto = $('[data-auto]');
-  let index = -1, reading = false, timer, retry, clip;
+  let index = -1, reading = false, timer;
 
   function status() {
     auto.textContent = reading ? '暂停朗读' : '顺序朗读';
     $('.tr-controls span').textContent = !sound() ? '请打开音效后再听读音'
       : reading ? '点任意卡片，停下来单独听' : '点一点，听一听';
   }
-  function releaseClip() {
-    retry?.abort();
-    retry = null;
-    if (clip) URL.revokeObjectURL(clip);
-    clip = null;
-  }
   function halt() {
     reading = false;
     clearTimeout(timer);
     stop();
-    releaseClip();
     status();
   }
   function say(i) {
-    releaseClip();
     if (index !== -1) tiles[index].classList.remove('tr-lit');
     index = i;
     const btn = tiles[i], letter = btn.dataset.say;
@@ -427,7 +419,6 @@ function learn(pinyin) {
     const file = pinyin ? 'pinyin_' + letter.replace('ü', 'v') : 'letter_' + letter.toLowerCase();
     const url = './raw/' + file + '.wav';
     function ended() {
-      releaseClip();
       if (!reading) return;
       if (index === tiles.length - 1) halt();
       else timer = setTimeout(() => say(index + 1), 520);
@@ -436,30 +427,13 @@ function learn(pinyin) {
       halt();
       toast('读音暂时不可用，请联网后重试');
     }
-    // Retry a failed media range request once as a whole WAV. A later tap,
-    // pause or navigation invalidates the pending download.
-    async function retryWholeClip() {
-      const request = retry = new AbortController();
-      const timeout = setTimeout(() => request.abort(), 6000);
-      try {
-        const response = await fetch(url, {cache:'reload', signal:request.signal});
-        if (!response.ok) throw Error(url);
-        const blob = await response.blob();
-        if (retry !== request) return;
-        clip = URL.createObjectURL(blob);
-        play(clip, ended, failed);
-      } catch {
-        if (retry === request) failed();
-      } finally {
-        clearTimeout(timeout);
-      }
-    }
     // Use a Blob URL so WebView does not treat the first letter as a network request.
+    let blob;
     if (!pinyin && i === 0 && !initialLetterAudio.startsWith('__')) {
       const bytes = Uint8Array.from(atob(initialLetterAudio), c => c.charCodeAt(0));
-      clip = URL.createObjectURL(new Blob([bytes], {type:'audio/wav'}));
+      blob = new Blob([bytes], {type:'audio/wav'});
     }
-    play(clip || url, ended, retryWholeClip);
+    play(url, ended, failed, {blob});
   }
 
   tiles.forEach((tile, i) => tile.onclick = () => { halt(); say(i); });
@@ -481,7 +455,6 @@ function learn(pinyin) {
     clearTimeout(timer);
     reading = false;
     stop();
-    releaseClip();
   };
   status();
 }

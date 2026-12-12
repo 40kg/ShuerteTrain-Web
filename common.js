@@ -50,33 +50,101 @@ export function resetScreen(onHome) {
   root.className = ''
 }
 
-const player = new Audio()
-let generation = 0
-export function stop() {
-  generation++
-  player.onended = player.onerror = null
-  player.pause()
-  if (player.hasAttribute('src')) {
-    player.removeAttribute('src')
-    player.load()
-  }
+// Only retry published media. Imports, microphone recordings and external
+// links must never be sent to the site's cache repair endpoint.
+const site = new URL('./', location.href)
+function repairURL(src) {
+  const url = new URL(src, site)
+  if (!url.href.startsWith(site.href) || url.searchParams.get('repair') === '1') return
+  const path = url.pathname.slice(site.pathname.length)
+  if (!/^(?:(?:assets|raw)\/.+\.(?:m4a|wav|png|jpg)|bunny\.svg|cover\.jpg)$/.test(path)) return
+  url.searchParams.set('repair', '1')
+  return url.href
 }
-export function play(src, onEnded, onError) {
-  const token = ++generation
-  const fail = () => {
-    if (generation !== token) return
+
+// Image errors don't bubble. Delay cover/page fallbacks until the second error.
+root.addEventListener('error', event => {
+  const image = event.target
+  if (!(image instanceof HTMLImageElement)) return
+  const retry = repairURL(image.src)
+  if (!retry) return
+  event.stopPropagation()
+  image.src = retry
+}, true)
+
+// Keep one element per channel so timed highlights follow the same clock
+// even when a failed media range request is retried as a complete file.
+export function audioChannel(player = new Audio()) {
+  let generation = 0, request, clip
+  function release() {
+    request?.abort()
+    request = null
+    if (clip) URL.revokeObjectURL(clip)
+    clip = null
+  }
+  function stop() {
     generation++
-    if (onError) onError()
-    else toast('暂时无法播放，请联网后重试')
+    player.onended = player.onerror = null
+    player.pause()
+    if (player.hasAttribute('src')) {
+      player.removeAttribute('src')
+      player.load()
+    }
+    release()
   }
-  player.onerror = fail
-  player.onended = () => {
-    if (generation === token) onEnded?.()
+  function play(src, onEnded, onError, {from, blob} = {}) {
+    stop()
+    const retry = repairURL(src)
+    async function attempt(url, start, data) {
+      const token = ++generation
+      function fail(error) {
+        if (generation !== token) return
+        const position = player.currentTime || start || 0
+        stop() // An error event and a rejected play() can report the same failure.
+        if (retry && url !== retry && error?.name !== 'NotAllowedError') {
+          return attempt(retry, position)
+        }
+        if (onError) onError()
+        else toast('暂时无法播放，请联网后重试')
+      }
+      try {
+        // Word taps also need a seekable file when a server doesn't support ranges.
+        if (start !== undefined && !data) {
+          const controller = request = new AbortController()
+          const timeout = setTimeout(() => controller.abort(), 15000)
+          try {
+            const response = await fetch(url, {
+              cache: url === retry ? 'no-store' : 'default', signal: controller.signal
+            })
+            if (!response.ok || response.status === 206) throw Error(url)
+            data = await response.blob()
+            if (generation !== token) return
+          } finally {
+            clearTimeout(timeout)
+            if (request === controller) request = null
+          }
+        }
+        player.onerror = fail
+        player.onended = () => {
+          if (generation !== token) return
+          generation++
+          release()
+          onEnded?.()
+        }
+        if (data) clip = URL.createObjectURL(data)
+        player.src = clip || url
+        if (start) player.currentTime = start
+        await player.play()
+      } catch (error) { fail(error) }
+    }
+    attempt(src, from, blob)
+    return player
   }
-  player.src = src
-  player.play().catch(fail)
-  return player
+  return {play, stop}
 }
+
+const player = new Audio()
+export const {play, stop} = audioChannel(player)
 
 let hold
 player.addEventListener('playing', async () => {
