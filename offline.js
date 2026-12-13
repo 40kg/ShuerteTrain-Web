@@ -1,25 +1,46 @@
-import {root, get, set, toast} from './common.js?v=36828af966b5'
-import {showProgress} from './progress.js?v=36828af966b5'
-import {saveModel} from './model-cache.js?v=36828af966b5'
-import {clearModelCache} from './voice.js?v=36828af966b5'
-import {watchUpdates, renderUpdate, updating} from './updates.js?v=36828af966b5'
+import {root, get, set, toast} from './common.js?v=ecaa4c7b66d6'
+import {showProgress} from './progress.js?v=ecaa4c7b66d6'
+import {saveModel} from './model-cache.js?v=ecaa4c7b66d6'
+import {clearModelCache} from './voice.js?v=ecaa4c7b66d6'
+import {watchUpdates, renderUpdate, updating} from './updates.js?v=ecaa4c7b66d6'
 
-const version = '36828af966b5'
+const version = 'ecaa4c7b66d6'
 const service = navigator.serviceWorker
 let registration
-let state = get('offlineRelease', '') === version ? 'saved' : 'idle'
+const offlineRelease = get('offlineRelease', '')
+let state = offlineRelease === version ? 'saved' : offlineRelease === 'incomplete' ? 'paused' : 'idle'
 let hint = '', progress = null
-const labels = {idle:'离线下载', preparing:'正在准备', checking:'正在检查', clearing:'正在清理', model:'跟读模型', downloading:'正在下载', saved:'已离线保存', error:'点击重试'}
+const labels = {idle:'离线下载', paused:'继续下载', preparing:'正在准备', checking:'正在检查', clearing:'正在清理', model:'跟读模型', downloading:'正在下载', saved:'已离线保存', error:'点击重试'}
 const busy = () => ['preparing','checking','clearing','model','downloading'].includes(state)
+// Only a successful integrity check and model assembly can mark a download complete.
+const percentSaved = ({saved, total}) => Math.min(99, Math.floor(100 * saved / total))
 
 // Start installing at page load. Only download the full library after confirmation.
 function registerOffline() {
-  registration = service.register('./sw.js?v=36828af966b5', {updateViaCache:'none'}).catch(() => null)
+  registration = service.register('./sw.js?v=ecaa4c7b66d6', {updateViaCache:'none'}).catch(() => null)
 }
 
 export function startServices() {
   if (service) registerOffline()
+  if (service && state === 'paused') restoreProgress()
   watchUpdates(render)
+}
+
+async function restoreProgress() {
+  try {
+    const {active} = await service.ready
+    if (state !== 'paused') return
+    if (new URL(active.scriptURL).searchParams.get('v') !== version) {
+      service.addEventListener('controllerchange', restoreProgress, {once:true})
+      return
+    }
+    const {port1, port2} = new MessageChannel()
+    port1.onmessage = ({data}) => {
+      port1.close()
+      if (state === 'paused' && data.total) show('paused', '', percentSaved(data))
+    }
+    active.postMessage('offline-progress', [port2])
+  } catch { /* Recheck on the next tap if the worker is being replaced. */ }
 }
 
 const find = id => document.getElementById(id)
@@ -123,11 +144,13 @@ function show(next, message = '', percent = null) {
 async function requestDownload(manual = false) {
   if (busy() || updating()) return
   const prompt = state === 'saved' ? '重新检查全部离线资源并修复损坏或缺失的文件？'
+    : state === 'paused' ? '继续下载离线内容？会保留已下载的文件，只补齐缺失或损坏的内容。建议连接 Wi-Fi。'
     : '下载全部课本、朗读、绘本和跟读模型，约 137 MB。建议连接 Wi-Fi，并保持网页打开。'
   const retry = state === 'error'
   if (!manual && !retry && !confirm(prompt)) return
   checking = manual || state === 'saved'
   const full = !manual || !!get('offlineRelease', '')
+  if (!checking) set('offlineRelease', 'incomplete')
   clearError = report = ''
   const preparing = checking ? '准备好后会自动检查，请保持页面打开' : '准备好后会自动下载，请保持页面打开'
   const downloading = '正在保存离线内容，请保持页面打开'
@@ -168,16 +191,20 @@ async function requestDownload(manual = false) {
     if (!data.done) {
       watchProgress()
       if (data.resume) return connect({type:'check', full, resume:data.resume}, complete)
-      return show(checking ? 'checking' : 'downloading', hint, data.progress)
+      return show(checking ? 'checking' : 'downloading', hint, checking ? data.progress : percentSaved(data))
     }
     if (data.version !== version || data.count == null) return fail('网页版本已变化，请重新打开页面')
     if (data.needsModel && !data.failed) {
-      const update = percent => {
+      const update = (percent, part) => {
         if (finished) return
+        if (data.plan) {
+          if (part != null) data.plan.saved += data.plan.parts[part]
+          percent = percentSaved(data.plan)
+        }
         watchProgress()
         show('model', '正在分段保存跟读模型，请保持页面打开', percent)
       }
-      update(0)
+      update(null)
       try {
         await saveModel(update)
         data.repaired++
@@ -198,7 +225,7 @@ async function requestDownload(manual = false) {
     if (worker.state === 'redundant') {
       fail(state === 'preparing' ? '准备失败，请检查网络和剩余空间' : '网页已更新，请重试下载')
     } else if (worker.state === 'activated' && state === 'preparing') {
-      show(checking ? 'checking' : 'downloading', checking ? '正在校验并修复资源，请保持页面打开' : downloading, 0)
+      show(checking ? 'checking' : 'downloading', checking ? '正在校验并修复资源，请保持页面打开' : downloading)
       watchProgress()
       connect(checking ? {type:'check', full} : 'offline', complete)
     }
@@ -226,7 +253,7 @@ async function requestDownload(manual = false) {
       connect('preparation', data => {
         if (state !== 'preparing') return
         watchProgress()
-        show('preparing', preparing, data.progress)
+        show('preparing', '基础文件 ' + data.prepared + '/' + data.total + '，' + preparing)
       })
     }
     checkWorker()

@@ -1,4 +1,4 @@
-import {saveModel} from './model-cache.js?v=36828af966b5'
+import {saveModel} from './model-cache.js?v=ecaa4c7b66d6'
 
 // The recording never leaves this device. Load the existing small English model on demand.
 const modelURL = new URL('./model.bin?v=a57de8d6164d2dec', location.href)
@@ -90,7 +90,7 @@ async function load(signal) {
   if (!window.Vosk) {
     await new Promise((resolve, reject) => {
       const script = document.createElement('script')
-      script.src = './vosk.js?v=36828af966b5'
+      script.src = './vosk.js?v=ecaa4c7b66d6'
       script.onload = resolve
       script.onerror = reject
       document.head.append(script)
@@ -102,7 +102,7 @@ async function load(signal) {
   const words = text.split(/\r?\n/).filter(line => line.startsWith('word\t')).map(line => line.split('\t')[1].toLowerCase())
   if (signal.aborted) return null
   const controller = navigator.serviceWorker?.controller
-  if (controller && new URL(controller.scriptURL).searchParams.get('v') === '36828af966b5') {
+  if (controller && new URL(controller.scriptURL).searchParams.get('v') === 'ecaa4c7b66d6') {
     await saveModel()
     if (signal.aborted) return null
   }
