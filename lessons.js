@@ -1,5 +1,5 @@
-import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=ecaa4c7b66d6'
-import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=ecaa4c7b66d6'
+import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=2e246cb9cb62'
+import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=2e246cb9cb62'
 
 function ruby(part) {
   const notes = part.hint.split(/\s+/)

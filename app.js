@@ -1,11 +1,11 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=ecaa4c7b66d6'
-import {training} from './training.js?v=ecaa4c7b66d6'
-import {lessons} from './lessons.js?v=ecaa4c7b66d6'
-import {english} from './english.js?v=ecaa4c7b66d6'
-import {reading} from './reading.js?v=ecaa4c7b66d6'
-import {bindOrientation} from './orientation.js?v=ecaa4c7b66d6'
-import {startProgress} from './progress.js?v=ecaa4c7b66d6'
-import {startServices, bindOffline, closeSettings} from './offline.js?v=ecaa4c7b66d6'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=2e246cb9cb62'
+import {training} from './training.js?v=2e246cb9cb62'
+import {lessons} from './lessons.js?v=2e246cb9cb62'
+import {english} from './english.js?v=2e246cb9cb62'
+import {reading} from './reading.js?v=2e246cb9cb62'
+import {bindOrientation} from './orientation.js?v=2e246cb9cb62'
+import {startProgress} from './progress.js?v=2e246cb9cb62'
+import {startServices, bindOffline, closeSettings} from './offline.js?v=2e246cb9cb62'
 
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
@@ -49,9 +49,39 @@ let active = 'locked', category = 0, digits = '', checking = false
 let unlocked = false
 const pinHash = 'e39eef82f61b21e2e7f762fcc4307358f165757f2e77ec855d6992f7e0191932'
 
+// Keep the display awake across lessons, reading and downloads. Track the
+// request itself so leaving the page before it resolves still releases it.
+let screenRequest, retryScreenAt = 0
+function releaseScreen() {
+  screenRequest?.then(lock => lock.release()).catch(() => {})
+  screenRequest = null
+  retryScreenAt = 0
+}
+function keepScreenOn() {
+  if (!unlocked || document.hidden || screenRequest || !navigator.wakeLock?.request || Date.now() < retryScreenAt) return
+  const request = screenRequest = Promise.resolve().then(() => navigator.wakeLock.request('screen'))
+  function clear() {
+    if (screenRequest === request) screenRequest = null
+  }
+  request.then(lock => {
+    if (lock.released) clear()
+    else lock.addEventListener('release', clear, {once:true})
+  }).catch(() => {
+    // Don't repeat a denied request on every tap during a game.
+    if (screenRequest === request) retryScreenAt = Date.now() + 30000
+    clear()
+  })
+}
+document.addEventListener('visibilitychange', () => document.hidden ? releaseScreen() : keepScreenOn())
+window.addEventListener('pagehide', releaseScreen)
+// A system release may occur while still visible. Retry on interaction.
+document.addEventListener('pointerdown', keepScreenOn, {passive:true})
+document.addEventListener('keydown', keepScreenOn)
+
 function showLock() {
   closeSettings()
   unlocked = false
+  releaseScreen()
   digits = ''
   active = 'locked'
   resetScreen()
@@ -112,6 +142,7 @@ async function enterDigit(key) {
   await startProgress(importProgress, showHome)
   checking = false
   unlocked = true
+  keepScreenOn()
   showHome()
 }
 async function importProgress() {

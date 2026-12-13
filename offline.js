@@ -1,10 +1,10 @@
-import {root, get, set, toast} from './common.js?v=ecaa4c7b66d6'
-import {showProgress} from './progress.js?v=ecaa4c7b66d6'
-import {saveModel} from './model-cache.js?v=ecaa4c7b66d6'
-import {clearModelCache} from './voice.js?v=ecaa4c7b66d6'
-import {watchUpdates, renderUpdate, updating} from './updates.js?v=ecaa4c7b66d6'
+import {root, get, set, toast} from './common.js?v=2e246cb9cb62'
+import {showProgress} from './progress.js?v=2e246cb9cb62'
+import {saveModel} from './model-cache.js?v=2e246cb9cb62'
+import {clearModelCache} from './voice.js?v=2e246cb9cb62'
+import {watchUpdates, renderUpdate, updating} from './updates.js?v=2e246cb9cb62'
 
-const version = 'ecaa4c7b66d6'
+const version = '2e246cb9cb62'
 const service = navigator.serviceWorker
 let registration
 const offlineRelease = get('offlineRelease', '')
@@ -13,11 +13,11 @@ let hint = '', progress = null
 const labels = {idle:'离线下载', paused:'继续下载', preparing:'正在准备', checking:'正在检查', clearing:'正在清理', model:'跟读模型', downloading:'正在下载', saved:'已离线保存', error:'点击重试'}
 const busy = () => ['preparing','checking','clearing','model','downloading'].includes(state)
 // Only a successful integrity check and model assembly can mark a download complete.
-const percentSaved = ({saved, total}) => Math.min(99, Math.floor(100 * saved / total))
+const percentSaved = ({saved, total}) => Math.min(99.99, Math.floor(10000 * saved / total) / 100)
 
 // Start installing at page load. Only download the full library after confirmation.
 function registerOffline() {
-  registration = service.register('./sw.js?v=ecaa4c7b66d6', {updateViaCache:'none'}).catch(() => null)
+  registration = service.register('./sw.js?v=2e246cb9cb62', {updateViaCache:'none'}).catch(() => null)
 }
 
 export function startServices() {
@@ -113,13 +113,14 @@ find('clear-resources').onclick = async () => {
 
 function render() {
   renderUpdate(busy() || !panel.hidden)
+  const label = labels[state] + (progress == null ? '' : ' ' + progress.toFixed(2) + '%')
   if (!panel.hidden) {
     find('check-resources').disabled = find('clear-resources').disabled = busy() || updating()
     find('close-settings').disabled = find('progress-tab').disabled = state === 'clearing'
     find('check-scope').textContent = get('offlineRelease', '')
       ? '核对全部离线文件，只补齐缺失或损坏的内容。'
       : '核对基础文件和已缓存的课程，只修复异常内容。'
-    const text = busy() ? (progress == null ? hint : labels[state] + ' ' + progress + '%') : clearError || report
+    const text = busy() ? (progress == null ? hint : label) : clearError || report
     find('resource-status').textContent = text
     find('resource-status').classList.toggle('issue', state === 'error' || !!clearError)
   }
@@ -129,7 +130,7 @@ function render() {
   button.disabled = busy() || updating()
   button.toggleAttribute('data-paused', updating())
   button.style.setProperty('--progress', (progress || 0) + '%')
-  button.querySelector('span').textContent = labels[state] + (progress == null ? '' : ' ' + progress + '%')
+  button.querySelector('span').textContent = label
   const note = find('offline-hint')
   if (note.textContent !== hint) note.textContent = hint
 }

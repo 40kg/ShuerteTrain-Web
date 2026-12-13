@@ -1,6 +1,6 @@
-import {root, home, onLeave, onBack, get, set, sound, play, stop, audioChannel, esc, toast} from './common.js?v=ecaa4c7b66d6'
-import {prepareModel, recognize} from './voice.js?v=ecaa4c7b66d6'
-import {viewDelta} from './orientation.js?v=ecaa4c7b66d6'
+import {root, home, onLeave, onBack, get, set, sound, play, stop, audioChannel, esc, toast} from './common.js?v=2e246cb9cb62'
+import {prepareModel, recognize} from './voice.js?v=2e246cb9cb62'
+import {viewDelta} from './orientation.js?v=2e246cb9cb62'
 
 const booksPath = './assets/english/books/'
 const loops = {POEM: '整本循环', LINE: '单句循环', ALL: '全部循环', SELECTED: '选中循环'}
