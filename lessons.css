@@ -214,6 +214,7 @@
 .ls-recite .ls-row { line-break: strict; line-height: 1.2; }
 .ls-page .ls-section-title:disabled { opacity: 1; cursor: default; }
 .ls-english nav { scroll-padding-top: 60px; }
+.ls-english .ls-jump { min-width: 0; overflow-wrap: anywhere; }
 }
 @supports not (container-type: size) {
 .ls-page {
@@ -431,4 +432,5 @@
 .ls-recite .ls-row { line-break: strict; line-height: 1.2; }
 .ls-page .ls-section-title:disabled { opacity: 1; cursor: default; }
 .ls-english nav { scroll-padding-top: 60px; }
+.ls-english .ls-jump { min-width: 0; overflow-wrap: anywhere; }
 }

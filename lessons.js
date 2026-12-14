@@ -1,5 +1,5 @@
-import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=2e246cb9cb62'
-import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=2e246cb9cb62'
+import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=3dcda4d65c9c'
+import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=3dcda4d65c9c'
 
 function ruby(part) {
   const notes = part.hint.split(/\s+/)
@@ -96,9 +96,12 @@ export async function lessons(mode) {
   const modeKey = poetry ? 'recite_mode' : 'english_mode'
   const selectedKey = poetry ? 'recite_selected' : 'english_selected'
   const selected = new Set(get(selectedKey, []))
+  const checkedUnits = english ? new Set(get('english_checked_units', [])) : selected
+  const unitCount = () => book.units.filter(u => checkedUnits.has(u.id)).length
   const save = () => set(selectedKey, [...selected])
   const labels = { POEM: poetry ? '整首循环' : '整课循环', LINE: '单句循环', ALL: '全部循环',
     SELECTED: poetry ? '选中循环' : chinese ? '必背循环' : '合集循环' }
+  if (english) labels.UNITS = '选中循环'
   let loop = get(modeKey, 'POEM')
   if (!Object.prototype.hasOwnProperty.call(labels, loop)) loop = 'POEM'
   let repeat = english && (get('english_repeat_line', false) || loop === 'LINE')
@@ -136,7 +139,7 @@ export async function lessons(mode) {
     if (!poetry) {
       migrateSelections(book, selected)
       save()
-      if (loop === 'SELECTED' && !chosen().length) loop = 'POEM'
+      if ((loop === 'SELECTED' && !chosen().length) || (loop === 'UNITS' && !unitCount())) loop = 'POEM'
     }
     draft = custom = null
     collection = false
@@ -166,11 +169,11 @@ export async function lessons(mode) {
     }
     html += book.units.map(u => {
       if (chinese) return `<h3>${u.label}</h3>` + u.sections.map(s => entry(u, s.lines[0], esc(s.title))).join('')
-      if (english) return entry(u, u.lines[0], `<b>${u.label}</b><small>${esc(u.title)}</small>`)
-      const title = `<span class="ls-num">${u.index + 1}</span><span>${esc(u.title)}<small>${esc(u.author)}</small></span>`
-      const check = loop !== 'SELECTED' ? '' :
+      const title = english ? `<b>${u.label}</b><small>${esc(u.title)}</small>`
+        : `<span class="ls-num">${u.index + 1}</span><span>${esc(u.title)}<small>${esc(u.author)}</small></span>`
+      const check = !english && loop !== 'SELECTED' ? '' :
         `<button data-act="check:${u.index}" class="ls-check" aria-label="选择${esc(u.title)}"
-          aria-pressed="${selected.has(u.id)}">${selected.has(u.id) ? '✓' : ''}</button>`
+          aria-pressed="${checkedUnits.has(u.id)}">${checkedUnits.has(u.id) ? '✓' : ''}</button>`
       return '<div class="ls-nav-row">' + entry(u, u.lines[0], title) + check + '</div>'
     }).join('')
     nav.innerHTML = html
@@ -241,6 +244,7 @@ export async function lessons(mode) {
       : button('pick', draft ? '取消' : chinese ? '选背诵' : '选内容', 'ls-pick')
     find('.ls-tools').innerHTML = poetry || collection ? '' :
       button('collection', collectionName + (count ? ' · ' + count + ' 句' : ''), 'ls-pick')
+      + (english ? button('play-units', '播放选中 (' + unitCount() + ')', 'ls-pick', !unitCount() || !!draft) : '')
       + (english && count ? button('play-list', '播放合集', 'primary') : '')
     page.classList.toggle('ls-no-notes', !showNotes)
     page.classList.toggle('ls-picking', !!draft)
@@ -330,6 +334,7 @@ export async function lessons(mode) {
   function queue() {
     if (custom) return custom
     if (repeat || loop === 'LINE') return [current]
+    if (loop === 'UNITS') return all.filter(s => checkedUnits.has(s.unit.id))
     if (loop === 'SELECTED') return chosen()
     return loop === 'ALL' ? all : current.unit.lines
   }
@@ -393,6 +398,13 @@ export async function lessons(mode) {
     } else home()
   }
 
+  function selectUnitLoop() {
+    repeat = false
+    set('english_repeat_line', false)
+    custom = null
+    changeLoop('UNITS')
+  }
+
   function action(cmd, i, j) {
     const u = current.unit
     switch (cmd) {
@@ -403,7 +415,7 @@ export async function lessons(mode) {
         return
       case 'book': return openBook(books[i])
       case 'jump': {
-        const resume = playing && !custom && !chinese
+        const resume = playing && !custom && !chinese && (loop !== 'UNITS' || checkedUnits.has(book.units[i].id))
         showMenu(false)
         draft = custom = null
         if (!poetry && loop === 'SELECTED') changeLoop('POEM')
@@ -413,11 +425,15 @@ export async function lessons(mode) {
         return
       }
       case 'check': {
-        pause()
-        toggle(selected, book.units[i].id)
-        save()
+        halt()
+        toggle(checkedUnits, book.units[i].id)
+        if (english) {
+          set('english_checked_units', [...checkedUnits])
+          if (unitCount()) selectUnitLoop()
+          else changeLoop('POEM')
+        } else save()
         const check = find(`[data-act="check:${i}"]`)
-        const checked = selected.has(book.units[i].id)
+        const checked = checkedUnits.has(book.units[i].id)
         check.textContent = checked ? '✓' : ''
         check.setAttribute('aria-pressed', String(checked))
         break
@@ -460,6 +476,10 @@ export async function lessons(mode) {
         collection = true
         draft = custom = null
         return render()
+      case 'play-units':
+        selectUnitLoop()
+        showMenu(false)
+        return move(queue()[0], true)
       case 'play-list':
         halt()
         collection = repeat = false
@@ -496,7 +516,12 @@ export async function lessons(mode) {
           }
           renderNav()
         } else {
-          if (loop === 'SELECTED') halt()
+          if (english && loop === 'ALL' && unitCount()) {
+            halt()
+            selectUnitLoop()
+            break
+          }
+          if (loop === 'SELECTED' || loop === 'UNITS') halt()
           changeLoop(loop === 'POEM' ? 'ALL' : 'POEM')
         }
         break
