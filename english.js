@@ -1,6 +1,6 @@
-import {root, home, onLeave, onBack, get, set, sound, play, stop, audioChannel, esc, toast} from './common.js?v=3dcda4d65c9c'
-import {prepareModel, recognize} from './voice.js?v=3dcda4d65c9c'
-import {viewDelta} from './orientation.js?v=3dcda4d65c9c'
+import {root, home, onLeave, onBack, get, set, sound, play, stop, audioChannel, esc, toast} from './common.js?v=feb4d98a3374'
+import {prepareModel, recognize} from './voice.js?v=feb4d98a3374'
+import {viewDelta} from './orientation.js?v=feb4d98a3374'
 
 const booksPath = './assets/english/books/'
 const loops = {POEM: '整本循环', LINE: '单句循环', ALL: '全部循环', SELECTED: '选中循环'}
@@ -240,16 +240,21 @@ function bookshelf(lines) {
       <div class="en-lines">${page.indexes.map(i => {
         const s = current.segments[i]
         return `<div class="en-line" data-index="${i}">
-          <button class="en-say" aria-label="朗读第 ${i + 1} 句">♪</button>
           ${s.words.map((word, w) => `<button class="en-word" data-word="${w}">${esc(word)}</button>`).join(' ')}
+          <button class="en-say" aria-label="朗读第 ${i + 1} 句一次">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true">
+              <path fill="currentColor" d="M2 8h4l6-5v18l-6-5H2z"/>
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 8q4 4 0 8M18 5q7 7 0 14"/>
+            </svg>
+          </button>
           <small>${esc(s.zh)}</small>
         </div>`
       }).join('')}</div>`
     const image = one('.en-illustration img')
     if (image) image.onerror = () => { image.parentElement.textContent = '点击听本页朗读' }
-    one('.en-illustration').onclick = () => read(page.indexes[0])
+    one('.en-illustration').onclick = () => read(page.indexes[0], 'page')
     all('.en-line').forEach(line => {
-      line.onclick = e => read(+line.dataset.index, e.target.dataset.word === undefined ? -1 : +e.target.dataset.word)
+      line.onclick = e => read(+line.dataset.index, 'once', Number(e.target.dataset.word ?? -1))
     })
     one('.en-prev').disabled = number === 0
     one('.en-next').disabled = number === current.pages.length - 1
@@ -264,7 +269,7 @@ function bookshelf(lines) {
     one('.en-lines').classList.toggle('en-hide-zh', !chinese)
     one('.en-loop').textContent = loops[loop] + (loop === 'SELECTED' ? ' ' + count : '')
     one('.en-note').textContent = loop === 'SELECTED' && !count ? '勾选书名旁的方框，选择要反复听的绘本' :
-      '左右滑动翻页，点单词听发音，点插图朗读本页'
+      '点喇叭听一句，跟读后左右滑动翻页'
   }
 
   function mark() {
@@ -307,7 +312,7 @@ function bookshelf(lines) {
     timer = setTimeout(read, turned ? 1200 : 700)
   }
 
-  function read(line = index, word = -1) {
+  function read(line = index, mode = 'auto', word = -1) {
     halt()
     index = line
     const token = revision, segment = current.segments[index]
@@ -317,14 +322,16 @@ function bookshelf(lines) {
       toast('本句暂无录音')
       return
     }
-    reading = word === -1
+    reading = mode === 'auto'
     mark()
     const buttons = all('.en-active .en-word')
     const finish = () => {
       if (revision !== token) return
       cancelAnimationFrame(frame)
       if (reading) advance()
-      else {
+      else if (mode === 'page' && current.segments[index + 1]?.page === segment.page) {
+        timer = setTimeout(() => read(index + 1, 'page'), 700)
+      } else {
         halt()
         mark()
       }

@@ -123,7 +123,16 @@ button.en-cover {
 .en-line.en-active { background: var(--mint); }
 .en-line small { display: block; font-weight: normal; font-size: clamp(14px, 2.15cqmin, 20px); }
 .en-hide-zh small { display: none; }
-.en-reader .en-say { color: var(--green); padding: 0 .3em; font-size: .85em; }
+.en-reader .en-say {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: white;
+  background: var(--green);
+}
 .en-reader .en-word { color: inherit; font: inherit; }
 .en-reader .en-read, .en-reader .en-speaking { color: var(--accent); }
 .en-reader .en-speaking { background: var(--honey); }
@@ -431,7 +440,16 @@ button.en-cover {
 .en-line.en-active { background: var(--mint); }
 .en-line small { display: block; font-weight: normal; font-size: clamp(14px, 2.15vmin, 20px); }
 .en-hide-zh small { display: none; }
-.en-reader .en-say { color: var(--green); padding: 0 .3em; font-size: .85em; }
+.en-reader .en-say {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: white;
+  background: var(--green);
+}
 .en-reader .en-word { color: inherit; font: inherit; }
 .en-reader .en-read, .en-reader .en-speaking { color: var(--accent); }
 .en-reader .en-speaking { background: var(--honey); }

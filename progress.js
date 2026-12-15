@@ -1,5 +1,5 @@
-import {get, set, storedKeys, watchStorage, importSettings, toast} from './common.js?v=3dcda4d65c9c'
-import {refreshOrientation} from './orientation.js?v=3dcda4d65c9c'
+import {get, set, storedKeys, watchStorage, importSettings, toast} from './common.js?v=feb4d98a3374'
+import {refreshOrientation} from './orientation.js?v=feb4d98a3374'
 
 const format = 'shuerte-progress'
 const limit = 256 * 1024
