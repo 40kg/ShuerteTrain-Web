@@ -1,6 +1,6 @@
-import {root, home, onLeave, onBack, get, set, sound, play, stop, audioChannel, esc, toast} from './common.js?v=feb4d98a3374'
-import {prepareModel, recognize} from './voice.js?v=feb4d98a3374'
-import {viewDelta} from './orientation.js?v=feb4d98a3374'
+import {root, home, onLeave, onBack, get, set, sound, play, stop, audioChannel, esc, toast} from './common.js?v=be1d5467dcc8'
+import {prepareModel, recognize} from './voice.js?v=be1d5467dcc8'
+import {viewDelta} from './orientation.js?v=be1d5467dcc8'
 
 const booksPath = './assets/english/books/'
 const loops = {POEM: '整本循环', LINE: '单句循环', ALL: '全部循环', SELECTED: '选中循环'}
@@ -345,7 +345,7 @@ function bookshelf(lines) {
     const src = booksPath + current.key + '/' + String(index).padStart(2, '0') + '.m4a'
     if (word >= 0) buttons[word].classList.add('en-speaking')
     const from = word >= 0 ? Math.max(0, times[word][0] - .04) : undefined
-    const audio = play(src, finish, fail, {from})
+    const audio = play(src, finish, fail, {from, stallTimeout: reading ? 6000 : 0})
     let last = -1
     const tick = () => {
       if (revision !== token) return

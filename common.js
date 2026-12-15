@@ -108,8 +108,10 @@ root.addEventListener('error', event => {
 // Keep one element per channel so timed highlights follow the same clock
 // even when a failed media range request is retried as a complete file.
 export function audioChannel(player = new Audio()) {
-  let generation = 0, request, clip
+  let generation = 0, request, clip, watchdog
   function release() {
+    clearTimeout(watchdog)
+    player.ontimeupdate = null
     request?.abort()
     request = null
     if (clip) URL.revokeObjectURL(clip)
@@ -125,7 +127,7 @@ export function audioChannel(player = new Audio()) {
     }
     release()
   }
-  function play(src, onEnded, onError, {from, blob} = {}) {
+  function play(src, onEnded, onError, {from, blob, stallTimeout} = {}) {
     stop()
     const retry = repairURL(src)
     async function attempt(url, start, data) {
@@ -167,6 +169,24 @@ export function audioChannel(player = new Audio()) {
         if (data) clip = URL.createObjectURL(data)
         player.src = clip || url
         if (start) player.currentTime = start
+        // Interrupted playback can leave play() pending or pause without an error.
+        // Reuse the bounded full-file retry, including its generation checks.
+        if (stallTimeout) {
+          let position = -1
+          const monitor = () => {
+            if (token !== generation || position === player.currentTime) return
+            position = player.currentTime
+            clearTimeout(watchdog)
+            watchdog = setTimeout(() => {
+              if (token !== generation) return
+              if (player.ended) player.onended()
+              else if (position !== player.currentTime) monitor()
+              else fail()
+            }, stallTimeout)
+          }
+          player.ontimeupdate = monitor
+          monitor()
+        }
         await player.play()
       } catch (error) { fail(error) }
     }
