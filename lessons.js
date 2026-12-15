@@ -1,5 +1,5 @@
-import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=be1d5467dcc8'
-import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=be1d5467dcc8'
+import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=5fb69178066c'
+import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=5fb69178066c'
 
 function ruby(part) {
   const notes = part.hint.split(/\s+/)
@@ -30,11 +30,11 @@ function verses(lines, render) {
 }
 
 // Follow explicit song timings, falling back to the relative lengths of spoken lines.
-function progress(audio, line, element) {
+function progress(audio, line, element, block) {
   const rows = element.querySelectorAll('.ls-row')
   const contents = [...rows].map(row => row.querySelectorAll('ruby, .ls-word'))
   const total = line.parts.reduce((n, p) => n + p.text.length, 0)
-  let current = -1
+  let current = 0 // move() already scrolls to the first row.
   return () => {
     if (!Number.isFinite(audio.duration)) return
     const end = Math.max(.2, audio.duration - .3)
@@ -52,7 +52,7 @@ function progress(audio, line, element) {
     })
     if (current !== reading) {
       current = reading
-      rows[reading].scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+      rows[reading].scrollIntoView({ block, behavior: 'smooth' })
     }
   }
 }
@@ -320,7 +320,8 @@ export async function lessons(mode) {
     playing = autoplay && !document.hidden
     update()
     const first = element.querySelector('.ls-row')
-    first.scrollIntoView({ block: 'nearest', behavior: changed ? 'auto' : 'smooth' })
+    const block = english ? 'center' : 'nearest'
+    first.scrollIntoView({ block, behavior: changed ? 'auto' : 'smooth' })
     if (!playing) return
     highlighted = element
     element.classList.add('ls-sounding')
@@ -328,7 +329,7 @@ export async function lessons(mode) {
       pause()
       toast('这一段录音暂时无法播放，请联网后重试')
     })
-    timer = setInterval(progress(audio, line, element), 65)
+    timer = setInterval(progress(audio, line, element, block), 65)
   }
 
   function queue() {
