@@ -1,11 +1,11 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=5abc9f82438f'
-import {training} from './training.js?v=5abc9f82438f'
-import {lessons} from './lessons.js?v=5abc9f82438f'
-import {english} from './english.js?v=5abc9f82438f'
-import {reading} from './reading.js?v=5abc9f82438f'
-import {bindOrientation} from './orientation.js?v=5abc9f82438f'
-import {startProgress} from './progress.js?v=5abc9f82438f'
-import {startServices, bindOffline, closeSettings} from './offline.js?v=5abc9f82438f'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=3c4232af8972'
+import {training} from './training.js?v=3c4232af8972'
+import {lessons} from './lessons.js?v=3c4232af8972'
+import {english} from './english.js?v=3c4232af8972'
+import {reading} from './reading.js?v=3c4232af8972'
+import {bindOrientation} from './orientation.js?v=3c4232af8972'
+import {startProgress} from './progress.js?v=3c4232af8972'
+import {startServices, bindOffline, closeSettings} from './offline.js?v=3c4232af8972'
 
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
@@ -24,7 +24,7 @@ const groups = [
     ['alphabet','字母','大小写对照点读','Aa',training],
     ['english','英语课本','一年级上下册','book',lessons],
     ['books','绘本','有趣的字母系列','picture',english],
-    ['words','单词','六步闯关练习','ABC',english]
+    ['words','单词','六步闯关练习','words',english]
   ]]
 ]
 const paths = {
@@ -165,6 +165,7 @@ function art(name) {
   if (name === 'picture') return '<img class="little-bunny" src="./bunny.svg" alt="">'
   if (name === 'scroll') return '<div class="tile-scroll">春眠<br>不觉晓</div>'
   if (name === 'book') return '<div class="tile-book"><i></i><i></i><i></i></div>'
+  if (name === 'words') return '<div class="tile-words"><span>cat</span><span>dog</span></div>'
   return '<strong>' + name + '</strong>'
 }
 function showHome() {
