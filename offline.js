@@ -1,23 +1,22 @@
-import {root, get, set, toast} from './common.js?v=530010df4aef'
-import {showProgress} from './progress.js?v=530010df4aef'
-import {saveModel} from './model-cache.js?v=530010df4aef'
-import {clearModelCache} from './voice.js?v=530010df4aef'
-import {watchUpdates, renderUpdate, updating} from './updates.js?v=530010df4aef'
+import {root, get, set, toast} from './common.js?v=46ce678a4d55'
+import {showProgress} from './progress.js?v=46ce678a4d55'
+import {clearModelCache} from './voice.js?v=46ce678a4d55'
+import {watchUpdates, renderUpdate, updating} from './updates.js?v=46ce678a4d55'
 
-const version = '530010df4aef'
+const version = '46ce678a4d55'
 const service = navigator.serviceWorker
 let registration
 const offlineRelease = get('offlineRelease', '')
 let state = offlineRelease === version ? 'saved' : offlineRelease === 'incomplete' ? 'paused' : 'idle'
 let hint = '', progress = null
-const labels = {idle:'离线下载', paused:'继续下载', preparing:'正在准备', checking:'正在检查', clearing:'正在清理', model:'跟读模型', downloading:'正在下载', saved:'已离线保存', error:'点击重试'}
-const busy = () => ['preparing','checking','clearing','model','downloading'].includes(state)
-// Only a successful integrity check and model assembly can mark a download complete.
+const labels = {idle:'离线下载', paused:'继续下载', preparing:'正在准备', checking:'正在检查', clearing:'正在清理', downloading:'正在下载', saved:'已离线保存', error:'点击重试'}
+const busy = () => ['preparing','checking','clearing','downloading'].includes(state)
+// Only a successful integrity check can mark a download complete.
 const percentSaved = ({saved, total}) => Math.min(99.99, Math.floor(10000 * saved / total) / 100)
 
 // Start installing at page load. Only download the full library after confirmation.
 function registerOffline() {
-  registration = service.register('./sw.js?v=530010df4aef', {updateViaCache:'none'}).catch(() => null)
+  registration = service.register('./sw.js?v=46ce678a4d55', {updateViaCache:'none'}).catch(() => null)
 }
 
 export function startServices() {
@@ -146,7 +145,7 @@ async function requestDownload(manual = false) {
   if (busy() || updating()) return
   const prompt = state === 'saved' ? '重新检查全部离线资源并修复损坏或缺失的文件？'
     : state === 'paused' ? '继续下载离线内容？会保留已下载的文件，只补齐缺失或损坏的内容。建议连接 Wi-Fi。'
-    : '下载全部课本、朗读、绘本和跟读模型，约 137 MB。建议连接 Wi-Fi，并保持网页打开。'
+    : '下载全部课本、朗读和绘本，约 93 MB。建议连接 Wi-Fi，并保持网页打开。'
   const retry = state === 'error'
   if (!manual && !retry && !confirm(prompt)) return
   checking = manual || state === 'saved'
@@ -195,23 +194,6 @@ async function requestDownload(manual = false) {
       return show(checking ? 'checking' : 'downloading', hint, checking ? data.progress : percentSaved(data))
     }
     if (data.version !== version || data.count == null) return fail('网页版本已变化，请重新打开页面')
-    if (data.needsModel && !data.failed) {
-      const update = (percent, part) => {
-        if (finished) return
-        if (data.plan) {
-          if (part != null) data.plan.saved += data.plan.parts[part]
-          percent = percentSaved(data.plan)
-        }
-        watchProgress()
-        show('model', '正在分段保存跟读模型，请保持页面打开', percent)
-      }
-      update(null)
-      try {
-        await saveModel(update)
-        data.repaired++
-      } catch { data.failed++ }
-      if (finished) return
-    }
     if (data.failed) {
       if (full) set('offlineRelease', 'incomplete')
       return fail('有 ' + data.failed + ' 个文件未能保存，请检查网络和剩余空间后重试')

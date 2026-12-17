@@ -1,5 +1,5 @@
 # 单词闯关：一年级上册 · Word list 1。由 scripts/english/build_words.py 从 scripts/english/words/g1a.spec 生成，勿手改。
-# 语音由 Kokoro 82M v1.0（af_bella）按词表音标合成。
+# 语音由 Kokoro 82M v1.0（af_sarah）按词表音标合成。
 book	g1a	一年级上册 · Word list 1
 unit	u1	Unit 1
 word	grandma	（外）祖母；奶奶；外婆	ˈgrænmɑ	grand·ma	grand·ma	grand/græn/english/words/g1a/blocks/grandma.1.m4a/4 ma/mɑ/english/words/g1a/blocks/grandma.2.m4a	grand:祖辈 + ma:妈妈	english/words/g1a/grandma.m4a	grand·ma
@@ -38,7 +38,7 @@ word	dance	跳舞	dæns	dance	d·ance	d/d/english/words/sound/d.m4a ance/æns/en
 unit	u5	Unit 5
 word	dog	狗	dɔg	dog	d·og	d/d/english/words/sound/d.m4a o/ɔ/english/words/sound/open_o.m4a g/g/english/words/sound/g.m4a		english/words/g1a/dog.m4a	d·o·g
 word	cat	猫	kæt	cat	c·at	c/k/english/words/sound/k.m4a a/æ/english/words/sound/a.m4a t/t/english/words/sound/t.m4a		english/words/g1a/cat.m4a	c·a·t
-word	fish	鱼	fɪʃ	fish	f·ish	f/f/english/words/sound/f.m4a ish/ɪʃ/english/words/g1a/blocks/fish.2.m4a		english/words/g1a/fish.m4a	f·i·s·h
+word	fish	鱼	fɪʃ	fish	f·i·sh	f/f/english/words/sound/f.m4a i/ɪ/english/words/sound/i.m4a sh/ʃ/english/words/sound/sh.m4a		english/words/g1a/fish.m4a	f·i·s·h
 word	bird	鸟	bɝd	bird	b·ird	b/b/english/words/sound/b.m4a ird/ɝd/english/words/g1a/blocks/bird.2.m4a		english/words/g1a/bird.m4a	b·i·r·d
 word	hamster	仓鼠	ˈhæmstɚ	ham·ster	ham·ster	ham/hæm/english/words/g1a/blocks/hamster.1.m4a ster/stɚ/english/words/g1a/blocks/hamster.2.m4a		english/words/g1a/hamster.m4a	ham·ster
 word	tortoise	龟	ˈtɔrtəs	tor·toise	tor·toise	tor/tɔr/english/words/g1a/blocks/tortoise.1.m4a toise/təs/english/words/g1a/blocks/tortoise.2.m4a/4		english/words/g1a/tortoise.m4a	tor·toise

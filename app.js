@@ -1,11 +1,11 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=530010df4aef'
-import {training} from './training.js?v=530010df4aef'
-import {lessons} from './lessons.js?v=530010df4aef'
-import {english} from './english.js?v=530010df4aef'
-import {reading} from './reading.js?v=530010df4aef'
-import {bindOrientation} from './orientation.js?v=530010df4aef'
-import {startProgress} from './progress.js?v=530010df4aef'
-import {startServices, bindOffline, closeSettings} from './offline.js?v=530010df4aef'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=46ce678a4d55'
+import {training} from './training.js?v=46ce678a4d55'
+import {lessons} from './lessons.js?v=46ce678a4d55'
+import {english} from './english.js?v=46ce678a4d55'
+import {reading} from './reading.js?v=46ce678a4d55'
+import {bindOrientation} from './orientation.js?v=46ce678a4d55'
+import {startProgress} from './progress.js?v=46ce678a4d55'
+import {startServices, bindOffline, closeSettings} from './offline.js?v=46ce678a4d55'
 
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
@@ -24,7 +24,7 @@ const groups = [
     ['alphabet','字母','大小写对照点读','Aa',training],
     ['english','英语课本','一年级上下册','book',lessons],
     ['books','绘本','有趣的字母系列','picture',english],
-    ['words','单词','六步闯关练习','words',english]
+    ['words','单词','五步闯关练习','words',english]
   ]]
 ]
 const paths = {

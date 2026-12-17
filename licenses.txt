@@ -1,5 +1,2 @@
-vosk-browser 0.0.8 — Ciaran O'Reilly, Apache-2.0 (Apache-2.0.txt)
-Vosk small English model 0.15 — Copyright 2020 Alpha Cephei Inc, Apache-2.0 (Apache-2.0.txt)
-uuid 9.0.0 — MIT (uuid-LICENSE.txt)
 fflate 0.8.2 — MIT (fflate-LICENSE.txt)
 站酷快乐体 — SIL Open Font License (assets/fonts/zcool_kuaile_OFL.txt)

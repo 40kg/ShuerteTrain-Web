@@ -1,4 +1,4 @@
-import {get, set} from './common.js?v=530010df4aef'
+import {get, set} from './common.js?v=46ce678a4d55'
 
 const frame = document.querySelector('#frame')
 const stage = document.querySelector('#stage')

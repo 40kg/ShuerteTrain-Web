@@ -11,7 +11,8 @@ body,h1,h2,h3,p{margin:0}
 html,body,#app{width:100%;height:100%;overflow:hidden}
 #frame{position:fixed;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:hidden;overflow:clip}
 #stage{width:100%;height:100%;container:stage / size;transform-origin:top left}
-#app{--unit-width:1cqw}
+/* Keep individual letters visible in learning material, including fi, fl and ff. */
+#app{--unit-width:1cqw;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
 #app{overflow:auto;overscroll-behavior:contain;isolation:isolate}
 button,a,input,select{font:inherit;color:inherit;touch-action:manipulation}
 button{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.6em 1em;font-weight:650;cursor:pointer;user-select:none;transition:background-color .16s,transform .14s,box-shadow .14s}
@@ -29,7 +30,13 @@ button:active:not(:disabled){transform:translateY(2px)}
 .sky i:nth-child(2){left:89%;top:25%;transform:scale(1.5)}
 .sky i:nth-child(3){left:46%;top:9%;transform:scale(.65);opacity:.65}
 .brand{font:400 min(7.35cqw,98px,12cqh)/1.2 Happy,sans-serif;white-space:nowrap;letter-spacing:.03em;cursor:pointer;user-select:none;filter:drop-shadow(0 .062em 0 #517b642e) drop-shadow(0 .04em .02em #62846c26)}
-.brand span{display:inline-block;-webkit-text-stroke:.115em #fffef9;paint-order:stroke fill;transform:rotate(-8deg);color:#ef7553}
+/* Keep the outline behind the glyphs even in WebViews that ignore paint-order on text. */
+.brand span{
+  display:inline-block;transform:rotate(-8deg);color:#ef7553;
+  text-shadow:
+    -.056em 0 var(--paper),.056em 0 var(--paper),0 -.056em var(--paper),0 .056em var(--paper),
+    -.04em -.04em var(--paper),.04em -.04em var(--paper),-.04em .04em var(--paper),.04em .04em var(--paper);
+}
 .brand span:nth-child(2){transform:translateY(-.09em) rotate(5deg);color:#f5aa32}
 .brand span:nth-child(3){transform:translateY(.02em) rotate(-5deg);color:#eb7096}
 .brand span:nth-child(4){transform:translateY(-.07em) rotate(7deg);color:#50a8d8}
@@ -196,7 +203,8 @@ body,h1,h2,h3,p{margin:0}
 html,body,#app{width:100%;height:100%;overflow:hidden}
 #frame{position:fixed;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:hidden;overflow:clip}
 #stage{width:100%;height:100%;container:stage / size;transform-origin:top left}
-#app{--unit-width:1vw}
+/* Keep individual letters visible in learning material, including fi, fl and ff. */
+#app{--unit-width:1vw;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
 #app{overflow:auto;overscroll-behavior:contain;isolation:isolate}
 button,a,input,select{font:inherit;color:inherit;touch-action:manipulation}
 button{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.6em 1em;font-weight:650;cursor:pointer;user-select:none;transition:background-color .16s,transform .14s,box-shadow .14s}
@@ -214,7 +222,13 @@ button:active:not(:disabled){transform:translateY(2px)}
 .sky i:nth-child(2){left:89%;top:25%;transform:scale(1.5)}
 .sky i:nth-child(3){left:46%;top:9%;transform:scale(.65);opacity:.65}
 .brand{font:400 min(7.35vw,98px,12vh)/1.2 Happy,sans-serif;white-space:nowrap;letter-spacing:.03em;cursor:pointer;user-select:none;filter:drop-shadow(0 .062em 0 #517b642e) drop-shadow(0 .04em .02em #62846c26)}
-.brand span{display:inline-block;-webkit-text-stroke:.115em #fffef9;paint-order:stroke fill;transform:rotate(-8deg);color:#ef7553}
+/* Keep the outline behind the glyphs even in WebViews that ignore paint-order on text. */
+.brand span{
+  display:inline-block;transform:rotate(-8deg);color:#ef7553;
+  text-shadow:
+    -.056em 0 var(--paper),.056em 0 var(--paper),0 -.056em var(--paper),0 .056em var(--paper),
+    -.04em -.04em var(--paper),.04em -.04em var(--paper),-.04em .04em var(--paper),.04em .04em var(--paper);
+}
 .brand span:nth-child(2){transform:translateY(-.09em) rotate(5deg);color:#f5aa32}
 .brand span:nth-child(3){transform:translateY(.02em) rotate(-5deg);color:#eb7096}
 .brand span:nth-child(4){transform:translateY(-.07em) rotate(7deg);color:#50a8d8}

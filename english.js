@@ -1,10 +1,9 @@
-import {root, home, onLeave, onBack, get, set, sound, play, stop, audioChannel, esc, toast} from './common.js?v=530010df4aef'
-import {prepareModel, recognize} from './voice.js?v=530010df4aef'
-import {viewDelta} from './orientation.js?v=530010df4aef'
+import {root, home, onLeave, onBack, get, set, sound, play, stop, audioChannel, esc, toast} from './common.js?v=46ce678a4d55'
+import {viewDelta} from './orientation.js?v=46ce678a4d55'
 
 const booksPath = './assets/english/books/'
 const loops = {POEM: '整本循环', LINE: '单句循环', ALL: '全部循环', SELECTED: '选中循环'}
-const steps = [...'学读选拆拼写']
+const steps = [...'学选拆拼写']
 const one = selector => root.querySelector(selector)
 const all = selector => [...root.querySelectorAll(selector)]
 const backButton = '<button class="en-back">‹ 首页</button>'
@@ -410,7 +409,7 @@ function parseWords(lines) {
 function quest(lines) {
   const {id, title, words} = parseWords(lines)
   const mastered = new Set(get(id + '.mastered', []))
-  let index = get(id + '.index', 0), word, step, done, timer, passed, cancelMic, keyInput
+  let index = get(id + '.index', 0), word, step, done, timer, passed, keyInput
   const effect = audioChannel()
   const cue = name => {
     if (sound()) effect.play('./raw/sound_' + name + '.wav', null, () => {})
@@ -422,14 +421,12 @@ function quest(lines) {
     clearTimeout(timer)
     stop()
     effect.stop()
-    if (cancelMic) cancelMic()
-    cancelMic = keyInput = null
+    keyInput = null
   }
   const background = () => {
     if (!document.hidden) return
     stop()
     effect.stop()
-    if (cancelMic) cancelMic()
   }
   const keyboard = e => {
     if (!keyInput || e.ctrlKey || e.metaKey || e.altKey) return
@@ -445,7 +442,6 @@ function quest(lines) {
   })
   document.addEventListener('visibilitychange', background)
   document.addEventListener('keydown', keyboard)
-  Promise.resolve(prepareModel()).catch(() => {})
   root.innerHTML = `<section class="en-shell en-quest">
     <header>${backButton}<h2>单词闯关</h2><small>${esc(title)}</small></header>
     <div class="en-body">
@@ -468,18 +464,22 @@ function quest(lines) {
   one('.en-prev').onclick = () => openWord(index - 1)
   one('.en-next').onclick = () => {
     if (step === 0) done.add(0)
-    if (step === 5) openWord(index + 1)
+    if (step === steps.length - 1) openWord(index + 1)
     else openStep(step + 1)
   }
   const card = one('.en-content'), note = text => { one('.en-note').textContent = text }
 
   function renderList() {
-    one('.en-list').innerHTML = words.map((w, i) => {
+    const groups = []
+    words.forEach((w, i) => {
       const start = !i || words[i - 1].unit !== w.unit
       const got = mastered.has(w.text)
-      return `${start ? '<b>' + esc(w.unit) + '</b>' : ''}
-        <button class="${i === index ? 'primary' : got ? 'en-correct' : ''}">${got ? '✓ ' : ''}${esc(w.text)}</button>`
-    }).join('')
+      if (start) groups.push([`<b>${esc(w.unit)}</b>`])
+      groups[groups.length - 1].push(
+        `<button class="${i === index ? 'primary' : got ? 'en-correct' : ''}">${got ? '✓ ' : ''}${esc(w.text)}</button>`)
+    })
+    one('.en-list').innerHTML = groups.map(group =>
+      `<div class="en-unit">${group.join('')}</div>`).join('')
     all('.en-list button').forEach((btn, i) => { btn.onclick = () => openWord(i) })
     one('.en-list .primary').scrollIntoView({block: 'nearest', inline: 'center'})
     one('.en-foot small').textContent = `${index + 1} / ${words.length} · 已掌握 ${words.filter(w => mastered.has(w.text)).length} 个`
@@ -491,8 +491,8 @@ function quest(lines) {
       ${done.has(i) && i !== step ? '✓ ' : ''}${name}</button>`).join('')
     all('.en-steps button').forEach((btn, i) => { btn.onclick = () => openStep(i) })
     one('.en-prev').disabled = index <= 0
-    one('.en-next').disabled = step === 5 && index === words.length - 1
-    one('.en-next').textContent = step === 5 ? '下一个词 ›' : '下一步 ›'
+    one('.en-next').disabled = step === steps.length - 1 && index === words.length - 1
+    one('.en-next').textContent = step === steps.length - 1 ? '下一个词 ›' : '下一步 ›'
   }
 
   function openWord(i) {
@@ -510,23 +510,22 @@ function quest(lines) {
     passed = false
     renderSteps()
     note('')
-    const title = i < 3 ? bigWord() : `<b class="en-meaning">${esc(word.meaning)}</b>`
+    const title = i < 2 ? bigWord() : `<b class="en-meaning">${esc(word.meaning)}</b>`
     card.innerHTML = `${title}
       <div class="en-row en-ipa"><span>[${esc(word.ipa)}]</span><button class="en-hear">♪ 听读音</button></div>
-      ${i < 2 ? '<p class="en-meaning">' + esc(word.meaning) + '</p>' : ''}
+      ${i === 0 ? '<p class="en-meaning">' + esc(word.meaning) + '</p>' : ''}
       <div class="en-task"></div>`
     card.dataset.step = i
-    if (i < 3) one('.en-big').onclick = hear
+    if (i < 2) one('.en-big').onclick = hear
     one('.en-hear').onclick = hear
     const task = one('.en-task')
     if (i === 0) {
       if (word.memo) task.textContent = '记一记　' + word.memo.replaceAll(':', ' · ')
       note('点单词或「听读音」试听发音')
     }
-    if (i === 1) cancelMic = practiceReading(task, word, pass)
-    if (i === 2) choose(task)
-    if (i === 3 || i === 4) arrange(task, i === 3)
-    if (i === 5) write(task)
+    if (i === 1) choose(task)
+    if (i === 2 || i === 3) arrange(task, i === 2)
+    if (i === 4) write(task)
     one('.en-sheet').scrollTop = 0
     hear()
   }
@@ -543,25 +542,25 @@ function quest(lines) {
     passed = true
     done.add(step)
     renderSteps()
-    if (step === 5) {
+    if (step === steps.length - 1) {
       mastered.add(word.text)
       set(id + '.mastered', [...mastered])
       renderList()
     }
     cue('correct')
-    if (step !== 1) hear()
+    hear()
     const banner = document.createElement('strong')
     banner.className = 'en-cheer'
     banner.textContent = cheer
     card.append(banner)
-    timer = setTimeout(() => step === 5 ? finish() : openStep(step + 1), 1500)
+    timer = setTimeout(() => step === steps.length - 1 ? finish() : openStep(step + 1), 1500)
   }
 
   function finish() {
     cleanup()
     const missing = steps.filter((label, i) => !done.has(i))
     card.innerHTML = `${bigWord()}<p class="en-meaning">${esc(word.meaning)}</p>
-      <h3>${missing.length ? '会默写了，这个词记住啦！' : '六步闯关完成，这个词记住啦！'}</h3>
+      <h3>${missing.length ? '会默写了，这个词记住啦！' : '五步闯关完成，这个词记住啦！'}</h3>
       <button class="en-again">再练一遍</button>`
     one('.en-big').onclick = hear
     one('.en-again').onclick = () => openWord(index)
@@ -685,148 +684,4 @@ function quest(lines) {
   }
 
   openWord(index)
-}
-
-// Keep the recording button usable if a browser suspends its AudioContext. The
-// explicit stop action and six-second recording limit do not depend on this meter.
-function watchVolume(source, meter, finish) {
-  if (!window.AudioContext) return
-  let context, interval
-  try {
-    context = new AudioContext()
-    const input = context.createMediaStreamSource(source)
-    const analyser = context.createAnalyser()
-    input.connect(analyser)
-    const samples = new Uint8Array(analyser.fftSize)
-    let lastVoice = 0, peak = 0
-    interval = setInterval(() => {
-      analyser.getByteTimeDomainData(samples)
-      let power = 0
-      for (const sample of samples) power += (sample - 128) ** 2
-      const level = Math.min(1, Math.sqrt(power / samples.length) / 24)
-      peak = Math.max(peak, level)
-      meter.style.setProperty('--volume', Math.min(100, Math.round(level * 160)) + '%')
-      const now = performance.now()
-      if (level > Math.max(.08, peak * .25)) lastVoice = now
-      if (lastVoice && now - lastVoice > 1200) finish()
-    }, 80)
-  } catch { /* MediaRecorder can still work without a live level meter. */ }
-  return () => {
-    clearInterval(interval)
-    context?.close().catch(() => {})
-  }
-}
-
-// A recording lives only for the current attempt. The token also covers permission
-// prompts that may resolve after the learner has moved to another step or word.
-function practiceReading(task, word, pass) {
-  task.innerHTML = `
-    <button class="en-mic primary">点我跟读</button>
-    <p aria-live="polite">先听一遍原声，再点麦克风跟着读</p>
-    <div class="en-row">
-      <button class="en-replay" hidden>听听我读的</button>
-      <button class="en-self" hidden>我读对了</button>
-      <button class="en-skip" hidden>先跳过这一步</button>
-    </div>`
-  one('.en-note').textContent = '录音只在本机处理，离开即清除'
-  const mic = one('.en-mic'), replay = one('.en-replay'), self = one('.en-self')
-  const skip = one('.en-skip'), status = one('.en-task p'), next = one('.en-next')
-  const samples = [one('.en-big'), one('.en-hear')]
-  let version = 0, stream, recorder, timeout, url, tries = 0, releaseMeter
-  function release() {
-    clearTimeout(timeout)
-    releaseMeter?.()
-    releaseMeter = null
-    if (recorder?.state === 'recording') recorder.stop()
-    stream?.getTracks().forEach(t => t.stop())
-    recorder = stream = null
-    mic.textContent = '点我跟读'
-    mic.classList.remove('en-live')
-    mic.style.removeProperty('--volume')
-    samples.forEach(btn => { btn.disabled = false })
-  }
-  function reset() {
-    version++
-    release()
-    if (url) URL.revokeObjectURL(url)
-    url = null
-    replay.hidden = self.hidden = true
-    mic.disabled = false
-    status.textContent = '准备好后，点麦克风跟着读'
-  }
-  function unavailable() {
-    reset()
-    skip.hidden = false
-    status.textContent = '麦克风暂不可用，请允许录音或先跳过这一步'
-  }
-  function success() {
-    stop()
-    status.textContent = '读对了！'
-    mic.disabled = self.hidden = true
-    pass()
-  }
-  self.onclick = success
-  replay.onclick = () => play(url, undefined, audioError)
-  skip.onclick = () => next.click()
-  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-    unavailable()
-    mic.disabled = true
-  }
-  mic.onclick = async () => {
-    if (recorder) {
-      release()
-      return
-    }
-    stop()
-    reset()
-    const token = version
-    mic.disabled = true
-    status.textContent = '请允许使用麦克风'
-    try {
-      const source = await navigator.mediaDevices.getUserMedia({audio: true})
-      if (version !== token || document.hidden) {
-        source.getTracks().forEach(t => t.stop())
-        return
-      }
-      stream = source
-      const chunks = []
-      const rec = recorder = new MediaRecorder(stream)
-      rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data) }
-      rec.onerror = () => { if (token === version) unavailable() }
-      rec.onstop = async () => {
-        if (version !== token) return
-        release()
-        mic.disabled = true
-        const blob = new Blob(chunks, {type: rec.mimeType || chunks[0]?.type})
-        if (!blob.size) return unavailable()
-        url = URL.createObjectURL(blob)
-        replay.hidden = false
-        status.textContent = '正在本机识别…'
-        let correct
-        try { correct = await recognize(blob, word.text) } catch { correct = null }
-        if (version !== token) return
-        mic.disabled = false
-        if (correct === true) return success()
-        if (correct === false) {
-          tries++
-          status.textContent = '没听清，先听一遍原声，再试一次吧'
-          skip.hidden = tries < 2
-        } else {
-          status.textContent = '自动识别暂不可用，听听自己的录音，对照原声检查一下'
-          self.hidden = skip.hidden = false
-        }
-      }
-      rec.start()
-      mic.disabled = false
-      samples.forEach(btn => { btn.disabled = true })
-      mic.classList.add('en-live')
-      mic.textContent = '读好了'
-      status.textContent = '请读 ' + word.text + '，读完后点「读好了」'
-      releaseMeter = watchVolume(stream, mic, release)
-      timeout = setTimeout(release, 6000)
-    } catch {
-      if (version === token) unavailable()
-    }
-  }
-  return reset
 }
