@@ -170,3 +170,12 @@ line 每逢佳节倍思亲。 | měi féng jiā jié bèi sī qīn
 line 遥知兄弟登高处， | yáo zhī xiōng dì dēng gāo chù
 line 遍插茱萸少一人。 | biàn chā zhū yú shǎo yì rén
 end
+
+poem jing_ye_si
+title 静夜思 | jìng yè sī
+author [唐] 李白 | táng lǐ bái
+line 床前明月光， | chuáng qián míng yuè guāng
+line 疑是地上霜。 | yí shì dì shàng shuāng
+line 举头望明月， | jǔ tóu wàng míng yuè
+line 低头思故乡。 | dī tóu sī gù xiāng
+end

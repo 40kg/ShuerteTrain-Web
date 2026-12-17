@@ -1,5 +1,5 @@
-import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=5fb69178066c'
-import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=5fb69178066c'
+import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=5abc9f82438f'
+import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=5abc9f82438f'
 
 function ruby(part) {
   const notes = part.hint.split(/\s+/)
@@ -347,6 +347,10 @@ export async function lessons(mode) {
     const index = order.indexOf(current)
     const next = index < 0 ? order.find(s => all.indexOf(s) > all.indexOf(current)) || order[0]
       : order[(index + 1) % order.length]
+    // These clips were split within the pauses of one continuous reading.
+    if (poetry && current.unit.id === 'jing_ye_si' && next.unit === current.unit && next.index === current.index + 1) {
+      return move(next, true)
+    }
     const delay = next === current ? (poetry ? 1200 : 1500)
       : next.unit !== current.unit || next.index < current.index ? (poetry ? 1800 : 2000)
       : poetry ? 600 : 700
