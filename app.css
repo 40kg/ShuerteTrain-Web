@@ -28,37 +28,18 @@ button:active:not(:disabled){transform:translateY(2px)}
 .sky i:after{left:47%;width:33%;height:144%}
 .sky i:nth-child(2){left:89%;top:25%;transform:scale(1.5)}
 .sky i:nth-child(3){left:46%;top:9%;transform:scale(.65);opacity:.65}
-.gate{width:min(90cqw,1210px,156cqh);min-height:100%;margin:auto;display:grid;grid-template-columns:1.15fr 1fr;gap:7%;align-items:center;padding:4cqh 0}
-.mascot{display:grid;justify-items:center;gap:clamp(15px,3cqh,40px)}
-.mascot img{width:100%;max-height:53cqh;object-fit:contain}
 .brand{font:400 min(7.35cqw,98px,12cqh)/1.2 Happy,sans-serif;white-space:nowrap;letter-spacing:.03em;cursor:pointer;user-select:none;filter:drop-shadow(0 .062em 0 #517b642e) drop-shadow(0 .04em .02em #62846c26)}
 .brand span{display:inline-block;-webkit-text-stroke:.115em #fffef9;paint-order:stroke fill;transform:rotate(-8deg);color:#ef7553}
 .brand span:nth-child(2){transform:translateY(-.09em) rotate(5deg);color:#f5aa32}
 .brand span:nth-child(3){transform:translateY(.02em) rotate(-5deg);color:#eb7096}
 .brand span:nth-child(4){transform:translateY(-.07em) rotate(7deg);color:#50a8d8}
 .brand span:nth-child(5){transform:rotate(-5deg);color:#59ad6b}
-.pad{font-size:clamp(14px,min(2.3cqw,3.65cqh),32px);background:var(--paper);border:.14em solid #fff;border-radius:1.45em;padding:1.26em 1.4em 1.44em;box-shadow:0 .29em #d1e5d4,0 .7em 1.65em #48867126}
-.pad h2,.hub header button,.hub footer button,.hub footer a,.keypad button,.tile>i{display:flex;align-items:center;justify-content:center;gap:.48em}
-.pad h2{font-size:.92em;letter-spacing:.05em}
-.pad h2 svg{color:var(--green);width:1em;height:1em;stroke-width:2.25}
-.pins{display:flex;justify-content:center;gap:.9em;margin-top:1em}
-.pins i{height:.67em;width:.67em;border:.085em solid #abd2c4;border-radius:50%;background:#f1f7f0;transition:all .15s}
-.pins .filled{background:var(--green);border-color:var(--green);transform:scale(1.12)}
-.pin-error{display:grid;place-content:center;height:2.45em;color:#b4422d;font-size:.52em;font-weight:650}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}
-.keypad button{font-size:1.15em;line-height:1;background:#eaf6ed;border:1px solid #d5ebdf;color:#226856;box-shadow:0 .1em #cce4d6;padding:0;height:1.95em;border-radius:.46em;font-weight:650;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
-.keypad button[data-key="清空"],.keypad button[data-key="退格"]{font-weight:600;line-height:1.2;font-size:.61em;height:100%;color:#68817b;background:transparent;border-color:transparent;box-shadow:none}
-.keypad button[data-key="退格"] svg{width:1.6em;height:1.6em}
-.keypad button:active{background:#cdebd8;box-shadow:none}
+.hub header button,.hub footer button,.hub footer a,.tile>i{display:flex;align-items:center;justify-content:center;gap:.48em}
 .hub{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;gap:clamp(18px,5cqh,56px);padding:4cqh 0;width:min(93cqw,1170px);margin:auto}
 .hub header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%}
-#relock{justify-self:start}
-.view-actions{display:flex;align-items:center;gap:8px;justify-self:end;white-space:nowrap}
-#orientation,#repair{display:flex;align-items:center;gap:.38em;white-space:nowrap}
-#app>#orientation,#repair{position:fixed;top:12px;z-index:1;color:var(--green);background:#ffffffe6;border-radius:100px;border-color:white;font-size:clamp(14px,1.4cqw,20px);padding:.6em .9em}
-#app>#orientation{left:14px}
-#repair{right:14px}
-.hub .brand{font-size:clamp(38px,min(6.1cqw,9cqh),86px)}
+#orientation{justify-self:start;white-space:nowrap}
+#audio{justify-self:end;white-space:nowrap}
+.hub .brand{grid-column:2;font-size:clamp(38px,min(6.1cqw,9cqh),86px)}
 .hub header button,.hub footer button,.hub footer a{font-size:clamp(14px,1.4cqw,20px);color:var(--green);border:1px solid #ffffffca;background:#ffffffe6;border-radius:100px;box-shadow:0 4px 8px #58947d12;padding:.65em 1.05em;font-weight:650;text-decoration:none}
 .hub nav{display:flex;width:min(780px,94%);background:#fffdf5cc;border:2px solid white;border-radius:22px;padding:6px;gap:6px}
 .hub nav button{flex:1;padding:.56em 0;font-size:clamp(17px,2.1cqw,26px);background:transparent;border:0;border-radius:16px}
@@ -147,17 +128,11 @@ button:active:not(:disabled){transform:translateY(2px)}
 }
 @media (hover:hover){
   #resources-page>button:enabled:hover{border-color:var(--green);background:#f7fcf9}
-  .hub button:hover,.keypad button:hover{transform:translateY(-3px);filter:brightness(.98)}
+  .hub button:hover{transform:translateY(-3px);filter:brightness(.98)}
   .hub .tile:hover{border-color:var(--accent);transform:translateY(-5px)}
 }
 @container stage (max-aspect-ratio: 9/10){
   .sky{background-size:160% 35%,cover}
-  .gate{display:flex;flex-direction:column;justify-content:center;padding:4cqh 0 5cqh;gap:2cqh;width:100%}
-  .mascot{gap:1.4cqh}
-  .brand{font-size:min(13cqw,8cqh)}
-  .mascot img{width:auto;height:clamp(76px,21cqh,235px)}
-  .pad{font-size:clamp(17px,min(5.7cqw,3.45cqh),30px);width:min(87cqw,430px);padding:1.1em 1.25em 1.25em}
-  .keypad button{height:2.12em}
   .hub{width:min(92%,620px);gap:3.8cqh}
   .hub .brand{font-size:clamp(28px,8cqw,53px)}
   .hub header button{font-size:13px;padding:.65em .75em;gap:.16em}
@@ -178,15 +153,12 @@ button:active:not(:disabled){transform:translateY(2px)}
   .tiles.four .tile{padding:1.5cqh 5px;gap:.26em}
 }
 @container stage (max-width:610px){
-  .view-actions{gap:5px}
   .hub header:has(#orientation){grid-template-columns:auto 1fr auto}
-  .hub header:has(#orientation) #relock span,.hub header:has(#orientation) #audio span{display:none}
+  .hub header:has(#orientation) #audio span{display:none}
   .hub header:has(#orientation) button{min-height:38px;min-width:38px;padding:0 8px}
   .hub header:has(#orientation) .brand{justify-self:center;font-size:min(8cqw,9cqh,36px)}
 }
 @container stage (max-height:540px) and (orientation:landscape){
-  .gate{padding:2cqh 0;max-width:165cqh}
-  .pad{font-size:3.85cqh}
   .hub{padding:2cqh 0;gap:2.9cqh}
   .hub .brand{font-size:min(6cqw,9cqh)}
   .hub nav{padding:3px;border-radius:14px;width:70%}
@@ -194,9 +166,6 @@ button:active:not(:disabled){transform:translateY(2px)}
   .tile{font-size:4.5cqh;gap:.25em;padding:2cqh 4px;border-radius:18px}
   .tile-art{font-size:3.8cqh}
   .hub header button,.hub footer button,.hub footer a{font-size:clamp(13px,min(2.1cqw,3.6cqh),18px)}
-  #app>#orientation,#repair{top:6px;padding:.45em .75em}
-  #app>#orientation{left:8px}
-  #repair{right:8px}
 }
 @container stage (max-width:420px){
   .hub footer{gap:8px 5px}
@@ -244,37 +213,18 @@ button:active:not(:disabled){transform:translateY(2px)}
 .sky i:after{left:47%;width:33%;height:144%}
 .sky i:nth-child(2){left:89%;top:25%;transform:scale(1.5)}
 .sky i:nth-child(3){left:46%;top:9%;transform:scale(.65);opacity:.65}
-.gate{width:min(90vw,1210px,156vh);min-height:100%;margin:auto;display:grid;grid-template-columns:1.15fr 1fr;gap:7%;align-items:center;padding:4vh 0}
-.mascot{display:grid;justify-items:center;gap:clamp(15px,3vh,40px)}
-.mascot img{width:100%;max-height:53vh;object-fit:contain}
 .brand{font:400 min(7.35vw,98px,12vh)/1.2 Happy,sans-serif;white-space:nowrap;letter-spacing:.03em;cursor:pointer;user-select:none;filter:drop-shadow(0 .062em 0 #517b642e) drop-shadow(0 .04em .02em #62846c26)}
 .brand span{display:inline-block;-webkit-text-stroke:.115em #fffef9;paint-order:stroke fill;transform:rotate(-8deg);color:#ef7553}
 .brand span:nth-child(2){transform:translateY(-.09em) rotate(5deg);color:#f5aa32}
 .brand span:nth-child(3){transform:translateY(.02em) rotate(-5deg);color:#eb7096}
 .brand span:nth-child(4){transform:translateY(-.07em) rotate(7deg);color:#50a8d8}
 .brand span:nth-child(5){transform:rotate(-5deg);color:#59ad6b}
-.pad{font-size:clamp(14px,min(2.3vw,3.65vh),32px);background:var(--paper);border:.14em solid #fff;border-radius:1.45em;padding:1.26em 1.4em 1.44em;box-shadow:0 .29em #d1e5d4,0 .7em 1.65em #48867126}
-.pad h2,.hub header button,.hub footer button,.hub footer a,.keypad button,.tile>i{display:flex;align-items:center;justify-content:center;gap:.48em}
-.pad h2{font-size:.92em;letter-spacing:.05em}
-.pad h2 svg{color:var(--green);width:1em;height:1em;stroke-width:2.25}
-.pins{display:flex;justify-content:center;gap:.9em;margin-top:1em}
-.pins i{height:.67em;width:.67em;border:.085em solid #abd2c4;border-radius:50%;background:#f1f7f0;transition:all .15s}
-.pins .filled{background:var(--green);border-color:var(--green);transform:scale(1.12)}
-.pin-error{display:grid;place-content:center;height:2.45em;color:#b4422d;font-size:.52em;font-weight:650}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}
-.keypad button{font-size:1.15em;line-height:1;background:#eaf6ed;border:1px solid #d5ebdf;color:#226856;box-shadow:0 .1em #cce4d6;padding:0;height:1.95em;border-radius:.46em;font-weight:650;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
-.keypad button[data-key="清空"],.keypad button[data-key="退格"]{font-weight:600;line-height:1.2;font-size:.61em;height:100%;color:#68817b;background:transparent;border-color:transparent;box-shadow:none}
-.keypad button[data-key="退格"] svg{width:1.6em;height:1.6em}
-.keypad button:active{background:#cdebd8;box-shadow:none}
+.hub header button,.hub footer button,.hub footer a,.tile>i{display:flex;align-items:center;justify-content:center;gap:.48em}
 .hub{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;gap:clamp(18px,5vh,56px);padding:4vh 0;width:min(93vw,1170px);margin:auto}
 .hub header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%}
-#relock{justify-self:start}
-.view-actions{display:flex;align-items:center;gap:8px;justify-self:end;white-space:nowrap}
-#orientation,#repair{display:flex;align-items:center;gap:.38em;white-space:nowrap}
-#app>#orientation,#repair{position:fixed;top:12px;z-index:1;color:var(--green);background:#ffffffe6;border-radius:100px;border-color:white;font-size:clamp(14px,1.4vw,20px);padding:.6em .9em}
-#app>#orientation{left:14px}
-#repair{right:14px}
-.hub .brand{font-size:clamp(38px,min(6.1vw,9vh),86px)}
+#orientation{justify-self:start;white-space:nowrap}
+#audio{justify-self:end;white-space:nowrap}
+.hub .brand{grid-column:2;font-size:clamp(38px,min(6.1vw,9vh),86px)}
 .hub header button,.hub footer button,.hub footer a{font-size:clamp(14px,1.4vw,20px);color:var(--green);border:1px solid #ffffffca;background:#ffffffe6;border-radius:100px;box-shadow:0 4px 8px #58947d12;padding:.65em 1.05em;font-weight:650;text-decoration:none}
 .hub nav{display:flex;width:min(780px,94%);background:#fffdf5cc;border:2px solid white;border-radius:22px;padding:6px;gap:6px}
 .hub nav button{flex:1;padding:.56em 0;font-size:clamp(17px,2.1vw,26px);background:transparent;border:0;border-radius:16px}
@@ -363,17 +313,11 @@ button:active:not(:disabled){transform:translateY(2px)}
 }
 @media (hover:hover){
   #resources-page>button:enabled:hover{border-color:var(--green);background:#f7fcf9}
-  .hub button:hover,.keypad button:hover{transform:translateY(-3px);filter:brightness(.98)}
+  .hub button:hover{transform:translateY(-3px);filter:brightness(.98)}
   .hub .tile:hover{border-color:var(--accent);transform:translateY(-5px)}
 }
 @media(max-aspect-ratio: 9/10){
   .sky{background-size:160% 35%,cover}
-  .gate{display:flex;flex-direction:column;justify-content:center;padding:4vh 0 5vh;gap:2vh;width:100%}
-  .mascot{gap:1.4vh}
-  .brand{font-size:min(13vw,8vh)}
-  .mascot img{width:auto;height:clamp(76px,21vh,235px)}
-  .pad{font-size:clamp(17px,min(5.7vw,3.45vh),30px);width:min(87vw,430px);padding:1.1em 1.25em 1.25em}
-  .keypad button{height:2.12em}
   .hub{width:min(92%,620px);gap:3.8vh}
   .hub .brand{font-size:clamp(28px,8vw,53px)}
   .hub header button{font-size:13px;padding:.65em .75em;gap:.16em}
@@ -394,15 +338,12 @@ button:active:not(:disabled){transform:translateY(2px)}
   .tiles.four .tile{padding:1.5vh 5px;gap:.26em}
 }
 @media(max-width:610px){
-  .view-actions{gap:5px}
   .hub header:has(#orientation){grid-template-columns:auto 1fr auto}
-  .hub header:has(#orientation) #relock span,.hub header:has(#orientation) #audio span{display:none}
+  .hub header:has(#orientation) #audio span{display:none}
   .hub header:has(#orientation) button{min-height:38px;min-width:38px;padding:0 8px}
   .hub header:has(#orientation) .brand{justify-self:center;font-size:min(8vw,9vh,36px)}
 }
 @media(max-height:540px) and (orientation:landscape){
-  .gate{padding:2vh 0;max-width:165vh}
-  .pad{font-size:3.85vh}
   .hub{padding:2vh 0;gap:2.9vh}
   .hub .brand{font-size:min(6vw,9vh)}
   .hub nav{padding:3px;border-radius:14px;width:70%}
@@ -410,9 +351,6 @@ button:active:not(:disabled){transform:translateY(2px)}
   .tile{font-size:4.5vh;gap:.25em;padding:2vh 4px;border-radius:18px}
   .tile-art{font-size:3.8vh}
   .hub header button,.hub footer button,.hub footer a{font-size:clamp(13px,min(2.1vw,3.6vh),18px)}
-  #app>#orientation,#repair{top:6px;padding:.45em .75em}
-  #app>#orientation{left:8px}
-  #repair{right:8px}
 }
 @media(max-width:420px){
   .hub footer{gap:8px 5px}

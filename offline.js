@@ -1,10 +1,10 @@
-import {root, get, set, toast} from './common.js?v=3c4232af8972'
-import {showProgress} from './progress.js?v=3c4232af8972'
-import {saveModel} from './model-cache.js?v=3c4232af8972'
-import {clearModelCache} from './voice.js?v=3c4232af8972'
-import {watchUpdates, renderUpdate, updating} from './updates.js?v=3c4232af8972'
+import {root, get, set, toast} from './common.js?v=530010df4aef'
+import {showProgress} from './progress.js?v=530010df4aef'
+import {saveModel} from './model-cache.js?v=530010df4aef'
+import {clearModelCache} from './voice.js?v=530010df4aef'
+import {watchUpdates, renderUpdate, updating} from './updates.js?v=530010df4aef'
 
-const version = '3c4232af8972'
+const version = '530010df4aef'
 const service = navigator.serviceWorker
 let registration
 const offlineRelease = get('offlineRelease', '')
@@ -17,7 +17,7 @@ const percentSaved = ({saved, total}) => Math.min(99.99, Math.floor(10000 * save
 
 // Start installing at page load. Only download the full library after confirmation.
 function registerOffline() {
-  registration = service.register('./sw.js?v=3c4232af8972', {updateViaCache:'none'}).catch(() => null)
+  registration = service.register('./sw.js?v=530010df4aef', {updateViaCache:'none'}).catch(() => null)
 }
 
 export function startServices() {
@@ -70,10 +70,10 @@ find('progress-tab').onclick = () => {
 }
 
 export function bindOffline() {
-  const button = find('settings') || find('repair')
+  const button = find('settings')
   button.onclick = () => {
-    find('resource-title').textContent = button.id === 'settings' ? '设置' : '资源修复'
-    find('settings-tabs').hidden = button.id !== 'settings' || !service
+    find('resource-title').textContent = '设置'
+    find('settings-tabs').hidden = !service
     selectPage(!service)
     panel.hidden = false
     root.inert = true
@@ -92,7 +92,7 @@ export function closeSettings() {
   find('settings-tabs').hidden = true
   find('progress-page').hidden = true
   render()
-  const button = find('settings') || find('repair')
+  const button = find('settings')
   button?.focus()
   return true
 }
