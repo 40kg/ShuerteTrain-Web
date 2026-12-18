@@ -1,12 +1,15 @@
-import {root, home, onLeave, get, set, toast, esc} from './common.js?v=1bbe6106396d';
-import {Unzip, UnzipInflate} from './fflate.js?v=1bbe6106396d';
+import {root, home, onLeave, get, set, toast, esc} from './common.js?v=32a795648b2b';
+import {Unzip, UnzipInflate} from './fflate.js?v=32a795648b2b';
 
 const maxBook = 450 * 1024 * 1024;
 const txtName = 'animal_escape.txt';
 const entryName = /^(?:chapters\.txt|(?:scan|text)-\d{2}\.html|cues-\d{2}\.json|audio-\d{2}\.m4a|pages\/\d{3}\.jpg)$/;
 const legacyTitle = '动物大逃亡';
+const previewId = 'animal-escape-preview';
+const animalPreview = {title: legacyTitle, titles: ['书籍介绍'], preview: true};
 const two = value => String(value).padStart(2, '0');
 const clock = s => Math.floor(s / 60) + ':' + two(Math.floor(s % 60));
+const bookTitle = title => !title || title === '动物大逃亡·离线书包' || title === 'animal_escape' ? legacyTitle : title;
 
 function validText(text) {
   if (!text.trim() || text.length > 300000) throw Error('请选择非空、30 万字以内的 UTF-8 TXT 文件');
@@ -60,7 +63,7 @@ async function unpack(file, signal, progress) {
   const metadata = manifest ? JSON.parse(await manifest.text()) : {};
   const title = typeof metadata?.title === 'string' ? metadata.title.trim() : '';
   return {
-    files, titles, title: (title || file.name.slice(0, -4)).slice(0, 120),
+    files, titles, title: bookTitle((title || file.name.slice(0, -4)).slice(0, 120)),
     grade: [1, 2].includes(metadata?.grade) ? metadata.grade : 0,
     synthetic: metadata?.audio === 'synthetic'
   };
@@ -249,22 +252,23 @@ export async function reading() {
     content.innerHTML = `<div class="rd-shelf">
       ${[1, 2, 0].map(grade => {
         const books = catalog.filter(book => book.grade === grade);
-        if (grade === 0 && current) books.unshift({id: 'current', title: current.title || legacyTitle});
+        if (grade === 0) {
+          const imported = catalog.some(book => bookTitle(book.title) === legacyTitle);
+          const currentTitle = current && bookTitle(current.title);
+          if (currentTitle && !(imported && currentTitle === legacyTitle)) {
+            books.unshift({id: 'current', title: currentTitle});
+          }
+          if (!imported && currentTitle !== legacyTitle) {
+            books.unshift({id: previewId, title: legacyTitle, preview: true});
+          }
+        }
         if (!books.length) return '';
         return `<section><h3>${grades[grade]}</h3><div class="rd-books">
-          ${books.map(book => `<button data-book="${esc(book.id)}"><strong>${esc(book.title)}</strong>
-            ${book.audio ? `<small>${book.synthetic ? '合成朗读' : '有朗读'}</small>` : ''}</button>`).join('')}
+          ${books.map(book => `<button data-book="${esc(book.id)}"><strong>${esc(bookTitle(book.title))}</strong>
+            ${book.preview ? '<small>试读</small>' :
+              book.audio ? `<small>${book.synthetic ? '合成朗读' : '有朗读'}</small>` : ''}</button>`).join('')}
           </div></section>`;
       }).join('')}
-      ${current ? '' : `<div class="rd-intro">
-        <img src="./cover.jpg" alt="动物大逃亡封面">
-        <div><h3>动物大逃亡</h3><p>米拉·洛贝 著　郑高凤 译　新蕾出版社</p>
-          <div class="rd-links">
-            <a href="https://ireader.com.cn/index.php?ca=bookdetail.index&amp;bid=11685275" target="_blank" rel="noopener noreferrer">掌阅电子版 ↗</a>
-            <a href="https://ireader.com.cn/index.php?ca=Chapter.Index&amp;bid=11685275&amp;cid=3" target="_blank" rel="noopener noreferrer">试读第一章 · 动物园 ↗</a>
-          </div>
-        </div>
-      </div>`}
       <p class="rd-hint">支持批量导入 ZIP 书包和 UTF-8 TXT。书目只保存在此浏览器或 App。</p>
     </div>`;
     content.querySelectorAll('[data-book]').forEach(button => {
@@ -276,7 +280,7 @@ export async function reading() {
   async function openBook(id) {
     const token = ++generation;
     try {
-      const book = id === 'current' ? current : await bookStorage(id);
+      const book = id === previewId ? animalPreview : id === 'current' ? current : await bookStorage(id);
       if (token !== generation) return;
       if (book) display(book, id);
       else showShelf();
@@ -293,13 +297,8 @@ export async function reading() {
     set('reading.open', id);
     progressPrefix = id === 'current' ? '' : 'reading.' + id + '.';
     shelfButton.hidden = false;
-    heading.textContent = book.title || legacyTitle;
-    if (book.text) {
-      content.innerHTML = '<article class="rd-page"></article>';
-      $('.rd-page').textContent = book.text;
-      return;
-    }
-    const titles = book.titles;
+    heading.textContent = bookTitle(book.title);
+    const titles = book.titles || ['正文'];
     content.innerHTML = `<div class="rd-layout">
       <nav>${titles.map((name, i) => `<button data-ch="${i}">${esc(name)}</button>`).join('')}</nav>
       <div class="rd-main">
@@ -339,6 +338,22 @@ export async function reading() {
       const suffix = two(index);
       page.textContent = '正在打开…';
       transport.hidden = toggle.hidden = true;
+      if (book.preview) {
+        page.innerHTML = `<div class="rd-intro">
+          <img src="./cover.jpg" alt="动物大逃亡封面">
+          <div><p>米拉·洛贝 著　郑高凤 译　新蕾出版社</p>
+            <div class="rd-links">
+              <a href="https://ireader.com.cn/index.php?ca=bookdetail.index&amp;bid=11685275" target="_blank" rel="noopener noreferrer">掌阅电子版 ↗</a>
+              <a href="https://ireader.com.cn/index.php?ca=Chapter.Index&amp;bid=11685275&amp;cid=3" target="_blank" rel="noopener noreferrer">试读第一章 · 动物园 ↗</a>
+            </div>
+          </div>
+        </div>`;
+        return;
+      }
+      if (book.text) {
+        page.textContent = book.text;
+        return;
+      }
       const [text, scan, cues, audio] = await Promise.all([
         read('text-' + suffix + '.html'), read('scan-' + suffix + '.html'),
         Promise.resolve(read('cues-' + suffix + '.json')).then(readCues), nextTrack || read('audio-' + suffix + '.m4a')
@@ -448,12 +463,14 @@ export async function reading() {
         if (/\.txt$/i.test(file.name)) {
           if (file.size > 1200003) throw Error('TXT 正文不能超过 30 万字');
           const text = new TextDecoder('utf-8', {fatal: true}).decode(await file.arrayBuffer());
-          book = {text: validText(text), title: file.name.slice(0, -4).slice(0, 120), grade: 0};
+          book = {text: validText(text), title: bookTitle(file.name.slice(0, -4).slice(0, 120)), grade: 0};
         } else if (/\.zip$/i.test(file.name)) {
           book = await unpack(file, signal, percent => { openFile.textContent = label + ' · ' + percent + '%'; });
         } else throw Error('请选择 TXT 文件或 ZIP 书包');
         if (signal.aborted) return;
-        const id = 'book:' + book.grade + ':' + book.title;
+        const known = book.title === legacyTitle &&
+          catalog.find(entry => entry.grade === book.grade && bookTitle(entry.title) === legacyTitle);
+        const id = known?.id || 'book:' + book.grade + ':' + book.title;
         await bookStorage(id, book);
         imported++;
         last = {book, id};
