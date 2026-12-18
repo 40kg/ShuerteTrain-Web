@@ -1,5 +1,5 @@
-import {root, home, onLeave, get, set, toast, esc} from './common.js?v=41a8b5606faa';
-import {Unzip, UnzipInflate} from './fflate.js?v=41a8b5606faa';
+import {root, home, onLeave, get, set, toast, esc} from './common.js?v=f1a52162d46f';
+import {Unzip, UnzipInflate} from './fflate.js?v=f1a52162d46f';
 
 const maxBook = 450 * 1024 * 1024;
 const txtName = 'animal_escape.txt';

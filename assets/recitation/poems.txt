@@ -179,3 +179,21 @@ line 疑是地上霜。 | yí shì dì shàng shuāng
 line 举头望明月， | jǔ tóu wàng míng yuè
 line 低头思故乡。 | dī tóu sī gù xiāng
 end
+
+poem wang_lu_shan_pu_bu
+title 望庐山瀑布 | wàng lú shān pù bù
+author [唐] 李白 | táng lǐ bái
+line 日照香炉生紫烟， | rì zhào xiāng lú shēng zǐ yān
+line 遥看瀑布挂前川， | yáo kàn pù bù guà qián chuān
+line 飞流直下三千尺。 | fēi liú zhí xià sān qiān chǐ
+line 疑是银河落九天。 | yí shì yín hé luò jiǔ tiān
+end
+
+poem zeng_wang_lun
+title 赠汪伦 | zèng wāng lún
+author [唐] 李白 | táng lǐ bái
+line 李白乘舟将欲行， | lǐ bái chéng zhōu jiāng yù xíng
+line 忽闻岸上踏歌声。 | hū wén àn shàng tà gē shēng
+line 桃花潭水深千尺， | táo huā tán shuǐ shēn qiān chǐ
+line 不及汪伦送我情。 | bù jí wāng lún sòng wǒ qíng
+end
