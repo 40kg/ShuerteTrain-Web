@@ -1,5 +1,5 @@
-import {root, home, onLeave, get, set, toast, esc} from './common.js?v=32a795648b2b';
-import {Unzip, UnzipInflate} from './fflate.js?v=32a795648b2b';
+import {root, home, onLeave, get, set, toast, esc} from './common.js?v=5cb34a01ebfb';
+import {Unzip, UnzipInflate} from './fflate.js?v=5cb34a01ebfb';
 
 const maxBook = 450 * 1024 * 1024;
 const txtName = 'animal_escape.txt';
@@ -10,6 +10,15 @@ const animalPreview = {title: legacyTitle, titles: ['书籍介绍'], preview: tr
 const two = value => String(value).padStart(2, '0');
 const clock = s => Math.floor(s / 60) + ':' + two(Math.floor(s % 60));
 const bookTitle = title => !title || title === '动物大逃亡·离线书包' || title === 'animal_escape' ? legacyTitle : title;
+const statusLabel = {reading: '正在阅读', done: '已完成'};
+const statusKey = id => 'reading.status.' + id;
+const readStatus = id => get(statusKey(id), {total: 0, entries: []});
+
+function shelfStatus(id) {
+  const {total, entries} = readStatus(id);
+  if (!entries.length) return '';
+  return entries.length === total && entries.every(([, status]) => status === 'done') ? 'done' : 'reading';
+}
 
 function validText(text) {
   if (!text.trim() || text.length > 300000) throw Error('请选择非空、30 万字以内的 UTF-8 TXT 文件');
@@ -113,8 +122,6 @@ async function legacyBook(signal) {
   const txt = await androidFile(txtName, signal);
   return txt ? {text: validText(await txt.text())} : null;
 }
-
-const grades = ['其他读物', '一年级', '二年级'];
 
 // Parse into an inert template, then construct a fresh document fragment from text and
 // approved local page numbers. No imported element, handler, style or URL enters the page.
@@ -249,26 +256,26 @@ export async function reading() {
     set('reading.open', '');
     shelfButton.hidden = true;
     heading.textContent = '课外阅读';
+    const books = [...catalog];
+    const imported = books.some(book => bookTitle(book.title) === legacyTitle);
+    const currentTitle = current && bookTitle(current.title);
+    if (currentTitle && !(imported && currentTitle === legacyTitle)) {
+      books.unshift({id: 'current', title: currentTitle});
+    }
+    if (!imported && currentTitle !== legacyTitle) {
+      books.unshift({id: previewId, title: legacyTitle, preview: true});
+    }
     content.innerHTML = `<div class="rd-shelf">
-      ${[1, 2, 0].map(grade => {
-        const books = catalog.filter(book => book.grade === grade);
-        if (grade === 0) {
-          const imported = catalog.some(book => bookTitle(book.title) === legacyTitle);
-          const currentTitle = current && bookTitle(current.title);
-          if (currentTitle && !(imported && currentTitle === legacyTitle)) {
-            books.unshift({id: 'current', title: currentTitle});
-          }
-          if (!imported && currentTitle !== legacyTitle) {
-            books.unshift({id: previewId, title: legacyTitle, preview: true});
-          }
-        }
-        if (!books.length) return '';
-        return `<section><h3>${grades[grade]}</h3><div class="rd-books">
-          ${books.map(book => `<button data-book="${esc(book.id)}"><strong>${esc(bookTitle(book.title))}</strong>
+      <div class="rd-books">
+        ${books.map(book => {
+          const status = shelfStatus(book.id);
+          return `<button data-book="${esc(book.id)}">
+            ${status ? `<small class="rd-status" data-status="${status}">${statusLabel[status]}</small>` : ''}
+            <strong>${esc(bookTitle(book.title))}</strong>
             ${book.preview ? '<small>试读</small>' :
-              book.audio ? `<small>${book.synthetic ? '合成朗读' : '有朗读'}</small>` : ''}</button>`).join('')}
-          </div></section>`;
-      }).join('')}
+              book.audio ? `<small>${book.synthetic ? '合成朗读' : '有朗读'}</small>` : ''}</button>`;
+        }).join('')}
+      </div>
       <p class="rd-hint">支持批量导入 ZIP 书包和 UTF-8 TXT。书目只保存在此浏览器或 App。</p>
     </div>`;
     content.querySelectorAll('[data-book]').forEach(button => {
@@ -299,10 +306,21 @@ export async function reading() {
     shelfButton.hidden = false;
     heading.textContent = bookTitle(book.title);
     const titles = book.titles || ['正文'];
+    const occurrences = new Map();
+    const keys = titles.map(title => {
+      const occurrence = (occurrences.get(title) || 0) + 1;
+      occurrences.set(title, occurrence);
+      return JSON.stringify([title, occurrence]);
+    });
+    let statuses = new Map(readStatus(id).entries);
     content.innerHTML = `<div class="rd-layout">
-      <nav>${titles.map((name, i) => `<button data-ch="${i}">${esc(name)}</button>`).join('')}</nav>
+      <nav aria-label="目录">${titles.map((name, i) => `<button data-ch="${i}"><small class="rd-status" hidden></small><span>${esc(name)}</span></button>`).join('')}</nav>
       <div class="rd-main">
         <select aria-label="目录">${titles.map((name, i) => `<option value="${i}">${esc(name)}</option>`).join('')}</select>
+        <div class="rd-progress" hidden>
+          <span class="rd-status rd-current-status" role="status"></span>
+          <button data-finish></button>
+        </div>
         <div class="rd-controls">
           <div class="rd-audio" hidden><button data-play class="primary"></button>
             <input type="range" min="0" max="1" step="0.1" value="0" aria-label="朗读进度">
@@ -315,10 +333,41 @@ export async function reading() {
     const entries = [...content.querySelectorAll('[data-ch]')];
     const select = $('select'), toggle = $('[data-view]'), transport = $('.rd-audio');
     const button = $('[data-play]'), seek = $('.rd-audio input'), time = $('time');
+    const readerProgress = $('.rd-progress'), finish = $('[data-finish]'), currentStatus = $('.rd-current-status');
     const playLabel = book.synthetic ? '播放合成朗读' : '播放朗读';
     const page = $('.rd-page');
     let scans = false;
     const read = name => book.files ? book.files.get(name) : androidFile(name, signal);
+
+    function updateStatusLabels() {
+      entries.forEach((entry, index) => {
+        const status = statuses.get(keys[index]);
+        const label = entry.querySelector('.rd-status');
+        label.textContent = statusLabel[status] || '';
+        label.dataset.status = status || '';
+        label.hidden = !status;
+        select.options[index].textContent = status ? statusLabel[status] + ' · ' + titles[index] : titles[index];
+      });
+      const status = statuses.get(keys[chapter]);
+      currentStatus.textContent = statusLabel[status] || '';
+      currentStatus.dataset.status = status || '';
+      finish.textContent = status === 'done' ? '撤销完成' : '标为已完成';
+    }
+
+    function setStatus(index, status) {
+      const latest = readStatus(id);
+      statuses = new Map(latest.entries);
+      const key = keys[index];
+      const next = status || statuses.get(key) || 'reading';
+      if (next !== statuses.get(key) || latest.total !== keys.length) {
+        statuses.set(key, next);
+        const entries = keys.filter(key => statuses.has(key)).map(key => [key, statuses.get(key)]);
+        set(statusKey(id), {total: keys.length, entries});
+      }
+      updateStatusLabels();
+    }
+
+    finish.onclick = () => setStatus(chapter, statuses.get(keys[chapter]) === 'done' ? 'reading' : 'done');
 
     async function load(index, nextTrack = null) {
       release();
@@ -338,6 +387,8 @@ export async function reading() {
       const suffix = two(index);
       page.textContent = '正在打开…';
       transport.hidden = toggle.hidden = true;
+      readerProgress.hidden = true;
+      updateStatusLabels();
       if (book.preview) {
         page.innerHTML = `<div class="rd-intro">
           <img src="./cover.jpg" alt="动物大逃亡封面">
@@ -352,6 +403,8 @@ export async function reading() {
       }
       if (book.text) {
         page.textContent = book.text;
+        setStatus(index);
+        readerProgress.hidden = false;
         return;
       }
       const [text, scan, cues, audio] = await Promise.all([
@@ -382,7 +435,12 @@ export async function reading() {
       }
       toggle.onclick = () => { scans = !scans; render(); };
       await render();
-      if (!current() || !audio) return;
+      if (!current()) return;
+      if (text || scan) {
+        setStatus(index);
+        readerProgress.hidden = false;
+      }
+      if (!audio) return;
       transport.hidden = false;
       const voice = new Audio(url(audio));
       track = voice;
@@ -434,6 +492,7 @@ export async function reading() {
         if (!current()) return;
         voice.currentTime = 0;
         save();
+        if (text || scan) setStatus(index, 'done');
         if (index + 1 < titles.length) {
           const next = await read('audio-' + two(index+1) + '.m4a');
           if (next && current() && !document.hidden) load(index + 1, next);

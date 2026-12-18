@@ -1,5 +1,5 @@
-import {root, home, onLeave, onBack, get, set, sound, toast, play, stop} from './common.js?v=32a795648b2b';
-import {shapes, shapeBoard, shuffle} from './shapes.js?v=32a795648b2b';
+import {root, home, onLeave, onBack, get, set, sound, toast, play, stop} from './common.js?v=5cb34a01ebfb';
+import {shapes, shapeBoard, shuffle} from './shapes.js?v=5cb34a01ebfb';
 
 // Grade-one textbook selections from PoemCatalog. Keep the original ids for record migration.
 const poems = [
