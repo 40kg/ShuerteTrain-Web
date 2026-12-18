@@ -1,5 +1,6 @@
-import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=5cb34a01ebfb'
-import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=5cb34a01ebfb'
+import { preparePoem, poemSegment, explain } from './poem-study.js?v=41a8b5606faa'
+import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=41a8b5606faa'
+import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=41a8b5606faa'
 
 function ruby(part) {
   const notes = part.hint.split(/\s+/)
@@ -14,19 +15,6 @@ function toggle(set, value) {
 
 function button(action, label, style = '', disabled = false) {
   return `<button data-act="${action}" class="${style}" ${disabled ? 'disabled' : ''}>${label}</button>`
-}
-
-// Pair adjacent lines from each sentence's end. A single leftover line sits centered.
-function verses(lines, render) {
-  let sentence = [], html = ''
-  for (const line of lines) {
-    sentence.push(line)
-    if (/[。！？.!?]$/.test(line.parts[0].text) || line === lines[lines.length - 1]) {
-      if (sentence.length % 2) html += render(sentence.shift())
-      while (sentence.length) html += '<div class="ls-pair">' + sentence.splice(0, 2).map(render).join('') + '</div>'
-    }
-  }
-  return html
 }
 
 // Follow explicit song timings, falling back to the relative lengths of spoken lines.
@@ -65,8 +53,8 @@ export async function lessons(mode) {
   page.className = 'ls-page ls-' + mode
   page.innerHTML = '<div class="ls-load">正在打开课文…</div>'
   root.replaceChildren(page)
-  let playing = false, timeout, timer, highlighted
-  const hidden = () => { if (document.hidden && playing) pause() }
+  let playing = false, speaking = false, spokenTerm, timeout, timer, highlighted
+  const hidden = () => { if (document.hidden && (playing || speaking)) pause() }
   onLeave(() => {
     controller.abort()
     document.removeEventListener('visibilitychange', hidden)
@@ -120,13 +108,21 @@ export async function lessons(mode) {
     <div class="ls-body">
       <aside><div class="ls-tools"></div><nav></nav></aside>
       <div class="ls-reader">
-        <div class="ls-paper"></div>
+        ${poetry ? `<div class="ls-study">
+          <div class="ls-paper"></div>
+          <section class="ls-explain">
+            <div class="ls-detail" role="status"></div>
+            <h3>全文释义</h3><p class="ls-meaning"></p>
+          </section>
+        </div>` : '<div class="ls-paper"></div>'}
         <div class="ls-controls"></div>
         <p class="ls-status"></p>
       </div>
     </div>
     <div class="ls-shade" hidden></div>`
   const nav = find('nav'), paper = find('.ls-paper'), shade = find('.ls-shade')
+  const detail = find('.ls-detail')
+  const guide = '<span class="ls-guide">点字听读 · <i></i> 单字释义 · <i></i> 词语释义 · <strong>蓝色拼音</strong> 多音字</span>'
   const controls = find('.ls-controls'), status = find('.ls-status')
   const chosen = () => all.filter(s => poetry ? selected.has(s.unit.id) : s.index && selected.has(s.key))
   const selection = () => current.unit.lines.filter(s => s.index && selected.has(s.key))
@@ -193,11 +189,15 @@ export async function lessons(mode) {
 
   function renderUnit() {
     const u = current.unit
-    let html = renderSegment(u.lines[0])
+    let html
     if (poetry) {
-      html += '<div class="ls-verse">' + verses(u.lines.slice(1), renderSegment) + '</div>'
+      find('.ls-meaning').innerHTML = preparePoem(u)
+      find('.ls-explain h3').textContent = u.title.includes('节选') ? '全文释义（节选）' : '全文释义'
+      detail.innerHTML = guide
+      find('.ls-explain').scrollTop = 0
+      html = u.lines.map(poemSegment).join('')
     } else {
-      html += u.sections.map(s => {
+      html = renderSegment(u.lines[0]) + u.sections.map(s => {
         const heading = chinese ? ruby(s) : esc(s.text) + '<small>' + esc(s.hint) + '</small>'
         return `<section class="ls-section">
           ${button('section:' + s.index, '<span>' + heading + '</span><b></b>', 'ls-section-title')}
@@ -267,7 +267,7 @@ export async function lessons(mode) {
     }
     paper.querySelectorAll('.ls-seg').forEach((el, i) => {
       el.classList.toggle('ls-current', draft ? draft.has(u.lines[i]) : i === current.index)
-      el.disabled = !!draft && i === 0
+      if (!poetry) el.disabled = !!draft && i === 0
     })
     paper.querySelectorAll('.ls-section-title').forEach((el, i) => {
       const marked = draft && u.sections[i].lines.every(line => draft.has(line))
@@ -284,18 +284,24 @@ export async function lessons(mode) {
     }
     const loopTitle = custom ? '退出循环' : labels[loop] + (poetry && loop === 'SELECTED' ? ' (' + selected.size + ')' : '')
     controls.innerHTML = button('prev', '上一句', '', !current.index && !custom)
-      + button('toggle', playing ? '暂停' : '播放', 'primary')
+      + button('toggle', speaking ? '停止' : playing ? '暂停' : '播放', 'primary')
       + button('next', '下一句', '', current.index === u.lines.length - 1 && !custom)
       + (poetry ? '' : button('repeat', '单句循环' + (repeat ? ' · 开' : ''), repeat ? 'ls-on' : '', !!custom))
       + button('loop', loopTitle)
       + button('notes', (showNotes ? '隐藏' : '显示') + (english ? '中文' : '拼音'))
     status.textContent = poetry && loop === 'SELECTED' && !selected.size ? '请在目录中勾选想听的古诗'
       : playing ? (poetry ? u.title : u.label) + ' · ' + (custom ? '所选循环' : repeat ? '单句循环' : labels[loop])
+      : poetry ? '点字听读，点小喇叭听整句，按播放键连续听'
       : '点一句听朗读，或按播放键连续听'
   }
 
   function halt() {
-    playing = false
+    playing = speaking = false
+    spokenTerm = null
+    if (poetry) {
+      page.querySelector('.ls-chosen')?.classList.remove('ls-chosen')
+      page.querySelector('.ls-tapped')?.classList.remove('ls-tapped')
+    }
     clearTimeout(timeout)
     clearInterval(timer)
     stop()
@@ -311,8 +317,38 @@ export async function lessons(mode) {
     update()
   }
 
+  function readCharacter(index) {
+    const cell = current.unit.taps[index]
+    // One underline is one recording. A second tap within it must not
+    // interrupt the word or its explanation. Replay on the next tap after end.
+    if (spokenTerm && spokenTerm === cell.term) {
+      detail.innerHTML = explain(cell) // Keep the tapped character's polyphonic hint current.
+      return
+    }
+    halt()
+    if (cell.term?.word.length > 1) spokenTerm = cell.term
+    const btn = find(`[data-act="char:${index}"]`)
+    if (!spokenTerm) btn.classList.add('ls-tapped')
+    btn.closest('.ls-term')?.classList.add('ls-chosen')
+    detail.innerHTML = explain(cell)
+    find('.ls-explain').scrollTop = 0
+    speaking = true
+    update()
+    const done = () => {
+      speaking = false
+      spokenTerm = null
+      update()
+    }
+    const failed = () => {
+      done()
+      toast('点读录音暂时无法播放，请联网后重试')
+    }
+    play(cell.term?.src || cell.src, done, failed)
+  }
+
   function move(line, autoplay = false) {
     halt()
+    if (poetry) detail.innerHTML = guide
     const changed = current.unit !== line.unit
     current = line
     if (!collection && changed) renderUnit()
@@ -415,6 +451,7 @@ export async function lessons(mode) {
     switch (cmd) {
       case 'back': return back()
       case 'menu':
+        if (speaking) pause()
         showMenu(!page.classList.contains('ls-open'))
         nav.querySelector('.ls-current')?.scrollIntoView({ block: 'nearest' })
         return
@@ -449,6 +486,7 @@ export async function lessons(mode) {
         custom = null
         draft = draft ? null : new Set(english ? selection() : [])
         break
+      case 'char': return readCharacter(i)
       case 'line':
         if (!draft) {
           custom = null
@@ -531,7 +569,7 @@ export async function lessons(mode) {
         }
         break
       case 'toggle': {
-        if (playing) return pause()
+        if (playing || speaking) return pause()
         const order = queue()
         if (!order.length) return toast('请先在目录中勾选古诗')
         return move(order.includes(current) ? current : order[0], true)
@@ -555,6 +593,7 @@ export async function lessons(mode) {
   }
   page.onclick = e => {
     const btn = e.target.closest('[data-act]')
+    if (!btn && poetry) return e.target.closest('.ls-seg')?.querySelector('.ls-speak').click()
     if (btn && !btn.disabled) action(...btn.dataset.act.split(':'))
   }
   document.addEventListener('visibilitychange', hidden)

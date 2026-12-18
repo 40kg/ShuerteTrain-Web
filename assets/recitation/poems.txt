@@ -7,7 +7,7 @@ poem liang_zhou_ci_wang_han
 title 凉州词（其一） | liáng zhōu cí qí yī
 author [唐] 王翰 | táng wáng hàn
 line 葡萄美酒夜光杯， | pú táo měi jiǔ yè guāng bēi
-line 欲饮琵琶马上催。 | yù yǐn pí pá mǎ shàng cuī
+line 欲饮琵琶马上催。 | yù yǐn pí pa mǎ shàng cuī
 line 醉卧沙场君莫笑， | zuì wò shā chǎng jūn mò xiào
 line 古来征战几人回。 | gǔ lái zhēng zhàn jǐ rén huí
 end
