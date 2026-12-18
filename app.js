@@ -1,11 +1,11 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=46ce678a4d55'
-import {training} from './training.js?v=46ce678a4d55'
-import {lessons} from './lessons.js?v=46ce678a4d55'
-import {english} from './english.js?v=46ce678a4d55'
-import {reading} from './reading.js?v=46ce678a4d55'
-import {bindOrientation} from './orientation.js?v=46ce678a4d55'
-import {startProgress} from './progress.js?v=46ce678a4d55'
-import {startServices, bindOffline, closeSettings} from './offline.js?v=46ce678a4d55'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=1bbe6106396d'
+import {training} from './training.js?v=1bbe6106396d'
+import {lessons} from './lessons.js?v=1bbe6106396d'
+import {english} from './english.js?v=1bbe6106396d'
+import {reading} from './reading.js?v=1bbe6106396d'
+import {bindOrientation} from './orientation.js?v=1bbe6106396d'
+import {startProgress} from './progress.js?v=1bbe6106396d'
+import {startServices, bindOffline, closeSettings} from './offline.js?v=1bbe6106396d'
 
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
@@ -18,7 +18,7 @@ const groups = [
     ['pinyin','拼音','声母、韵母点读','ā',training],
     ['recite','诗词','看拼音，听古诗','scroll',lessons],
     ['chinese','语文课本','一年级上册','book',lessons],
-    ['reading','课外阅读','动物大逃亡','reading',reading]
+    ['reading','课外阅读','读故事，听朗读','reading',reading]
   ]],
   ['英语', [
     ['alphabet','字母','大小写对照点读','Aa',training],

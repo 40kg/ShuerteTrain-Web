@@ -1,9 +1,10 @@
-import {root, home, onLeave, get, set, toast, esc} from './common.js?v=46ce678a4d55';
-import {Unzip, UnzipInflate} from './fflate.js?v=46ce678a4d55';
+import {root, home, onLeave, get, set, toast, esc} from './common.js?v=1bbe6106396d';
+import {Unzip, UnzipInflate} from './fflate.js?v=1bbe6106396d';
 
 const maxBook = 450 * 1024 * 1024;
 const txtName = 'animal_escape.txt';
 const entryName = /^(?:chapters\.txt|(?:scan|text)-\d{2}\.html|cues-\d{2}\.json|audio-\d{2}\.m4a|pages\/\d{3}\.jpg)$/;
+const legacyTitle = '动物大逃亡';
 const two = value => String(value).padStart(2, '0');
 const clock = s => Math.floor(s / 60) + ':' + two(Math.floor(s % 60));
 
@@ -23,11 +24,13 @@ async function titlesFrom(manifest) {
 async function unpack(file, signal, progress) {
   if (file.size > maxBook) throw Error('书包不能超过 450 MB');
   const files = new Map();
+  const names = new Set();
   let size = 0;
   const zip = new Unzip(entry => {
     const name = entry.name;
     if (name === 'pages/') return;
-    if (!entryName.test(name) || files.has(name)) throw Error('书包文件名无效或重复');
+    if (!(entryName.test(name) || name === 'book.json') || names.has(name)) throw Error('书包文件名无效或重复');
+    names.add(name);
     const type = name.endsWith('.jpg') ? 'image/jpeg' : name.endsWith('.m4a') ? 'audio/mp4' : 'text/plain';
     const chunks = [];
     entry.ondata = (error, chunk, final) => {
@@ -52,20 +55,40 @@ async function unpack(file, signal, progress) {
     if (!files.has('text-' + two(i) + '.html') && !files.has('scan-' + two(i) + '.html'))
       throw Error('书包缺页，' + title);
   });
-  return {files, titles};
+  const manifest = files.get('book.json');
+  if (manifest && manifest.size > 4096) throw Error('书目信息过长');
+  const metadata = manifest ? JSON.parse(await manifest.text()) : {};
+  const title = typeof metadata?.title === 'string' ? metadata.title.trim() : '';
+  return {
+    files, titles, title: (title || file.name.slice(0, -4)).slice(0, 120),
+    grade: [1, 2].includes(metadata?.grade) ? metadata.grade : 0,
+    synthetic: metadata?.audio === 'synthetic'
+  };
 }
 
-// A single transaction replaces the previous import only after the new file has been validated.
-function savedBook(replacement) {
+// Keep the v1 record at "current", including its existing chapter and playback keys.
+// The catalog avoids loading book pages and recordings when opening the shelf.
+function bookStorage(id, replacement) {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open('schulte-reading-v1', 1);
-    req.onupgradeneeded = () => req.result.createObjectStore('books');
+    const req = indexedDB.open('schulte-reading-v1', 2);
+    req.onupgradeneeded = event => {
+      if (event.oldVersion === 0) req.result.createObjectStore('books');
+      req.result.createObjectStore('catalog', {keyPath: 'id'});
+    };
     req.onerror = () => reject(req.error);
+    req.onblocked = () => reject(Error('请关闭其他正在阅读的网页后重试'));
     req.onsuccess = () => {
       const db = req.result;
-      const tx = db.transaction('books', replacement ? 'readwrite' : 'readonly');
-      const shelf = tx.objectStore('books');
-      const request = replacement ? shelf.put(replacement, 'current') : shelf.get('current');
+      const tx = db.transaction(['books', 'catalog'], replacement ? 'readwrite' : 'readonly');
+      const books = tx.objectStore('books');
+      const catalog = tx.objectStore('catalog');
+      let request;
+      if (replacement) {
+        books.put(replacement, id);
+        const {title, grade, files, synthetic} = replacement;
+        request = catalog.put({id, title, grade, synthetic,
+          audio: !!files && [...files.keys()].some(name => name.startsWith('audio-'))});
+      } else request = id ? books.get(id) : catalog.getAll();
       tx.oncomplete = () => resolve(request.result);
       tx.onabort = () => reject(tx.error);
       db.close();
@@ -87,6 +110,8 @@ async function legacyBook(signal) {
   const txt = await androidFile(txtName, signal);
   return txt ? {text: validText(await txt.text())} : null;
 }
+
+const grades = ['其他读物', '一年级', '二年级'];
 
 // Parse into an inert template, then construct a fresh document fragment from text and
 // approved local page numbers. No imported element, handler, style or URL enters the page.
@@ -171,34 +196,24 @@ function synchronizedPage(page, {text, cues}) {
 
 export async function reading() {
   root.innerHTML = `<section class="rd">
-    <div class="rd-top"><button data-home>‹ 首页</button><h2>课外阅读</h2>
-      <button data-import class="primary">导入本书</button>
-      <input type="file" accept=".txt,.zip,text/plain,application/zip" hidden>
+    <div class="rd-top"><button data-home>‹ 首页</button><button data-shelf hidden>‹ 书架</button><h2>课外阅读</h2>
+      <button data-import class="primary">导入书目</button>
+      <input type="file" accept=".txt,.zip,text/plain,application/zip" multiple hidden>
     </div>
-    <div class="rd-content">
-      <div class="rd-intro">
-        <img src="./cover.jpg" alt="动物大逃亡封面">
-        <div><h2>动物大逃亡</h2><p>米拉·洛贝 著　郑高凤 译　新蕾出版社</p>
-          <p>动物们为了自由离开动物园。到了外面，它们会遇见什么，又会去哪里？</p>
-          <div class="rd-links">
-            <a href="https://ireader.com.cn/index.php?ca=bookdetail.index&amp;bid=11685275" target="_blank" rel="noopener noreferrer">掌阅电子版 ↗</a>
-            <a href="https://ireader.com.cn/index.php?ca=Chapter.Index&amp;bid=11685275&amp;cid=3" target="_blank" rel="noopener noreferrer">试读第一章 · 动物园 ↗</a>
-          </div>
-          <p>可导入 UTF-8 TXT 正文或本书的 ZIP 书包。文件只保存在这台设备。</p>
-        </div>
-      </div>
-    </div>
+    <div class="rd-content"></div>
   </section>`;
   const $ = selector => root.querySelector('.rd ' + selector);
   const content = $('.rd-content');
-  const input = $('input'), openFile = $('[data-import]');
+  const input = $('input'), openFile = $('[data-import]'), shelfButton = $('[data-shelf]');
+  const heading = $('.rd-top h2');
   const controller = new AbortController();
   const signal = controller.signal;
   const urls = [];
   let generation = 0, track, chapter = 0;
+  let progressPrefix = '', catalog = [], current;
 
   function save() {
-    if (track?.readyState) set('position' + chapter, Math.round(track.currentTime * 1000));
+    if (track?.readyState) set(progressPrefix + 'position' + chapter, Math.round(track.currentTime * 1000));
   }
   function pause() {
     track?.pause();
@@ -224,24 +239,73 @@ export async function reading() {
     window.removeEventListener('pagehide', pause);
   });
   $('[data-home]').onclick = () => home();
+  shelfButton.onclick = () => showShelf();
 
-  function display(book) {
+  function showShelf() {
     release();
-    openFile.textContent = '更换书目';
+    set('reading.open', '');
+    shelfButton.hidden = true;
+    heading.textContent = '课外阅读';
+    content.innerHTML = `<div class="rd-shelf">
+      ${[1, 2, 0].map(grade => {
+        const books = catalog.filter(book => book.grade === grade);
+        if (grade === 0 && current) books.unshift({id: 'current', title: current.title || legacyTitle});
+        if (!books.length) return '';
+        return `<section><h3>${grades[grade]}</h3><div class="rd-books">
+          ${books.map(book => `<button data-book="${esc(book.id)}"><strong>${esc(book.title)}</strong>
+            ${book.audio ? `<small>${book.synthetic ? '合成朗读' : '有朗读'}</small>` : ''}</button>`).join('')}
+          </div></section>`;
+      }).join('')}
+      ${current ? '' : `<div class="rd-intro">
+        <img src="./cover.jpg" alt="动物大逃亡封面">
+        <div><h3>动物大逃亡</h3><p>米拉·洛贝 著　郑高凤 译　新蕾出版社</p>
+          <div class="rd-links">
+            <a href="https://ireader.com.cn/index.php?ca=bookdetail.index&amp;bid=11685275" target="_blank" rel="noopener noreferrer">掌阅电子版 ↗</a>
+            <a href="https://ireader.com.cn/index.php?ca=Chapter.Index&amp;bid=11685275&amp;cid=3" target="_blank" rel="noopener noreferrer">试读第一章 · 动物园 ↗</a>
+          </div>
+        </div>
+      </div>`}
+      <p class="rd-hint">支持批量导入 ZIP 书包和 UTF-8 TXT。书目只保存在此浏览器或 App。</p>
+    </div>`;
+    content.querySelectorAll('[data-book]').forEach(button => {
+      button.onclick = () => openBook(button.dataset.book);
+    });
+    content.scrollTop = 0;
+  }
+
+  async function openBook(id) {
+    const token = ++generation;
+    try {
+      const book = id === 'current' ? current : await bookStorage(id);
+      if (token !== generation) return;
+      if (book) display(book, id);
+      else showShelf();
+    } catch {
+      if (token === generation) {
+        showShelf();
+        toast('本机书目读取失败，可重新导入');
+      }
+    }
+  }
+
+  function display(book, id) {
+    release();
+    set('reading.open', id);
+    progressPrefix = id === 'current' ? '' : 'reading.' + id + '.';
+    shelfButton.hidden = false;
+    heading.textContent = book.title || legacyTitle;
     if (book.text) {
-      $('.rd-top h2').textContent = book.title || '动物大逃亡';
       content.innerHTML = '<article class="rd-page"></article>';
       $('.rd-page').textContent = book.text;
       return;
     }
     const titles = book.titles;
-    $('.rd-top h2').textContent = '动物大逃亡';
     content.innerHTML = `<div class="rd-layout">
       <nav>${titles.map((name, i) => `<button data-ch="${i}">${esc(name)}</button>`).join('')}</nav>
       <div class="rd-main">
         <select aria-label="目录">${titles.map((name, i) => `<option value="${i}">${esc(name)}</option>`).join('')}</select>
         <div class="rd-controls">
-          <div class="rd-audio" hidden><button data-play class="primary">播放朗读</button>
+          <div class="rd-audio" hidden><button data-play class="primary"></button>
             <input type="range" min="0" max="1" step="0.1" value="0" aria-label="朗读进度">
             <time></time></div>
           <button data-view hidden>看原书</button>
@@ -252,6 +316,7 @@ export async function reading() {
     const entries = [...content.querySelectorAll('[data-ch]')];
     const select = $('select'), toggle = $('[data-view]'), transport = $('.rd-audio');
     const button = $('[data-play]'), seek = $('.rd-audio input'), time = $('time');
+    const playLabel = book.synthetic ? '播放合成朗读' : '播放朗读';
     const page = $('.rd-page');
     let scans = false;
     const read = name => book.files ? book.files.get(name) : androidFile(name, signal);
@@ -270,7 +335,7 @@ export async function reading() {
       entries[index].scrollIntoView({block: 'nearest'});
       select.value = String(index);
       chapter = index;
-      set('chapter', index);
+      set(progressPrefix + 'chapter', index);
       const suffix = two(index);
       page.textContent = '正在打开…';
       transport.hidden = toggle.hidden = true;
@@ -310,7 +375,7 @@ export async function reading() {
       seek.value = 0;
       seek.disabled = true;
       time.textContent = '';
-      button.textContent = '播放朗读';
+      button.textContent = playLabel;
       const playVoice = () => voice.play().catch(() => {
         if (current()) toast('朗读未开始，请再点一次播放');
       });
@@ -327,7 +392,7 @@ export async function reading() {
         if (!current()) return;
         seek.max = voice.duration;
         seek.disabled = false;
-        const saved = get('position' + index, 0) / 1000;
+        const saved = get(progressPrefix + 'position' + index, 0) / 1000;
         if (!nextTrack && saved > 0 && saved < voice.duration) voice.currentTime = saved;
         update(true);
       };
@@ -344,7 +409,7 @@ export async function reading() {
         button.textContent = '暂停朗读';
         update(true);
       };
-      voice.onpause = () => { if (current()) button.textContent = '播放朗读'; };
+      voice.onpause = () => { if (current()) button.textContent = playLabel; };
       voice.onerror = () => {
         if (!current()) return;
         transport.hidden = true;
@@ -363,45 +428,82 @@ export async function reading() {
     }
     entries.forEach((entry, i) => entry.onclick = () => { if (chapter !== i) load(i); });
     select.onchange = () => load(Number(select.value));
-    load(Math.max(0, Math.min(titles.length - 1, get('chapter', 1))));
+    load(Math.max(0, Math.min(titles.length - 1, get(progressPrefix + 'chapter', id === 'current' ? 1 : 0))));
   }
 
   openFile.onclick = () => { pause(); input.click(); };
   input.onchange = async () => {
-    const file = input.files[0];
-    if (!file) return;
+    const files = [...input.files];
+    if (!files.length) return;
     input.value = '';
-    const previous = openFile.textContent;
     openFile.disabled = true;
-    let book;
-    try {
-      if (/\.txt$/i.test(file.name)) {
-        if (file.size > 1200003) throw Error('TXT 正文不能超过 30 万字');
-        const text = new TextDecoder('utf-8', {fatal: true}).decode(await file.arrayBuffer());
-        book = {text: validText(text), title: file.name.slice(0, -4)};
-      } else if (/\.zip$/i.test(file.name)) {
-        book = await unpack(file, signal, percent => { openFile.textContent = '导入中 ' + percent + '%'; });
-      } else throw Error('请选择 TXT 文件或 ZIP 书包');
+    const failures = [];
+    let imported = 0, last;
+    for (const [index, file] of files.entries()) {
       if (signal.aborted) return;
-      await savedBook(book);
-      if (signal.aborted) return;
-      release();
-      if (book.titles) {
-        set('chapter', 0);
-        book.titles.forEach((_, i) => set('position' + i, 0));
+      const label = `导入 ${index + 1}/${files.length}`;
+      openFile.textContent = label;
+      try {
+        let book;
+        if (/\.txt$/i.test(file.name)) {
+          if (file.size > 1200003) throw Error('TXT 正文不能超过 30 万字');
+          const text = new TextDecoder('utf-8', {fatal: true}).decode(await file.arrayBuffer());
+          book = {text: validText(text), title: file.name.slice(0, -4).slice(0, 120), grade: 0};
+        } else if (/\.zip$/i.test(file.name)) {
+          book = await unpack(file, signal, percent => { openFile.textContent = label + ' · ' + percent + '%'; });
+        } else throw Error('请选择 TXT 文件或 ZIP 书包');
+        if (signal.aborted) return;
+        const id = 'book:' + book.grade + ':' + book.title;
+        await bookStorage(id, book);
+        imported++;
+        last = {book, id};
+      } catch (error) {
+        const message = error.name === 'QuotaExceededError' ? '设备存储空间不足' :
+          error instanceof TypeError ? '请检查文件格式和编码' : error.message;
+        failures.push(file.name + '（' + message + '）');
       }
-      display(book);
-    } catch (error) {
-      openFile.textContent = previous;
-      if (!signal.aborted) toast(book ? '无法保存书目，请检查设备存储空间' :
-        error instanceof TypeError ? '请使用 UTF-8 编码的 TXT 文件' : '导入失败，' + error.message);
-    } finally { openFile.disabled = false; }
+    }
+    if (signal.aborted) return;
+    try {
+      if (imported) {
+        catalog = await bookStorage();
+        if (signal.aborted) return;
+        if (files.length === 1) display(last.book, last.id);
+        else showShelf();
+      }
+      if (failures.length) {
+        if (files.length > 1) {
+          const details = document.createElement('details');
+          const summary = document.createElement('summary');
+          summary.textContent = `已导入 ${imported} 本，${failures.length} 本未导入`;
+          details.append(summary);
+          for (const failure of failures) {
+            const line = document.createElement('p');
+            line.textContent = failure;
+            details.append(line);
+          }
+          content.prepend(details);
+        } else toast('导入失败，' + failures[0]);
+      }
+    } catch {
+      if (!signal.aborted) toast('书架读取失败，请重新进入课外阅读');
+    } finally {
+      openFile.textContent = '导入书目';
+      openFile.disabled = false;
+    }
   };
 
   openFile.disabled = true;
   try {
-    const book = await savedBook().catch(() => null) || await legacyBook(signal);
-    if (book && !signal.aborted) display(book);
+    const [entries, old] = await Promise.all([
+      bookStorage().catch(() => []), bookStorage('current').catch(() => null)
+    ]);
+    catalog = entries;
+    current = old || await legacyBook(signal);
+    if (signal.aborted) return;
+    const open = get('reading.open', current ? 'current' : '');
+    if (open) await openBook(open);
+    else showShelf();
   } catch { if (!signal.aborted) toast('本机书目读取失败，可重新导入'); }
   finally { openFile.disabled = false; }
 }

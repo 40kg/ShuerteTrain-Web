@@ -1,9 +1,9 @@
-import {root, get, set, toast} from './common.js?v=46ce678a4d55'
-import {showProgress} from './progress.js?v=46ce678a4d55'
-import {clearModelCache} from './voice.js?v=46ce678a4d55'
-import {watchUpdates, renderUpdate, updating} from './updates.js?v=46ce678a4d55'
+import {root, get, set, toast} from './common.js?v=1bbe6106396d'
+import {showProgress} from './progress.js?v=1bbe6106396d'
+import {clearModelCache} from './voice.js?v=1bbe6106396d'
+import {watchUpdates, renderUpdate, updating} from './updates.js?v=1bbe6106396d'
 
-const version = '46ce678a4d55'
+const version = '1bbe6106396d'
 const service = navigator.serviceWorker
 let registration
 const offlineRelease = get('offlineRelease', '')
@@ -16,7 +16,7 @@ const percentSaved = ({saved, total}) => Math.min(99.99, Math.floor(10000 * save
 
 // Start installing at page load. Only download the full library after confirmation.
 function registerOffline() {
-  registration = service.register('./sw.js?v=46ce678a4d55', {updateViaCache:'none'}).catch(() => null)
+  registration = service.register('./sw.js?v=1bbe6106396d', {updateViaCache:'none'}).catch(() => null)
 }
 
 export function startServices() {
