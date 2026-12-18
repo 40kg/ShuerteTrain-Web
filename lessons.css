@@ -260,6 +260,9 @@
 .ls-underline::after { left: .14em; right: .14em; height: max(3px, .1em); bottom: .09em; }
 .ls-study .ls-chosen { background: var(--honey); }
 .ls-study .ls-tapped { background: #ffda8b; }
+/* A grouped word previews and selects on its wrapper, never on one character. */
+.ls-study .ls-underline:active { background: var(--honey); }
+.ls-study .ls-underline > .ls-char { transform: none; }
 .ls-study .ls-speak {
   display: grid;
   place-items: center;
@@ -292,7 +295,8 @@
 .ls-guide i { display: inline-block; width: 8px; height: 8px; }
 .ls-guide i + i { width: 1.2em; height: 3px; vertical-align: middle; }
 @media (hover:hover) {
-  .ls-study .ls-char:hover { background: var(--honey); }
+  .ls-study :is(.ls-row, .ls-dot) > .ls-char:hover,
+  .ls-study .ls-underline:hover { background: var(--honey); }
 }
 @container stage (max-width: 1150px) {
   .ls-recite .ls-menu { display: block; }
@@ -595,6 +599,9 @@
 .ls-underline::after { left: .14em; right: .14em; height: max(3px, .1em); bottom: .09em; }
 .ls-study .ls-chosen { background: var(--honey); }
 .ls-study .ls-tapped { background: #ffda8b; }
+/* A grouped word previews and selects on its wrapper, never on one character. */
+.ls-study .ls-underline:active { background: var(--honey); }
+.ls-study .ls-underline > .ls-char { transform: none; }
 .ls-study .ls-speak {
   display: grid;
   place-items: center;
@@ -627,7 +634,8 @@
 .ls-guide i { display: inline-block; width: 8px; height: 8px; }
 .ls-guide i + i { width: 1.2em; height: 3px; vertical-align: middle; }
 @media (hover:hover) {
-  .ls-study .ls-char:hover { background: var(--honey); }
+  .ls-study :is(.ls-row, .ls-dot) > .ls-char:hover,
+  .ls-study .ls-underline:hover { background: var(--honey); }
 }
 @media (max-width: 1150px) {
   .ls-recite .ls-menu { display: block; }
