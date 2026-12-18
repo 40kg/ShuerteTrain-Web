@@ -1,5 +1,10 @@
 // Use the textbook / recording manifests directly. Segment 00 is always the title.
 // A section heading consumes no clip. A poem title and its author share one clip.
+const poemAudio = {
+  jing_ye_si: {splitAtPauses: true},
+  zeng_wang_lun: {splitAtPauses: true, suffix: '-v2'}
+}
+
 async function rows(path, signal) {
   const response = await fetch('./assets/' + path, { signal })
   if (!response.ok) throw new Error(path)
@@ -10,7 +15,7 @@ function segment(unit, text, hint, section) {
   const index = unit.lines.length
   const notes = hint.split(/\s*\/\s*/)
   const parts = text.split(/\s*\/\s*/).map((text, i) => ({ text, hint: notes[i] }))
-  const file = String(index).padStart(2, '0') + (unit.poem ? '.wav' : '.m4a')
+  const file = String(index).padStart(2, '0') + (unit.audio?.suffix || '') + (unit.poem ? '.wav' : '.m4a')
   const entry = { unit, index, parts, section, key: unit.id + '@' + index, src: './assets/' + unit.path + '/' + file }
   unit.lines.push(entry)
   if (section) section.lines.push(entry)
@@ -24,7 +29,7 @@ async function poems(signal) {
     const [cmd, value] = row.split(/ (.*)/)
     if (cmd === 'end') continue
     if (cmd === 'poem') {
-      unit = { id: value, poem: true, path: 'recitation/audio/' + value, index: units.length, lines: [] }
+      unit = { id: value, poem: true, audio: poemAudio[value], path: 'recitation/audio/' + value, index: units.length, lines: [] }
       units.push(unit)
       continue
     }

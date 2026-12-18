@@ -1,6 +1,6 @@
-import { preparePoem, poemSegment, explain } from './poem-study.js?v=b888471a523d'
-import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=b888471a523d'
-import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=b888471a523d'
+import { preparePoem, poemSegment, explain } from './poem-study.js?v=935ce1454a1e'
+import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=935ce1454a1e'
+import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=935ce1454a1e'
 
 function ruby(part) {
   const notes = part.hint.split(/\s+/)
@@ -384,7 +384,7 @@ export async function lessons(mode) {
     const next = index < 0 ? order.find(s => all.indexOf(s) > all.indexOf(current)) || order[0]
       : order[(index + 1) % order.length]
     // These clips were split within the pauses of one continuous reading.
-    if (poetry && current.unit.id === 'jing_ye_si' && next.unit === current.unit && next.index === current.index + 1) {
+    if (poetry && current.unit.audio?.splitAtPauses && next.unit === current.unit && next.index === current.index + 1) {
       return move(next, true)
     }
     const delay = next === current ? (poetry ? 1200 : 1500)
