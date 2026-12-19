@@ -1,11 +1,11 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=1cb549aa53d0'
-import {training} from './training.js?v=1cb549aa53d0'
-import {lessons} from './lessons.js?v=1cb549aa53d0'
-import {english} from './english.js?v=1cb549aa53d0'
-import {reading} from './reading.js?v=1cb549aa53d0'
-import {bindOrientation} from './orientation.js?v=1cb549aa53d0'
-import {startProgress} from './progress.js?v=1cb549aa53d0'
-import {startServices, bindOffline, closeSettings} from './offline.js?v=1cb549aa53d0'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=a509922353b2'
+import {training} from './training.js?v=a509922353b2'
+import {lessons} from './lessons.js?v=a509922353b2'
+import {english} from './english.js?v=a509922353b2'
+import {reading} from './reading.js?v=a509922353b2'
+import {bindOrientation} from './orientation.js?v=a509922353b2'
+import {startProgress} from './progress.js?v=a509922353b2'
+import {startServices, bindOffline, closeSettings} from './offline.js?v=a509922353b2'
 
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [
@@ -28,11 +28,14 @@ const groups = [
   ]]
 ]
 const paths = {
+  lock:'<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>',
+  erase:'<path d="M9 4h11q2 0 2 2v12q0 2-2 2H9L2 12Z M11 9l6 6m0-6-6 6"/>',
   sound:'<path d="M3 9h4l5-5v16l-5-5H3Z M16 8q4 4 0 8M19 5q7 7 0 14"/>',
   mute:'<path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/>',
   trophy:'<path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v6m-5 0h10"/>',
   arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
   settings:'<path d="M4 6h4m4 0h8M4 12h9m4 0h3M4 18h3m4 0h9"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>',
+  repair:'<path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8.5 11.5l2.5 2.5 4.5-5"/>',
   rotate:'<rect x="4.5" y="7" width="15" height="10" rx="2"/><path d="M3 7a10 10 0 0 1 11-5l2 1m-1-2 1 2-2 1M21 17a10 10 0 0 1-11 5l-2-1m1 2-1-2 2-1"/>',
   download:'<path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>',
   update:'<path d="M20 11a8 8 0 1 0-2.4 6.7M20 5v6h-6M12 16V8m-3 3 3-3 3 3"/>',
@@ -42,7 +45,9 @@ const orientationButton = '<button id="orientation">' + icon('rotate') + '<span>
 const logo = '<h1 class="brand" aria-label="夏夏爱学习">' + [...'夏夏爱学习'].map(t => '<span>' + t + '</span>').join('') + '</h1>'
 const scenery = '<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>'
 const find = selector => root.querySelector(selector)
-let active = 'loading', category = 0
+let active = 'locked', category = 0, digits = '', checking = false
+let unlocked = false
+const pinHash = 'e39eef82f61b21e2e7f762fcc4307358f165757f2e77ec855d6992f7e0191932'
 
 // Keep the display awake across lessons, reading and downloads. Track the
 // request itself so leaving the page before it resolves still releases it.
@@ -53,7 +58,7 @@ function releaseScreen() {
   retryScreenAt = 0
 }
 function keepScreenOn() {
-  if (active === 'loading' || document.hidden || screenRequest || !navigator.wakeLock?.request || Date.now() < retryScreenAt) return
+  if (!unlocked || document.hidden || screenRequest || !navigator.wakeLock?.request || Date.now() < retryScreenAt) return
   const request = screenRequest = Promise.resolve().then(() => navigator.wakeLock.request('screen'))
   function clear() {
     if (screenRequest === request) screenRequest = null
@@ -73,8 +78,72 @@ window.addEventListener('pagehide', releaseScreen)
 document.addEventListener('pointerdown', keepScreenOn, {passive:true})
 document.addEventListener('keydown', keepScreenOn)
 
+function showLock() {
+  closeSettings()
+  unlocked = false
+  releaseScreen()
+  digits = ''
+  active = 'locked'
+  resetScreen()
+  root.innerHTML = `${scenery}${orientationButton}
+    ${'serviceWorker' in navigator ? `<button id="repair">${icon('repair')}修复</button>` : ''}
+    <div class="gate">
+    <div class="mascot">${logo}<img src="./bunny.svg" alt=""></div>
+    <section class="pad">
+      <h2>${icon('lock')}请输入访问密码</h2>
+      <div class="pins" aria-label="四位数字密码"><i></i><i></i><i></i><i></i></div>
+      <div class="pin-error" role="alert"></div>
+      <div class="keypad">
+        ${[1,2,3,4,5,6,7,8,9,'清空',0,'退格'].map(key =>
+          `<button data-key="${key}" aria-label="${key}">${key === '退格' ? icon('erase') : key}</button>`).join('')}
+      </div>
+    </section></div>`
+  find('.keypad').onclick = event => {
+    const key = event.target.closest('[data-key]')?.dataset.key
+    if (key) enterDigit(key)
+  }
+  bindOrientation()
+  if ('serviceWorker' in navigator) bindOffline()
+  find('.brand').onclick = bounce
+  window.schulteReady = true
+}
 function bounce() {
   find('.brand')?.animate([{transform:'scale(1)'},{transform:'scale(1.09) rotate(-3deg)'},{transform:'scale(1)'}], {duration:390})
+}
+function progress() {
+  root.querySelectorAll('.pins i').forEach((el,i) => el.classList.toggle('filled',i < digits.length))
+}
+async function enterDigit(key) {
+  if (active !== 'locked' || checking) return
+  find('.pin-error').textContent = ''
+  if (key === '清空') digits = ''
+  else if (key === '退格') digits = digits.slice(0,-1)
+  else if (/^[0-9]$/.test(key)) digits += key
+  progress()
+  if (digits.length !== 4) return
+  checking = true
+  // A local access gate only. No session token or successful PIN is persisted.
+  let ok
+  try {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(digits))
+    ok = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2,'0')).join('') === pinHash
+  } catch {
+    // Non-secure LAN previews on devices without Web Crypto.
+    ok = digits === String(2 ** 10)
+  }
+  digits = ''
+  if (!ok) {
+    progress()
+    find('.pin-error').textContent = '密码不对，再试一次'
+    checking = false
+    find('.pins').animate?.([{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}], {duration:160,iterations:2})
+    return
+  }
+  await startProgress(importProgress, showHome)
+  checking = false
+  unlocked = true
+  keepScreenOn()
+  showHome()
 }
 async function importProgress() {
   if (!window.isAndroidApp || get('migrated', false)) return
@@ -100,12 +169,13 @@ function art(name) {
   return '<strong>' + name + '</strong>'
 }
 function showHome() {
+  if (!unlocked) return
   active = 'home'
   resetScreen(showHome)
   const items = groups[category][1]
   root.innerHTML = `${scenery}<div class="hub">
-    <header>${orientationButton}${logo}
-      <button id="audio" aria-label="音效${sound() ? '开':'关'}">${icon(sound() ? 'sound':'mute')}<span>音效${sound() ? '开':'关'}</span></button></header>
+    <header><button id="relock" aria-label="锁定">${icon('lock')}<span>锁定</span></button>${logo}
+      <div class="view-actions">${orientationButton}<button id="audio" aria-label="音效${sound() ? '开':'关'}">${icon(sound() ? 'sound':'mute')}<span>音效${sound() ? '开':'关'}</span></button></div></header>
     <nav aria-label="选择学习内容">${groups.map(([name],i) =>
       `<button data-category="${i}" aria-pressed="${category === i}">${name}</button>`).join('')}</nav>
     <section class="tiles ${category ? 'four':''}">${items.map(([id,label,description,image]) =>
@@ -130,6 +200,7 @@ function showHome() {
     showHome()
     if (sound()) play('./raw/sound_button.wav')
   }
+  find('#relock').onclick = showLock
   root.querySelectorAll('[data-category]').forEach(button => {
     button.onclick = () => { category = Number(button.dataset.category); showHome() }
   })
@@ -149,7 +220,7 @@ function showHome() {
 }
 window.schulteBack = () => {
   if (closeSettings()) return true
-  if (active === 'loading' || active === 'home') return false
+  if (!unlocked || active === 'home') return false
   back()
   return true
 }
@@ -158,16 +229,19 @@ window.addEventListener('popstate', () => {
 })
 window.addEventListener('keydown', event => {
   if (event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
-  if (event.key === 'Escape') window.schulteBack()
+  if (!document.querySelector('#resource-panel').hidden) {
+    if (event.key === 'Escape') closeSettings()
+    return
+  }
+  if (!unlocked) {
+    if (/^\d$/.test(event.key)) enterDigit(event.key)
+    else if (event.key === 'Backspace') enterDigit('退格')
+    else if (event.key === 'Escape' || event.key === 'Delete') enterDigit('清空')
+    else return
+    event.preventDefault()
+  } else if (event.key === 'Escape') window.schulteBack()
 })
-window.addEventListener('pageshow', event => { if (event.persisted) keepScreenOn() })
+window.addEventListener('pageshow', event => { if (event.persisted) showLock() })
 
-async function start() {
-  startServices()
-  await startProgress(importProgress, showHome)
-  showHome()
-  window.schulteReady = true
-  keepScreenOn()
-}
-
-start()
+showLock()
+startServices()

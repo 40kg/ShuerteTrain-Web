@@ -1,9 +1,9 @@
-import {root, get, set, toast} from './common.js?v=1cb549aa53d0'
-import {showProgress} from './progress.js?v=1cb549aa53d0'
-import {clearModelCache} from './voice.js?v=1cb549aa53d0'
-import {watchUpdates, renderUpdate, updating} from './updates.js?v=1cb549aa53d0'
+import {root, get, set, toast} from './common.js?v=a509922353b2'
+import {showProgress} from './progress.js?v=a509922353b2'
+import {clearModelCache} from './voice.js?v=a509922353b2'
+import {watchUpdates, renderUpdate, updating} from './updates.js?v=a509922353b2'
 
-const version = '1cb549aa53d0'
+const version = 'a509922353b2'
 const service = navigator.serviceWorker
 let registration
 const offlineRelease = get('offlineRelease', '')
@@ -16,7 +16,7 @@ const percentSaved = ({saved, total}) => Math.min(99.99, Math.floor(10000 * save
 
 // Start installing at page load. Only download the full library after confirmation.
 function registerOffline() {
-  registration = service.register('./sw.js?v=1cb549aa53d0', {updateViaCache:'none'}).catch(() => null)
+  registration = service.register('./sw.js?v=a509922353b2', {updateViaCache:'none'}).catch(() => null)
 }
 
 export function startServices() {
@@ -69,10 +69,10 @@ find('progress-tab').onclick = () => {
 }
 
 export function bindOffline() {
-  const button = find('settings')
+  const button = find('settings') || find('repair')
   button.onclick = () => {
-    find('resource-title').textContent = '设置'
-    find('settings-tabs').hidden = !service
+    find('resource-title').textContent = button.id === 'settings' ? '设置' : '资源修复'
+    find('settings-tabs').hidden = button.id !== 'settings' || !service
     selectPage(!service)
     panel.hidden = false
     root.inert = true
@@ -91,7 +91,7 @@ export function closeSettings() {
   find('settings-tabs').hidden = true
   find('progress-page').hidden = true
   render()
-  const button = find('settings')
+  const button = find('settings') || find('repair')
   button?.focus()
   return true
 }

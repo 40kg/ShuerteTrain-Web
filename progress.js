@@ -1,5 +1,5 @@
-import {get, set, storedKeys, watchStorage, importSettings, toast} from './common.js?v=1cb549aa53d0'
-import {refreshOrientation} from './orientation.js?v=1cb549aa53d0'
+import {get, set, storedKeys, watchStorage, importSettings, toast} from './common.js?v=a509922353b2'
+import {refreshOrientation} from './orientation.js?v=a509922353b2'
 
 const format = 'shuerte-progress'
 const limit = 256 * 1024
@@ -11,7 +11,7 @@ let current, history = [], refreshHome, nativeError = false, persistent = false
 let serial = Promise.resolve(), revision = 0, picking = false
 
 // Only known game settings and progress can cross the app or document boundary.
-// Imported books, migration markers and cache metadata are device-local.
+// Imported books, PIN state, migration markers and cache metadata are device-local.
 function accepted(key, value) {
   if (/^(sound|landscape|book_chinese|english_repeat_line)$/.test(key)) return typeof value === 'boolean'
   if (key === 'board_shape') return ['pebble','circle','heart','honeycomb','target','triangle','brick'].includes(value)
@@ -67,6 +67,7 @@ let canSave = false
 function changed(key, value) {
   if (accepted(key, value)) saveChanges()
 }
+// A rotation on the password screen should survive a subsequent native restore.
 watchStorage(changed)
 
 function saveChanges() {
@@ -102,10 +103,10 @@ async function requestPersistence() {
       persistent = await navigator.storage.persist()
     }
     render()
-  } catch { /* A denied request never blocks startup. */ }
+  } catch { /* A denied request never blocks the password screen. */ }
 }
 
-// At startup, prefer the newest valid copy,
+// Only read native data after a successful PIN. Prefer the newest valid copy,
 // fill missing keys, and run the older v1 migration only if no backup exists.
 export async function startProgress(migrate, refresh) {
   refreshHome = refresh
