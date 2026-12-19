@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>夏夏爱学习 · 连接书架</title>
+<style>
+  body { background:#e2f5ee; color:#154735; text-align:center; margin:20vh auto; font:18px/1.6 system-ui }
+  a { color:inherit }
+</style>
+<h2>夏夏爱学习</h2>
+<p role="status">正在连接书架…</p>
+<a href="./">返回首页</a>
+<script>
+  const shelfCode = new URLSearchParams(location.hash.slice(1)).get('s');
+  history.replaceState(null, '', location.pathname);
+</script>
+<script type="module">
+  import {connectShelf} from './shelf.js?v=c3788524f554';
+  try {
+    if (!shelfCode) throw Error('请重新扫描书架码');
+    await connectShelf(shelfCode);
+    location.replace('./');
+  } catch (error) {
+    document.querySelector('p').textContent = error.message;
+  }
+</script>
+</html>

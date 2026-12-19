@@ -1,6 +1,6 @@
-import { preparePoem, poemSegment, explain } from './poem-study.js?v=a509922353b2'
-import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=a509922353b2'
-import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=a509922353b2'
+import { preparePoem, poemSegment, explain } from './poem-study.js?v=c3788524f554'
+import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=c3788524f554'
+import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=c3788524f554'
 
 function ruby(part) {
   const notes = part.hint.split(/\s+/)

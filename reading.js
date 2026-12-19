@@ -1,5 +1,7 @@
-import {root, home, onLeave, get, set, toast, esc} from './common.js?v=a509922353b2';
-import {Unzip, UnzipInflate} from './fflate.js?v=a509922353b2';
+import {root, home, onLeave, get, set, toast, esc} from './common.js?v=c3788524f554';
+import {Unzip, UnzipInflate} from './fflate.js?v=c3788524f554';
+
+import {savedShelf, connectShelf, downloadBook} from './shelf.js?v=c3788524f554';
 
 const maxBook = 450 * 1024 * 1024;
 const txtName = 'animal_escape.txt';
@@ -39,11 +41,12 @@ async function unpack(file, signal, progress) {
   const names = new Set();
   let size = 0;
   const zip = new Unzip(entry => {
-    const name = entry.name;
+    const webp = /^pages\/\d{3}\.webp$/.test(entry.name);
+    const name = webp ? entry.name.replace('.webp', '.jpg') : entry.name;
     if (name === 'pages/') return;
     if (!(entryName.test(name) || name === 'book.json') || names.has(name)) throw Error('书包文件名无效或重复');
     names.add(name);
-    const type = name.endsWith('.jpg') ? 'image/jpeg' : name.endsWith('.m4a') ? 'audio/mp4' : 'text/plain';
+    const type = webp ? 'image/webp' : name.endsWith('.jpg') ? 'image/jpeg' : name.endsWith('.m4a') ? 'audio/mp4' : 'text/plain';
     const chunks = [];
     entry.ondata = (error, chunk, final) => {
       if (error) throw error;
@@ -220,7 +223,7 @@ export async function reading() {
   const signal = controller.signal;
   const urls = [];
   let generation = 0, track, chapter = 0;
-  let progressPrefix = '', catalog = [], current;
+  let progressPrefix = '', catalog = [], current, shelf;
 
   function save() {
     if (track?.readyState) set(progressPrefix + 'position' + chapter, Math.round(track.currentTime * 1000));
@@ -257,15 +260,28 @@ export async function reading() {
     shelfButton.hidden = true;
     heading.textContent = '课外阅读';
     const books = [...catalog];
-    const imported = books.some(book => bookTitle(book.title) === legacyTitle);
     const currentTitle = current && bookTitle(current.title);
-    if (currentTitle && !(imported && currentTitle === legacyTitle)) {
+    if (currentTitle && !books.some(book => bookTitle(book.title) === currentTitle)) {
       books.unshift({id: 'current', title: currentTitle});
     }
-    if (!imported && currentTitle !== legacyTitle) {
+    const missing = shelf?.entries.filter(entry => !books.some(book =>
+      book.id === entry.id || (entry.title === legacyTitle && bookTitle(book.title) === legacyTitle))) || [];
+    books.push(...missing);
+    if (!books.some(book => bookTitle(book.title) === legacyTitle)) {
       books.unshift({id: previewId, title: legacyTitle, preview: true});
     }
+    const mb = bytes => Math.ceil(bytes / 1000000) + ' MB';
     content.innerHTML = `<div class="rd-shelf">
+      ${shelf ? `<div class="rd-download">
+        <span role="status">已离线保存 ${shelf.entries.length - missing.length} / ${shelf.entries.length} 本</span>
+        ${missing.length ? `<button class="primary" data-all>全部离线下载 · ${mb(missing.reduce((n,b) => n+b.size,0))}</button>
+          <button data-stop hidden>停止下载</button>` : ''}
+        </div>` : `<details class="rd-connect">
+          <summary>连接书架</summary>
+          <p>首次使用请用相机扫描专属二维码，或在这里粘贴书架码。</p>
+          <form><input type="password" aria-label="书架码" placeholder="32 位书架码" autocomplete="off" required>
+            <button class="primary">连接</button></form>
+        </details>`}
       <div class="rd-books">
         ${books.map(book => {
           const status = shelfStatus(book.id);
@@ -273,15 +289,70 @@ export async function reading() {
             ${status ? `<small class="rd-status" data-status="${status}">${statusLabel[status]}</small>` : ''}
             <strong>${esc(bookTitle(book.title))}</strong>
             ${book.preview ? '<small>试读</small>' :
-              book.audio ? `<small>${book.synthetic ? '合成朗读' : '有朗读'}</small>` : ''}</button>`;
+              book.audio ? `<small>${book.synthetic ? '合成朗读' : '有朗读'}</small>` : ''}
+            ${book.parts ? `<small>下载阅读 · ${mb(book.size)}</small>` : shelf ? '<small class="rd-ready">可离线阅读</small>' : ''}</button>`;
         }).join('')}
       </div>
-      <p class="rd-hint">支持批量导入 ZIP 书包和 UTF-8 TXT。书目只保存在此浏览器或 App。</p>
+      <p class="rd-hint">${shelf ? '离线书籍保存在当前浏览器。下载时请保持此页打开，停止后可继续下载剩余书籍。' :
+        '支持批量导入 ZIP 书包和 UTF-8 TXT。导入的书目只保存在此浏览器或 App。'}</p>
     </div>`;
+    const form = $('.rd-connect form');
+    if (form) form.onsubmit = async event => {
+      event.preventDefault();
+      try {
+        const library = await connectShelf(form.querySelector('input').value);
+        if (signal.aborted) return;
+        shelf = library;
+        showShelf();
+      } catch (error) { toast(error.message); }
+    };
+    if ($('[data-all]')) $('[data-all]').onclick = () => download(missing, false);
     content.querySelectorAll('[data-book]').forEach(button => {
-      button.onclick = () => openBook(button.dataset.book);
+      button.onclick = () => {
+        const entry = missing.find(book => book.id === button.dataset.book);
+        if (entry) download([entry], true);
+        else openBook(button.dataset.book);
+      };
     });
     content.scrollTop = 0;
+  }
+
+  async function download(queue, openAfter) {
+    const job = new AbortController();
+    const stop = () => job.abort();
+    signal.addEventListener('abort', stop);
+    const status = $('.rd-download span');
+    const stopButton = $('[data-stop]');
+    stopButton.onclick = stop;
+    stopButton.hidden = false;
+    $('[data-all]').hidden = true;
+    openFile.disabled = true;
+    content.querySelectorAll('[data-book]').forEach(button => { button.disabled = true; });
+    content.scrollTop = 0;
+    try {
+      for (const [i, entry] of queue.entries()) {
+        if (job.signal.aborted) break;
+        const report = percent => {
+          status.textContent = `${i + 1}/${queue.length} · ${entry.title} · ${Math.floor(percent)}%`;
+        };
+        report(0);
+        const file = await downloadBook(entry, shelf.key, job.signal, fraction => report(90 * fraction));
+        const book = await unpack(file, job.signal, percent => report(90 + percent / 10));
+        if (book.title !== entry.title || book.grade !== entry.grade) throw Error('书目不匹配，请更新网页');
+        if (job.signal.aborted) break;
+        await bookStorage(entry.id, book);
+        catalog.push({id:entry.id, title:entry.title, grade:entry.grade, audio:entry.audio, synthetic:entry.synthetic});
+      }
+    } catch (error) {
+      if (!job.signal.aborted) toast(error.name === 'QuotaExceededError' ? '设备存储空间不足' : error.message);
+    } finally {
+      signal.removeEventListener('abort', stop);
+      if (!signal.aborted) {
+        openFile.disabled = false;
+        if (openAfter && !job.signal.aborted && catalog.some(b => b.id === queue[0].id)) await openBook(queue[0].id);
+        else showShelf();
+      }
+    }
   }
 
   async function openBook(id) {
@@ -571,10 +642,11 @@ export async function reading() {
 
   openFile.disabled = true;
   try {
-    const [entries, old] = await Promise.all([
-      bookStorage().catch(() => []), bookStorage('current').catch(() => null)
+    const [entries, old, library] = await Promise.all([
+      bookStorage().catch(() => []), bookStorage('current').catch(() => null), savedShelf()
     ]);
     catalog = entries;
+    shelf = library;
     current = old || await legacyBook(signal);
     if (signal.aborted) return;
     const open = get('reading.open', current ? 'current' : '');

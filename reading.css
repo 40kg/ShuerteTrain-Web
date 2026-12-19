@@ -153,6 +153,30 @@
 @container stage (max-width: 430px) {
   .rd-top:has([data-shelf]:not([hidden])) [data-home] { display: none; }
 }
+.rd-connect, .rd-download {
+  margin-bottom: var(--rd-gap);
+  padding: 12px 16px;
+  background: #ffffffc9;
+  border-radius: 16px;
+}
+.rd-connect summary { cursor: pointer; font-weight: bold; color: var(--green); }
+.rd-connect form, .rd-download {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rd-download { justify-content: space-between; color: var(--green); font-weight: 700; }
+.rd-download span { flex: 1 1 150px; overflow-wrap: anywhere; }
+.rd-connect input {
+  min-width: 120px;
+  flex: 1;
+  border: 1px solid #9fc8b8;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 16px;
+}
+.rd-books .rd-ready { color: var(--green); }
 }
 @supports not (container-type: size) {
 .rd {
@@ -309,4 +333,28 @@
 @media (max-width: 430px) {
   .rd-top:has([data-shelf]:not([hidden])) [data-home] { display: none; }
 }
+.rd-connect, .rd-download {
+  margin-bottom: var(--rd-gap);
+  padding: 12px 16px;
+  background: #ffffffc9;
+  border-radius: 16px;
+}
+.rd-connect summary { cursor: pointer; font-weight: bold; color: var(--green); }
+.rd-connect form, .rd-download {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rd-download { justify-content: space-between; color: var(--green); font-weight: 700; }
+.rd-download span { flex: 1 1 150px; overflow-wrap: anywhere; }
+.rd-connect input {
+  min-width: 120px;
+  flex: 1;
+  border: 1px solid #9fc8b8;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 16px;
+}
+.rd-books .rd-ready { color: var(--green); }
 }
