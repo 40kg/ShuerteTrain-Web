@@ -1,6 +1,7 @@
 @supports (container-type: size) {
 .rd {
   --rd-gap: clamp(8px, 2cqmin, 22px);
+  --rd-title: #101b29;
   max-width: 1440px;
   height: 100%;
   display: flex;
@@ -17,6 +18,7 @@
 }
 .rd [hidden] { display: none; }
 .rd-top h2 {
+  color: var(--rd-title);
   text-align: center;
   line-height: 1.4;
   font-size: clamp(18px, 3.5cqmin, 34px);
@@ -34,11 +36,27 @@
   align-items: flex-start;
   gap: 3px;
   min-height: 56px;
+  padding-inline: 12px;
   text-align: left;
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.rd-books small, .rd-hint { color: var(--muted); }
+.rd-books strong {
+  color: var(--rd-title);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+/* A download temporarily disables the whole shelf. Keep titles legible. */
+.rd-books button:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  background: #f5f8f5;
+  box-shadow: none;
+}
+.rd-books small { color: #465c59; font-weight: 500; }
+.rd-hint { color: var(--muted); }
 .rd .rd-status { font-weight: 750; color: var(--green); }
 .rd .rd-status[data-status=done] { color: #b42318; }
 .rd-layout nav .rd-status { display: block; margin-bottom: 3px; }
@@ -92,13 +110,14 @@
   background: transparent;
   box-shadow: none;
   border-color: transparent;
-  color: var(--muted);
-  font-weight: 500;
+  color: var(--rd-title);
+  font-size: 17px;
+  font-weight: 600;
   text-align: left;
 }
 .rd-layout nav [aria-current=true] {
   background: var(--mint);
-  color: var(--green);
+  color: #004c38;
   font-weight: 750;
   border-color: var(--line);
 }
@@ -113,7 +132,7 @@
   display: none;
   width: 100%;
   padding: .6em;
-  color: var(--ink);
+  color: var(--rd-title);
   background: white;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -181,6 +200,7 @@
 @supports not (container-type: size) {
 .rd {
   --rd-gap: clamp(8px, 2vmin, 22px);
+  --rd-title: #101b29;
   max-width: 1440px;
   height: 100%;
   display: flex;
@@ -197,6 +217,7 @@
 }
 .rd [hidden] { display: none; }
 .rd-top h2 {
+  color: var(--rd-title);
   text-align: center;
   line-height: 1.4;
   font-size: clamp(18px, 3.5vmin, 34px);
@@ -214,11 +235,27 @@
   align-items: flex-start;
   gap: 3px;
   min-height: 56px;
+  padding-inline: 12px;
   text-align: left;
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.rd-books small, .rd-hint { color: var(--muted); }
+.rd-books strong {
+  color: var(--rd-title);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+/* A download temporarily disables the whole shelf. Keep titles legible. */
+.rd-books button:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  background: #f5f8f5;
+  box-shadow: none;
+}
+.rd-books small { color: #465c59; font-weight: 500; }
+.rd-hint { color: var(--muted); }
 .rd .rd-status { font-weight: 750; color: var(--green); }
 .rd .rd-status[data-status=done] { color: #b42318; }
 .rd-layout nav .rd-status { display: block; margin-bottom: 3px; }
@@ -272,13 +309,14 @@
   background: transparent;
   box-shadow: none;
   border-color: transparent;
-  color: var(--muted);
-  font-weight: 500;
+  color: var(--rd-title);
+  font-size: 17px;
+  font-weight: 600;
   text-align: left;
 }
 .rd-layout nav [aria-current=true] {
   background: var(--mint);
-  color: var(--green);
+  color: #004c38;
   font-weight: 750;
   border-color: var(--line);
 }
@@ -293,7 +331,7 @@
   display: none;
   width: 100%;
   padding: .6em;
-  color: var(--ink);
+  color: var(--rd-title);
   background: white;
   border: 1px solid var(--line);
   border-radius: 12px;
