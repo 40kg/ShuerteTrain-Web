@@ -195,6 +195,14 @@
 .ls-english nav { scroll-padding-top: 60px; }
 .ls-english .ls-jump { min-width: 0; overflow-wrap: anywhere; }
 
+.ls-recite nav { -webkit-touch-callout: none; -webkit-user-select: none; }
+.ls-recite nav:not(.ls-multi) .ls-check { display: none; }
+.ls-recite .ls-tools button { padding-inline: .4em; }
+.ls-recite .ls-multi .ls-check { flex-basis: 42px; height: 42px; }
+.ls-recite .ls-multi .ls-jump { min-width: 0; overflow-wrap: anywhere; }
+.ls-recite .ls-multi .ls-jump.ls-current { background: var(--paper); border-color: var(--line); }
+.ls-multi .ls-nav-row:has(.ls-check[aria-pressed=true]) .ls-jump { background: var(--mint); border-color: var(--green); }
+
 /* Keep the poem and the reading notes independently scrollable. */
 .ls-study {
   --mark: #ce3d37;
@@ -533,6 +541,14 @@
 .ls-page .ls-section-title:disabled { opacity: 1; cursor: default; }
 .ls-english nav { scroll-padding-top: 60px; }
 .ls-english .ls-jump { min-width: 0; overflow-wrap: anywhere; }
+
+.ls-recite nav { -webkit-touch-callout: none; -webkit-user-select: none; }
+.ls-recite nav:not(.ls-multi) .ls-check { display: none; }
+.ls-recite .ls-tools button { padding-inline: .4em; }
+.ls-recite .ls-multi .ls-check { flex-basis: 42px; height: 42px; }
+.ls-recite .ls-multi .ls-jump { min-width: 0; overflow-wrap: anywhere; }
+.ls-recite .ls-multi .ls-jump.ls-current { background: var(--paper); border-color: var(--line); }
+.ls-multi .ls-nav-row:has(.ls-check[aria-pressed=true]) .ls-jump { background: var(--mint); border-color: var(--green); }
 
 /* Keep the poem and the reading notes independently scrollable. */
 .ls-study {

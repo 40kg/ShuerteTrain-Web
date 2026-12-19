@@ -1,6 +1,6 @@
-import { preparePoem, poemSegment, explain } from './poem-study.js?v=d76689ac8bd4'
-import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=d76689ac8bd4'
-import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=d76689ac8bd4'
+import { preparePoem, poemSegment, explain } from './poem-study.js?v=d66742f107d8'
+import { root, home, onLeave, onBack, get, set, toast, play, stop, esc } from './common.js?v=d66742f107d8'
+import { loadCourse, illustrations, migrateSelections } from './lesson-data.js?v=d66742f107d8'
 
 function ruby(part) {
   const notes = part.hint.split(/\s+/)
@@ -15,6 +15,37 @@ function toggle(set, value) {
 
 function button(action, label, style = '', disabled = false) {
   return `<button data-act="${action}" class="${style}" ${disabled ? 'disabled' : ''}>${label}</button>`
+}
+
+function bindPoemHold(nav, signal, select) {
+  let start, timer, held = false
+  function cancel() {
+    clearTimeout(timer)
+    start = null
+  }
+  nav.onpointerdown = e => {
+    cancel()
+    held = false
+    const row = e.target.closest('.ls-jump')
+    if (!row || !e.isPrimary || e.button !== 0) return
+    start = e
+    timer = setTimeout(() => {
+      held = true
+      select(row.dataset.act.split(':')[1])
+    }, 500)
+  }
+  nav.onpointermove = e => {
+    if (start && Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > 10) cancel()
+  }
+  nav.onpointerup = nav.onpointerleave = nav.onpointercancel = nav.onscroll = cancel
+  nav.oncontextmenu = e => e.preventDefault()
+  // A touch release can synthesize a click even after the selection changed.
+  nav.onclick = e => {
+    if (held && e.detail) e.stopPropagation()
+    held = false
+  }
+  document.addEventListener('visibilitychange', cancel, { signal })
+  signal.addEventListener('abort', cancel)
 }
 
 // Follow explicit song timings, falling back to the relative lengths of spoken lines.
@@ -167,8 +198,7 @@ export async function lessons(mode) {
       if (chinese) return `<h3>${u.label}</h3>` + u.sections.map(s => entry(u, s.lines[0], esc(s.title))).join('')
       const title = english ? `<b>${u.label}</b><small>${esc(u.title)}</small>`
         : `<span class="ls-num">${u.index + 1}</span><span>${esc(u.title)}<small>${esc(u.author)}</small></span>`
-      const check = !english && loop !== 'SELECTED' ? '' :
-        `<button data-act="check:${u.index}" class="ls-check" aria-label="选择${esc(u.title)}"
+      const check = `<button data-act="check:${u.index}" class="ls-check" aria-label="选择${esc(u.title)}"
           aria-pressed="${checkedUnits.has(u.id)}">${checkedUnits.has(u.id) ? '✓' : ''}</button>`
       return '<div class="ls-nav-row">' + entry(u, u.lines[0], title) + check + '</div>'
     }).join('')
@@ -238,14 +268,24 @@ export async function lessons(mode) {
   }
 
   function update() {
-    const count = poetry ? 0 : chosen().length
+    const count = poetry ? unitCount() : chosen().length
     find('.ls-action').innerHTML = poetry ? '<span>' + book.units.length + ' 首</span>' : collection
       ? button('clear-book', '清空' + (chinese ? '必背内容' : '合集'), '', !count)
       : button('pick', draft ? '取消' : chinese ? '选背诵' : '选内容', 'ls-pick')
-    find('.ls-tools').innerHTML = poetry || collection ? '' :
-      button('collection', collectionName + (count ? ' · ' + count + ' 句' : ''), 'ls-pick')
-      + (english ? button('play-units', '播放选中 (' + unitCount() + ')', 'ls-pick', !unitCount() || !!draft) : '')
-      + (english && count ? button('play-list', '播放合集', 'primary') : '')
+    const tools = find('.ls-tools')
+    if (poetry) {
+      const picking = loop === 'SELECTED'
+      nav.classList.toggle('ls-multi', picking)
+      tools.innerHTML = picking
+        ? button('play-units', '播放选中 (' + count + ')', 'primary', !count)
+          + button('exit-poems', '退出多选')
+        : button('pick-poems', '多选播放', 'ls-pick')
+    } else {
+      tools.innerHTML = collection ? '' :
+        button('collection', collectionName + (count ? ' · ' + count + ' 句' : ''), 'ls-pick')
+        + (english ? button('play-units', '播放选中 (' + unitCount() + ')', 'ls-pick', !unitCount() || !!draft) : '')
+        + (english && count ? button('play-list', '播放合集', 'primary') : '')
+    }
     page.classList.toggle('ls-no-notes', !showNotes)
     page.classList.toggle('ls-picking', !!draft)
     if (collection) {
@@ -282,14 +322,14 @@ export async function lessons(mode) {
       status.textContent = '点标题选整段，也可以逐句选择 · 已选 ' + draft.size + ' 句'
       return
     }
-    const loopTitle = custom ? '退出循环' : labels[loop] + (poetry && loop === 'SELECTED' ? ' (' + selected.size + ')' : '')
+    const loopTitle = custom ? '退出循环' : labels[loop] + (poetry && loop === 'SELECTED' ? ' (' + count + ')' : '')
     controls.innerHTML = button('prev', '上一句', '', !current.index && !custom)
       + button('toggle', speaking ? '停止' : playing ? '暂停' : '播放', 'primary')
       + button('next', '下一句', '', current.index === u.lines.length - 1 && !custom)
       + (poetry ? '' : button('repeat', '单句循环' + (repeat ? ' · 开' : ''), repeat ? 'ls-on' : '', !!custom))
       + button('loop', loopTitle)
       + button('notes', (showNotes ? '隐藏' : '显示') + (english ? '中文' : '拼音'))
-    status.textContent = poetry && loop === 'SELECTED' && !selected.size ? '请在目录中勾选想听的古诗'
+    status.textContent = poetry && loop === 'SELECTED' && !playing ? '点诗名可多选，点「播放选中」按目录顺序循环'
       : playing ? (poetry ? u.title : u.label) + ' · ' + (custom ? '所选循环' : repeat ? '单句循环' : labels[loop])
       : poetry ? '点字听读，点小喇叭听整句，按播放键连续听'
       : '点一句听朗读，或按播放键连续听'
@@ -446,6 +486,29 @@ export async function lessons(mode) {
     changeLoop('UNITS')
   }
 
+  function checkUnit(i) {
+    halt()
+    const id = book.units[i].id
+    toggle(checkedUnits, id)
+    if (english) {
+      set('english_checked_units', [...checkedUnits])
+      if (unitCount()) selectUnitLoop()
+      else changeLoop('POEM')
+    } else save()
+    const check = find(`[data-act="check:${i}"]`)
+    const checked = checkedUnits.has(id)
+    check.textContent = checked ? '✓' : ''
+    check.setAttribute('aria-pressed', String(checked))
+    update()
+  }
+
+  function pickPoems(index) {
+    changeLoop('SELECTED')
+    if (find('.ls-menu').offsetWidth) showMenu(true)
+    if (index != null && !selected.has(book.units[index].id)) return checkUnit(index)
+    pause()
+  }
+
   function action(cmd, i, j) {
     const u = current.unit
     switch (cmd) {
@@ -456,7 +519,13 @@ export async function lessons(mode) {
         nav.querySelector('.ls-current')?.scrollIntoView({ block: 'nearest' })
         return
       case 'book': return openBook(books[i])
+      case 'pick-poems': return pickPoems()
+      case 'exit-poems':
+        halt()
+        changeLoop('POEM')
+        break
       case 'jump': {
+        if (poetry && loop === 'SELECTED') return checkUnit(i)
         const resume = playing && !custom && !chinese && (loop !== 'UNITS' || checkedUnits.has(book.units[i].id))
         showMenu(false)
         draft = custom = null
@@ -466,20 +535,7 @@ export async function lessons(mode) {
         if (chinese) paper.querySelectorAll('.ls-section')[s.section.index].scrollIntoView({ block: 'start' })
         return
       }
-      case 'check': {
-        halt()
-        toggle(checkedUnits, book.units[i].id)
-        if (english) {
-          set('english_checked_units', [...checkedUnits])
-          if (unitCount()) selectUnitLoop()
-          else changeLoop('POEM')
-        } else save()
-        const check = find(`[data-act="check:${i}"]`)
-        const checked = checkedUnits.has(book.units[i].id)
-        check.textContent = checked ? '✓' : ''
-        check.setAttribute('aria-pressed', String(checked))
-        break
-      }
+      case 'check': return checkUnit(i)
       case 'pick':
         showMenu(false)
         halt()
@@ -520,7 +576,7 @@ export async function lessons(mode) {
         draft = custom = null
         return render()
       case 'play-units':
-        selectUnitLoop()
+        if (english) selectUnitLoop()
         showMenu(false)
         return move(queue()[0], true)
       case 'play-list':
@@ -552,12 +608,9 @@ export async function lessons(mode) {
           halt()
         } else if (poetry) {
           const modes = Object.keys(labels)
-          changeLoop(modes[(modes.indexOf(loop) + 1) % modes.length])
-          if (loop === 'SELECTED') {
-            halt()
-            if (root.clientWidth <= 700) showMenu(true)
-          }
-          renderNav()
+          const next = modes[(modes.indexOf(loop) + 1) % modes.length]
+          if (next === 'SELECTED') return pickPoems()
+          changeLoop(next)
         } else {
           if (english && loop === 'ALL' && unitCount()) {
             halt()
@@ -596,6 +649,7 @@ export async function lessons(mode) {
     if (!btn && poetry) return e.target.closest('.ls-seg')?.querySelector('.ls-speak').click()
     if (btn && !btn.disabled) action(...btn.dataset.act.split(':'))
   }
+  if (poetry) bindPoemHold(nav, signal, pickPoems)
   document.addEventListener('visibilitychange', hidden)
   onBack(back)
   openBook(books[0])
