@@ -1,10 +1,11 @@
-import { esc } from './common.js?v=a986754750ae'
-import { poems } from './poem-notes.js?v=a986754750ae'
+import { esc } from './common.js?v=6b8706164e49'
+import { poems } from './poem-notes.js?v=6b8706164e49'
 
 const audio = key => './assets/recitation/study/' + key + '.m4a'
 
 // Preserve the URLs used by older cached releases.
 const audioRevisions = {
+  lu_zhai_3_0: 'lu_zhai_3_0_ying',
   liang_zhou_ci_wang_han_2_2: 'liang_zhou_ci_wang_han_2_2_pipa_neutral',
   liang_zhou_ci_wang_han_2_6: 'liang_zhou_ci_wang_han_2_6_pipa_neutral'
 }
@@ -23,13 +24,10 @@ function syllable(pinyin) {
 }
 
 export function preparePoem(unit) {
-  // 教师教学用书释“景”为日光。仅 Web 使用这句新录音，保留原始朗读。
+  // 《鹿柴》沿用题库拼音，保留当前逐句和连读录音。
   if (unit.id === 'lu_zhai') {
     const line = unit.lines.find(s => s.parts[0].text === '返景入深林，')
-    if (line) {
-      line.parts[0].hint = 'fǎn jǐng rù shēn lín'
-      line.src = audio('lu_zhai_03')
-    }
+    if (line) line.src = audio('lu_zhai_03')
   }
   unit.taps = []
   const notes = poems[unit.id]
