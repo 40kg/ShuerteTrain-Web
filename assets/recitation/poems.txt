@@ -197,3 +197,12 @@ line 忽闻岸上踏歌声。 | hū wén àn shàng tà gē shēng
 line 桃花潭水深千尺， | táo huā tán shuǐ shēn qiān chǐ
 line 不及汪伦送我情。 | bù jí wāng lún sòng wǒ qíng
 end
+
+poem huang_he_lou
+title 黄鹤楼送孟浩然之广陵 | huáng hè lóu sòng mèng hào rán zhī guǎng líng
+author [唐] 李白 | táng lǐ bái
+line 故人西辞黄鹤楼， | gù rén xī cí huáng hè lóu
+line 烟花三月下扬州。 | yān huā sān yuè xià yáng zhōu
+line 孤帆远影碧空尽， | gū fān yuǎn yǐng bì kōng jìn
+line 惟见长江天际流。 | wéi jiàn cháng jiāng tiān jì liú
+end

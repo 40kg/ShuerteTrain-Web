@@ -1,4 +1,4 @@
-import index from './shelf-index.js?v=c838b62ee9d4';
+import index from './shelf-index.js?v=a986754750ae';
 
 // Separate from learning progress, which can be exported and shared.
 const storageKey = 'summer.private-shelf.v1';

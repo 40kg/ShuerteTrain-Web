@@ -1,6 +1,7 @@
 // Use the textbook / recording manifests directly. Segment 00 is always the title.
 // A section heading consumes no clip. A poem title and its author share one clip.
 const poemAudio = {
+  huang_he_lou: {splitAtPauses: true},
   jing_ye_si: {splitAtPauses: true},
   wang_lu_shan_pu_bu: {splitAtPauses: true, suffix: '-v2'},
   zeng_wang_lun: {splitAtPauses: true, suffix: '-v2'}
