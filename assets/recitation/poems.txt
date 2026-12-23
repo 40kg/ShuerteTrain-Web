@@ -206,3 +206,12 @@ line 烟花三月下扬州。 | yān huā sān yuè xià yáng zhōu
 line 孤帆远影碧空尽， | gū fān yuǎn yǐng bì kōng jìn
 line 惟见长江天际流。 | wéi jiàn cháng jiāng tiān jì liú
 end
+
+poem zao_fa_bai_di_cheng
+title 早发白帝城 | zǎo fā bái dì chéng
+author [唐] 李白 | táng lǐ bái
+line 朝辞白帝彩云间， | zhāo cí bái dì cǎi yún jiān
+line 千里江陵一日还。 | qiān lǐ jiāng líng yí rì huán
+line 两岸猿声啼不住， | liǎng àn yuán shēng tí bú zhù
+line 轻舟已过万重山。 | qīng zhōu yǐ guò wàn chóng shān
+end

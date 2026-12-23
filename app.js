@@ -1,11 +1,11 @@
-import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=6b8706164e49'
-import {training} from './training.js?v=6b8706164e49'
-import {lessons} from './lessons.js?v=6b8706164e49'
-import {english} from './english.js?v=6b8706164e49'
-import {reading} from './reading.js?v=6b8706164e49'
-import {bindOrientation} from './orientation.js?v=6b8706164e49'
-import {startProgress} from './progress.js?v=6b8706164e49'
-import {startServices, bindOffline, closeSettings} from './offline.js?v=6b8706164e49'
+import {root, resetScreen, back, get, set, sound, toast, play} from './common.js?v=69ef97dd49ac'
+import {training} from './training.js?v=69ef97dd49ac'
+import {lessons} from './lessons.js?v=69ef97dd49ac'
+import {english} from './english.js?v=69ef97dd49ac'
+import {reading} from './reading.js?v=69ef97dd49ac'
+import {bindOrientation} from './orientation.js?v=69ef97dd49ac'
+import {startProgress} from './progress.js?v=69ef97dd49ac'
+import {startServices, bindOffline, closeSettings} from './offline.js?v=69ef97dd49ac'
 
 window.isAndroidApp = navigator.userAgent.includes('ShuerteApp/2')
 const groups = [

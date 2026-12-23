@@ -1,5 +1,5 @@
-import { esc } from './common.js?v=6b8706164e49'
-import { poems } from './poem-notes.js?v=6b8706164e49'
+import { esc } from './common.js?v=69ef97dd49ac'
+import { poems } from './poem-notes.js?v=69ef97dd49ac'
 
 const audio = key => './assets/recitation/study/' + key + '.m4a'
 
@@ -10,7 +10,7 @@ const audioRevisions = {
   liang_zhou_ci_wang_han_2_6: 'liang_zhou_ci_wang_han_2_6_pipa_neutral'
 }
 // 常用多音字，含诗中借用的读音。变调的“一、不”照题库读，不当作多音字。
-const polyphonic = '凉其王饮上场莫几知少家大衰相见识处觉雨落勒朝似笼盖塞万长还将教度雀尽更绿叶谁渐亲片间峤解过尺曲红看色当汗中乐可采行节作空柴语景苔舍为思地瀑乘踏'
+const polyphonic = '凉其王饮上场莫几知少家大衰相见识处觉雨落勒朝似笼盖塞万长还将教度雀尽更绿叶谁渐亲片间峤解过尺曲红看色当汗中乐可采行节作空柴语景苔舍为思地瀑乘踏发重过'
 const speaker = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>'
 
 // Normalize the marked syllable to its recording key, e.g. lǜ → lv4.
