@@ -1,7 +1,7 @@
-import {root, home, onLeave, get, set, toast, esc} from './common.js?v=f0445911fb5c';
-import {Unzip, UnzipInflate} from './fflate.js?v=f0445911fb5c';
+import {root, home, onLeave, get, set, toast, esc} from './common.js?v=88fd58ca82cf';
+import {Unzip, UnzipInflate} from './fflate.js?v=88fd58ca82cf';
 
-import {savedShelf, connectShelf, downloadBook} from './shelf.js?v=f0445911fb5c';
+import {savedShelf, connectShelf, downloadBook} from './shelf.js?v=88fd58ca82cf';
 
 const maxBook = 450 * 1024 * 1024;
 const txtName = 'animal_escape.txt';

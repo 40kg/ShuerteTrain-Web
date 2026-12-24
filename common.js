@@ -127,7 +127,9 @@ export function audioChannel(player = new Audio()) {
     }
     release()
   }
-  function play(src, onEnded, onError, {from, blob, stallTimeout} = {}) {
+  // Every sequence depends on its completion callback. A silent interruption
+  // must not leave it waiting forever. Explicit stop() cancels the timer.
+  function play(src, onEnded, onError, {from, blob, stallTimeout = onEnded ? 6000 : 0} = {}) {
     stop()
     const retry = repairURL(src)
     async function attempt(url, start, data) {
