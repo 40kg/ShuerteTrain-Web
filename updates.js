@@ -1,8 +1,8 @@
-import {toast} from './common.js?v=69ef97dd49ac'
+import {toast} from './common.js?v=f0445911fb5c'
 
 // Checking only reads the version file. A page that has already started must
 // never navigate on its own, even if the connection comes back mid-lesson.
-const version = '69ef97dd49ac'
+const version = 'f0445911fb5c'
 const service = navigator.serviceWorker
 const interval = 15 * 60 * 1000
 let render, target, timer, check, failures = 0
@@ -83,7 +83,7 @@ export function renderUpdate(blocked) {
 // Wait for this specific worker, not serviceWorker.ready (which can resolve
 // immediately to the previous release). Reject if installation is rolled back.
 async function prepare(next) {
-  const url = new URL('./sw.js?v=69ef97dd49ac', location.href)
+  const url = new URL('./sw.js?v=f0445911fb5c', location.href)
   url.search = '?v=' + next
   if (service.controller?.scriptURL === url.href && service.controller.state === 'activated') return
   const registration = service.register(url.href, {updateViaCache:'none'})
