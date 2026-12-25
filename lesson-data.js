@@ -1,7 +1,7 @@
 // Use the textbook / recording manifests directly. Segment 00 is always the title.
 // A section heading consumes no clip. A poem title and its author share one clip.
 const poemAudio = {
-  bie_dong_da: {splitAtPauses: true},
+  bie_dong_da: {splitAtPauses: true, files: {4: '04-v2.wav'}},
   wang_tian_men_shan: {splitAtPauses: true},
   zao_fa_bai_di_cheng: {splitAtPauses: true},
   huang_he_lou: {splitAtPauses: true},
@@ -20,7 +20,8 @@ function segment(unit, text, hint, section) {
   const index = unit.lines.length
   const notes = hint.split(/\s*\/\s*/)
   const parts = text.split(/\s*\/\s*/).map((text, i) => ({ text, hint: notes[i] }))
-  const file = String(index).padStart(2, '0') + (unit.audio?.suffix || '') + (unit.poem ? '.wav' : '.m4a')
+  const file = unit.audio?.files?.[index] ||
+    String(index).padStart(2, '0') + (unit.audio?.suffix || '') + (unit.poem ? '.wav' : '.m4a')
   const entry = { unit, index, parts, section, key: unit.id + '@' + index, src: './assets/' + unit.path + '/' + file }
   unit.lines.push(entry)
   if (section) section.lines.push(entry)

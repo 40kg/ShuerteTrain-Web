@@ -1,5 +1,5 @@
-import { esc } from './common.js?v=47a8eccb6ecd'
-import { poems } from './poem-notes.js?v=47a8eccb6ecd'
+import { esc } from './common.js?v=cd7a5fa016ce'
+import { poems } from './poem-notes.js?v=cd7a5fa016ce'
 
 const audio = key => './assets/recitation/study/' + key + '.m4a'
 
