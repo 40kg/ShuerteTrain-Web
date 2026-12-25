@@ -224,3 +224,12 @@ line 碧水东流至此回。 | bì shuǐ dōng liú zhì cǐ huí
 line 两岸青山相对出， | liǎng àn qīng shān xiāng duì chū
 line 孤帆一片日边来。 | gū fān yí piàn rì biān lái
 end
+
+poem bie_dong_da
+title 别董大 | bié dǒng dà
+author [唐] 高适 | táng gāo shì
+line 千里黄云白日曛， | qiān lǐ huáng yún bái rì xūn
+line 北风吹雁雪纷纷。 | běi fēng chuī yàn xuě fēn fēn
+line 莫愁前路无知己， | mò chóu qián lù wú zhī jǐ
+line 天下谁人不识君？ | tiān xià shuí rén bù shí jūn
+end
